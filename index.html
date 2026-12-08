@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2f6bef">
+<title>口腔组织病理学刷题站</title>
+<style>
+:root{
+  --bg:#f4f5fd; --bg2:#ececf9; --card:#ffffff; --card2:#f5f5fd;
+  --primary:#4a44e6; --primary-2:#7b5cf0; --primary-soft:#eceafd;
+  --green:#12a06a; --green-soft:#e6f7f0; --red:#e5484d; --red-soft:#fdecec;
+  --amber:#e0912f; --amber-soft:#fdf1de;
+  --text:#16182b; --sub:#71768f; --line:#ecebf7;
+  --shadow:0 8px 24px rgba(58,62,130,.06);
+  --shadow-lg:0 18px 46px rgba(58,62,130,.10);
+  --fs:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0d0f17; --bg2:#151827; --card:#171a26; --card2:#1e2231;
+  --primary:#7d78ff; --primary-2:#a78bfa; --primary-soft:rgba(125,120,255,.16);
+  --green:#33c08c; --green-soft:rgba(51,192,140,.14); --red:#ff6b70; --red-soft:rgba(255,107,112,.14);
+  --amber:#f0b357; --amber-soft:rgba(240,179,87,.14);
+  --text:#e9ebf6; --sub:#8f95ad; --line:#262b3b;
+  --shadow:0 8px 24px rgba(0,0,0,.32); --shadow-lg:0 18px 46px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;transition:background .2s,color .2s}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+#app{min-height:100vh;padding-bottom:96px}
+
+/* ===== 顶栏（品牌 + 导航 + 子页标题） ===== */
+.site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.chrome{max-width:1000px;margin:0 auto;padding:11px 16px 9px;display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.brand-logo{width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#5b6cff,#8b5cf6);box-shadow:0 8px 18px rgba(91,108,255,.28)}
+.brand-logo svg{width:25px;height:25px;color:#fff}
+.brand-txt{display:flex;flex-direction:column;gap:0;min-width:0}
+.brand-txt b{font-size:16px;font-weight:800;letter-spacing:-.3px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt span{font-size:11px;color:var(--sub);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghost-btn{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--card2);color:var(--sub);
+  font-size:16px;display:flex;align-items:center;justify-content:center}
+.ghost-btn:active{opacity:.7}
+
+.tabbar{display:block}
+.tabbar-in{max-width:1000px;margin:0 auto;padding:0 12px 9px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tab{padding:7px 15px;border-radius:999px;font-size:13.5px;color:var(--sub);font-weight:600;white-space:nowrap;transition:.18s}
+.tab .ic{display:none}
+.tab.on{background:var(--primary-soft);color:var(--primary)}
+.tab:active{opacity:.75}
+
+.top{position:static;background:transparent;border:none}
+.top:has(> .top-in:empty){display:none}
+body[data-view="quiz"] .chrome{display:none}
+body[data-view="quiz"] .tabbar{display:none!important}
+body[data-view="quiz"] .top-in{border-top:none;height:52px}
+.top-in{max-width:1000px;margin:0 auto;height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;
+  border-top:1px solid var(--line)}
+.top h1{font-size:14.5px;margin:0;font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:var(--sub);background:var(--card2)}
+.icon-btn:active{opacity:.7}
+
+/* ===== 首页 Hero ===== */
+.hero{position:relative;overflow:hidden;margin-top:16px;border-radius:26px;padding:32px 32px 28px;
+  background:linear-gradient(158deg,#eef0ff 0%,#f5f1ff 52%,#fdf6ff 100%)}
+html[data-theme="dark"] .hero{background:linear-gradient(158deg,#1b1f33 0%,#221c33 55%,#1a1726 100%)}
+.hero::after{content:"";position:absolute;right:-70px;top:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(123,92,240,.18),transparent 68%);pointer-events:none}
+.hero::before{content:"";position:absolute;right:30px;bottom:-26px;width:200px;height:238px;opacity:.07;
+  pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cpath d='M60 8c-10 0-16 5-24 5S20 8 14 16C6 26 10 44 16 58c5 12 8 26 10 40 2 13 6 26 13 26 8 0 8-18 10-32 2-13 4-22 11-22s9 9 11 22c2 14 2 32 10 32 7 0 11-13 13-26 2-14 5-28 10-40 6-14 10-32 2-42-6-8-14-3-22-3s-14-5-24-5z' fill='none' stroke='%234a44e6' stroke-width='6'/%3E%3C/svg%3E") no-repeat center/contain}
+.hero-eyebrow{position:relative;display:inline-block;font-size:10.5px;letter-spacing:2.6px;color:#8b8fc4;font-weight:700}html[data-theme="dark"] .hero-eyebrow{color:#8d90c9}
+.hero-title{position:relative;margin:13px 0 11px;font-size:38px;line-height:1.14;font-weight:900;letter-spacing:-1.3px;color:#141628}
+html[data-theme="dark"] .hero-title{color:#f2f3fb}
+.hero-sub{position:relative;margin:0;max-width:470px;font-size:14px;line-height:1.8;color:#5f6484}
+html[data-theme="dark"] .hero-sub{color:#a2a7c0}
+.hero-actions{position:relative;display:flex;gap:10px;margin-top:21px;flex-wrap:wrap}
+.btn-main{height:48px;padding:0 24px;border-radius:14px;font-size:14.5px;font-weight:700;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(135deg,#5b53ef,#7b5cf0);box-shadow:0 12px 26px rgba(91,83,239,.28);transition:transform .15s}
+.btn-main:active{transform:translateY(1px)}
+.btn-main span{font-size:16px;line-height:1}
+.btn-ghost{height:48px;padding:0 22px;border-radius:14px;font-size:14.5px;font-weight:600;color:#3d4066;
+  background:var(--card);border:1px solid #e4e3f6;box-shadow:0 4px 14px rgba(58,62,130,.05)}
+html[data-theme="dark"] .btn-ghost{color:#cfd3e6;border-color:#2b3044}
+.btn-ghost:active{transform:translateY(1px)}
+
+/* ===== 数据卡片 ===== */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.stat-card{background:var(--card);border-radius:18px;padding:15px 15px 14px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:9px}
+.stat-icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;background:var(--primary-soft)}
+.stat-icon.g{background:var(--green-soft)} .stat-icon.a{background:var(--amber-soft)} .stat-icon.p{background:#f3e9ff}
+html[data-theme="dark"] .stat-icon.p{background:rgba(167,139,250,.16)}
+.stat-num{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.6px}
+.stat-num small{font-size:12px;font-weight:600;color:var(--sub);margin-left:1px;letter-spacing:0}
+.stat-label{font-size:12px;color:var(--sub);line-height:1.3}
+
+/* ===== 区块 ===== */
+.block{margin-top:22px}
+.block-h{display:flex;align-items:center;gap:10px;padding:0 4px 10px}
+.block-h h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px;flex:1}
+.block-h .more{font-size:12.5px;color:var(--primary);font-weight:700}
+.list-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.unit-row{display:flex;align-items:center;gap:13px;padding:14px 16px;border-top:1px solid var(--line);
+  width:100%;text-align:left;transition:background .15s}
+.unit-row:first-child{border-top:none}
+.unit-row:active{background:var(--card2)}
+.unit-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;background:var(--primary-soft)}
+.unit-main{flex:1;min-width:0;display:block}
+.unit-title{display:block;font-size:14.5px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit-meta{font-size:11.5px;color:var(--sub);margin-top:3px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.unit-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--sub);opacity:.5}
+.unit-go{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--primary);padding:7px 13px;border-radius:10px;background:var(--primary-soft)}
+.unit-bar{display:block;height:5px;border-radius:99px;background:var(--bg2);overflow:hidden;width:74px;flex:0 0 auto}
+.unit-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary-2),var(--primary))}
+
+/* ===== 通用卡片 ===== */
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+.today{margin-top:14px;padding:16px;display:flex;gap:14px;align-items:center}
+.ring{position:relative;width:62px;height:62px;flex:0 0 62px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.today .t1{font-size:14.5px;font-weight:700}
+.today .t2{font-size:12.5px;color:var(--sub);margin-top:2px}
+.streak{margin-left:auto;text-align:center;background:var(--amber-soft);color:var(--amber);padding:8px 13px;border-radius:13px}
+.streak b{display:block;font-size:19px;line-height:1.1;font-weight:800}
+.streak span{font-size:11px}
+.searchbox{margin-top:12px;display:flex;align-items:center;gap:9px;background:var(--card);border-radius:16px;
+  padding:12px 15px;color:var(--sub);box-shadow:var(--shadow);font-size:13.5px}
+.searchbox:active{opacity:.8}
+.cont{margin-top:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--primary)}
+.cont .t{flex:1;font-size:14px}
+.cont .t b{display:block;font-size:14px;font-weight:700}
+.cont .t span{color:var(--sub);font-size:12px}
+.paper{margin-top:14px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.paper-h{display:flex;align-items:center;gap:8px;padding:15px 16px 10px}
+.paper-h h3{margin:0;font-size:15.5px;font-weight:800;flex:1}
+.tag{font-size:11px;padding:2px 8px;border-radius:7px;background:var(--card2);color:var(--sub);font-weight:600}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.sub-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--line)}
+.sub-row:active{background:var(--card2)}
+.sub-row .name{font-size:14.5px;font-weight:700}
+.sub-row .meta{font-size:12px;color:var(--sub);margin-top:2px}
+.bar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;width:74px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--primary));border-radius:3px;transition:width .3s}
+.go{font-size:12.5px;color:var(--primary);font-weight:700;padding:7px 13px;border-radius:10px;background:var(--primary-soft)}
+
+/* ===== 答题 ===== */
+.qhead{display:flex;align-items:center;gap:8px;padding:12px 2px 6px;flex-wrap:wrap}
+.qtype{font-size:12px;color:var(--primary);background:var(--primary-soft);padding:3px 10px;border-radius:8px;font-weight:700}
+.qno{font-size:12.5px;color:var(--sub);margin-left:auto}
+.kp{font-size:11.5px;color:var(--sub);background:var(--card);padding:3px 9px;border-radius:8px;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress{height:4px;background:var(--bg2);border-radius:2px;margin:6px 2px 0;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--primary));transition:width .25s}
+.stem{background:var(--card);border-radius:18px;padding:17px;box-shadow:var(--shadow);font-size:var(--fs);line-height:1.75;
+  word-break:break-word;margin-top:10px}
+.opts{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);
+  border-radius:15px;padding:13px 15px;font-size:calc(var(--fs) - .5px);line-height:1.6;transition:.15s;text-align:left}
+.opt .k{flex:0 0 24px;height:24px;border-radius:50%;background:var(--card2);color:var(--sub);font-size:13px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px}
+.opt:active{background:var(--card2)}
+.opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+.opt.sel .k{background:var(--primary);color:#fff}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .k{background:var(--red);color:#fff}
+.judge-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.judge{background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:18px;font-size:20px;font-weight:700;transition:.15s}
+.judge.sel{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.judge.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.judge.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.feedback{margin-top:14px;border-radius:16px;padding:14px 16px;font-size:14.5px;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.feedback.ok{background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 22%,transparent)}
+.feedback.no{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 22%,transparent)}
+.fb-title{font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.fb-title .dot{width:20px;height:20px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ok .dot{background:var(--green)} .no .dot{background:var(--red)}
+.exp{margin-top:8px;color:var(--sub);font-size:13.5px;line-height:1.7;white-space:pre-wrap}
+.exp b{color:var(--text)}
+
+/* ===== 底部操作 ===== */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bottom-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 16px}
+.btn{flex:1;height:46px;border-radius:13px;background:var(--card2);font-size:15px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:linear-gradient(135deg,#5b53ef,#7b5cf0);color:#fff;box-shadow:0 10px 22px rgba(91,83,239,.24)}
+.btn.small{flex:0 0 46px;font-size:18px}
+.btn:disabled{opacity:.45}
+
+/* ===== 弹层 ===== */
+.mask{position:fixed;inset:0;background:rgba(14,16,30,.46);backdrop-filter:blur(2px);z-index:40;display:none}
+.mask.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:24px 24px 0 0;
+  max-height:82vh;transform:translateY(100%);transition:transform .26s cubic-bezier(.3,.9,.4,1);display:flex;flex-direction:column;
+  box-shadow:0 -18px 50px rgba(20,24,60,.18)}
+.sheet.show{transform:none}
+.sheet-h{display:flex;align-items:center;padding:16px 18px 13px;border-bottom:1px solid var(--line)}
+.sheet-h h3{margin:0;font-size:15.5px;font-weight:800;flex:1}
+.grid{overflow:auto;padding:16px 18px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:9px}
+.gcell{height:40px;border-radius:11px;background:var(--card2);color:var(--sub);font-size:13.5px;display:flex;
+  align-items:center;justify-content:center;font-weight:700}
+.gcell.ok{background:var(--green-soft);color:var(--green)}
+.gcell.no{background:var(--red-soft);color:var(--red)}
+.gcell.cur{outline:2px solid var(--primary);outline-offset:1px}
+.legend{display:flex;gap:16px;padding:0 18px 10px;color:var(--sub);font-size:12px;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+
+/* ===== 结果 ===== */
+.score-card{background:linear-gradient(135deg,#5b53ef,#8b5cf6);color:#fff;border-radius:22px;
+  padding:24px;text-align:center;box-shadow:0 16px 36px rgba(91,83,239,.28)}
+.score-card .num{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-1.5px}
+.score-card .sub{opacity:.92;font-size:13px;margin-top:6px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--card);border-radius:15px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:18px;font-weight:800}
+.stat span{font-size:11.5px;color:var(--sub)}
+.list{margin-top:14px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.list-h{padding:14px 16px;font-weight:800;font-size:14.5px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.wq{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.wq:last-child{border-bottom:none}
+.wq .t{color:var(--sub);font-size:11.5px;margin-bottom:3px}
+.wq .a{color:var(--green);font-weight:700}
+.wq .b{color:var(--red);text-decoration:line-through;margin-right:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 0;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,10px);background:rgba(20,24,44,.94);
+  color:#fff;padding:9px 17px;border-radius:22px;font-size:13.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 统计 ===== */
+.seg{display:flex;background:var(--card2);border-radius:13px;padding:3px;margin-top:12px}
+.seg button{flex:1;height:34px;border-radius:10px;font-size:13.5px;color:var(--sub);font-weight:600}
+.seg button.on{background:var(--card);color:var(--text);font-weight:700;box-shadow:var(--shadow)}
+.chart{margin-top:14px;padding:16px}
+.chart .bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.chart .bar2{width:100%;background:var(--primary-soft);border-radius:7px;position:relative;display:flex;align-items:flex-end}
+.chart .bar2 i{width:100%;background:linear-gradient(180deg,var(--primary-2),var(--primary));border-radius:7px;display:block}
+.chart .d{font-size:11px;color:var(--sub)}
+.chart .n{font-size:11px;color:var(--sub)}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .l{flex:1;font-size:14.5px;font-weight:600}
+.row .r{color:var(--sub);font-size:13px}
+.meta{font-size:12px;color:var(--sub)}
+
+/* ===== 搜索 ===== */
+.sinput{width:100%;height:46px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--text);padding:0 15px;font-size:15px;outline:none;margin-top:12px}
+.sinput:focus{border-color:var(--primary)}
+.chips{display:flex;gap:8px;overflow:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:12.5px;padding:6px 13px;border-radius:20px;background:var(--card);
+  color:var(--sub);border:1px solid var(--line);font-weight:600}
+.chip.on{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.res{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.res .meta{font-size:11.5px;color:var(--sub);margin-bottom:3px}
+.hint{font-size:12.5px;color:var(--sub);padding:12px 4px 0;line-height:1.7}
+.badge{font-size:11px;color:#fff;background:var(--primary);border-radius:20px;padding:1px 7px}
+
+/* ===== KPI / 进度 / 环形 ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.kpi{background:var(--card);border-radius:14px;padding:11px 4px;text-align:center;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:17px;line-height:1.2;font-weight:800}
+.kpi span{font-size:11px;color:var(--sub)}
+.kpi.ok b{color:var(--green)} .kpi.bad b{color:var(--red)}
+.overall{margin-top:12px;padding:15px 16px}
+.overall .oh{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub)}
+.overall .oh b{color:var(--text)}
+.overall .track{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:10px}
+.overall .track i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--primary));border-radius:99px;transition:width .3s}
+.qkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.qkpis div{background:var(--card);border-radius:11px;padding:7px 2px;text-align:center;font-size:11px;color:var(--sub)}
+.qkpis b{display:block;font-size:14px;color:var(--text);font-weight:800}
+.qkpis .ok b{color:var(--green)} .qkpis .bad b{color:var(--red)}
+.donutwrap{display:flex;align-items:center;gap:16px;padding:16px}
+.donut{position:relative;width:124px;height:124px;flex:0 0 124px}
+.donut svg{transform:rotate(-90deg)}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .c b{font-size:22px;line-height:1.1;font-weight:800}
+.donut .c span{font-size:10.5px;color:var(--sub)}
+.donut .side{flex:1;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--sub)}
+.donut .side div{display:flex;justify-content:space-between;gap:8px}
+.donut .side b{color:var(--text)}
+.unitbar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-top:6px}
+.unitbar i{display:block;height:100%;border-radius:3px;background:var(--primary)}
+.unitbar i.mid{background:var(--amber)}
+.unitbar i.low{background:var(--red)}
+.gcell.mark{position:relative}
+.gcell.mark::after{content:"★";position:absolute;top:-3px;right:1px;font-size:9px;color:var(--amber)}
+
+/* ===== 主观题 ===== */
+.subj-item{background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 10px;box-shadow:var(--shadow);cursor:pointer}
+.subj-item.done{opacity:.62}
+.subj-item .sm{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-bottom:4px}
+.subj-item .sm b{color:var(--primary)}
+.subj-item .sq{font-size:14.5px;line-height:1.55;color:var(--text);font-weight:600}
+.subj-item .sb{font-size:11px;color:var(--sub);margin-top:6px}
+.subj-answer{background:var(--card2);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.7;color:var(--sub)}
+.subj-nav{display:flex;gap:10px;margin-top:16px}
+.subj-nav button{flex:1;height:44px;border:0;border-radius:13px;background:var(--card);color:var(--text);font-size:14px;
+  font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.subj-nav button.main{background:linear-gradient(135deg,#5b53ef,#7b5cf0);color:#fff}
+.subj-group{margin-top:2px}
+.subj-group-h{display:flex;align-items:center;gap:8px;padding:14px 14px 6px}
+.subj-group-h h3{margin:0;font-size:14.5px;font-weight:800;flex:1}
+.subj-group-h span{font-size:11.5px;color:var(--sub)}
+
+/* ===== 响应式 ===== */
+@media(max-width:720px){
+  .hero::before{width:126px;height:150px;right:-8px;bottom:-14px;opacity:.06}
+  .hero{border-radius:22px;padding:24px 20px 22px;margin-top:12px}
+  .hero-title{font-size:29px;letter-spacing:-.9px;margin:11px 0 9px}
+  .hero-sub{font-size:13px}
+  .hero-actions{margin-top:18px}
+  .btn-main,.btn-ghost{flex:1;height:46px;padding:0 14px;font-size:13.5px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-card{padding:13px;border-radius:16px}
+  .stat-num{font-size:23px}
+  .brand-logo{width:40px;height:40px;flex-basis:40px;border-radius:13px}
+  .brand-logo svg{width:22px;height:22px}
+  .brand-txt b{font-size:15px}
+  .brand-txt span{font-size:10.5px}
+  .unit-bar{display:none}
+  .chart .bars{gap:6px}
+}
+@media(max-width:520px){
+  .donutwrap{gap:10px;padding:14px}
+  .donut{width:108px;height:108px;flex-basis:108px}
+  .donut svg{width:108px;height:108px}
+  .kpis{grid-template-columns:repeat(4,1fr);gap:6px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="site-head">
+    <div class="chrome">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 8c-10 0-16 5-24 5S20 8 14 16C6 26 10 44 16 58c5 12 8 26 10 40 2 13 6 26 13 26 8 0 8-18 10-32 2-13 4-22 11-22s9 9 11 22c2 14 2 32 10 32 7 0 11-13 13-26 2-14 5-28 10-40 6-14 10-32 2-42-6-8-14-3-22-3s-14-5-24-5z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="brand-txt">
+          <b>口腔组织病理学 · 刷题站</b>
+          <span>300 客观题 · 3 个单元 · 分段练习</span>
+        </div>
+      </div>
+      <button class="ghost-btn" id="headSearch" title="搜索题目">🔍</button>
+    </div>
+    <nav class="tabbar"><div class="tabbar-in" id="tabbar">
+      <button class="tab on" data-tab="home">题库</button>
+      <button class="tab" data-tab="wrong">错题</button>
+      <button class="tab" data-tab="stats">统计</button>
+      <button class="tab" data-tab="me">我的</button>
+    </div></nav>
+    <div class="top"><div class="top-in" id="topbar"></div></div>
+  </header>
+  <main class="wrap" id="main"></main>
+</div>
+<div class="bottom" id="bottom" style="display:none"><div class="bottom-in" id="bottomIn"></div></div>
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+const BANK = {"sets":[{"id":"u1","paper":"口腔组织病理学","subject":"第 1 单元 · 题 1–100","questions":[{"n":1,"type":"single","stem":"关于牙釉质的叙述,正确的是( )","options":{"A":"由成牙骨质细胞分泌形成","B":"是全身唯一无细胞性、由上皮细胞分泌后矿化的组织","C":"有机成分约占 20%,主要为Ⅰ型胶原","D":"硬度低于牙本质而高于骨组织","E":"矿化程度越低,釉质越透明"},"answer":"B"},{"n":2,"type":"single","stem":"牙本质非胶原蛋白中含量最多、分布于矿化前沿并起矿化成核作用的是( )","options":{"A":"骨连接素","B":"牙本质涎蛋白","C":"骨桥蛋白","D":"牙本质磷蛋白","E":"蛋白多糖"},"answer":"D"},{"n":3,"type":"single","stem":"关于管周牙本质的叙述,正确的是( )","options":{"A":"位于牙本质小管之间,胶原纤维与小管垂直","B":"是成牙本质细胞最初分泌的牙本质","C":"围绕成牙本质细胞突起,呈环形透明带,矿化程度高","D":"钙化不良,多见于牙冠近釉牙本质界处","E":"其内可见牙本质小管走行"},"answer":"C"},{"n":4,"type":"single","stem":"关于牙骨质的叙述,正确的是( )","options":{"A":"有细胞牙骨质主要分布于牙颈部","B":"牙骨质内不含穿通纤维","C":"牙骨质无血管,其营养主要来自牙周膜","D":"牙骨质矿化程度高于牙釉质","E":"牙骨质在牙根形成后即不再沉积"},"answer":"C"},{"n":5,"type":"single","stem":"牙龈固有层胶原纤维束中,数量最多的一组是( )","options":{"A":"越隔组","B":"牙骨膜组","C":"牙槽龈组","D":"环行组","E":"龈牙组"},"answer":"E"},{"n":6,"type":"single","stem":"关于结合上皮的叙述,正确的是( )","options":{"A":"具有明显的上皮钉突","B":"与龈沟上皮之间有清晰的分界","C":"细胞更新速度慢于牙龈上皮","D":"借半桥粒与基板附着于牙面","E":"为角化的复层鳞状上皮"},"answer":"D"},{"n":7,"type":"single","stem":"牙周膜中数量最多的神经末梢是( )","options":{"A":"环状末梢","B":"触觉小体","C":"Ruffini 末梢","D":"梭形末梢","E":"游离末梢"},"answer":"E"},{"n":8,"type":"single","stem":"关于腮腺组织学特点的叙述,错误的是( )","options":{"A":"是三大唾液腺中体积最大者","B":"属纯浆液性腺","C":"闰管长且有分支","D":"分泌管多、染色浅,与深色腺泡对比鲜明","E":"腺内脂肪组织很少,为其与下颌下腺的重要区别"},"answer":"E"},{"n":9,"type":"single","stem":"口腔黏膜中角化程度最高、以正角化为主的部位是( )","options":{"A":"牙槽黏膜","B":"口底黏膜","C":"颊黏膜","D":"硬腭黏膜","E":"舌腹黏膜"},"answer":"D"},{"n":10,"type":"single","stem":"原发性上皮带分叉为前庭板与牙板的时间是( )","options":{"A":"胚胎第 12 周","B":"胚胎第 5 周","C":"胚胎第 10 周","D":"胚胎第 8 周","E":"胚胎第 7 周"},"answer":"E"},{"n":11,"type":"single","stem":"帽状期成釉器分化出的三层结构中,位于内、外釉上皮之间,细胞呈星形并以桥粒相连的是( )","options":{"A":"外釉上皮层","B":"内釉上皮层","C":"星网状层","D":"中间层","E":"釉结"},"answer":"C"},{"n":12,"type":"single","stem":"牙胚发育过程中,牙囊将发育为( )","options":{"A":"缩余釉上皮","B":"牙本质与牙髓","C":"上皮根鞘","D":"牙骨质、牙周膜与固有牙槽骨","E":"牙釉质"},"answer":"D"},{"n":13,"type":"single","stem":"釉质平滑面龋镜下由表层向深层,各层的排列顺序是( )","options":{"A":"病损体部—表层—透明层—暗层","B":"透明层—暗层—病损体部—表层","C":"表层—透明层—暗层—病损体部","D":"暗层—透明层—表层—病损体部","E":"表层—病损体部—暗层—透明层"},"answer":"E"},{"n":14,"type":"single","stem":"急性牙髓炎最主要的病理变化是( )","options":{"A":"牙髓血管扩张充血、中性粒细胞浸润,可形成脓肿","B":"牙髓内大量淋巴细胞浸润伴纤维增生","C":"牙髓弥漫性钙化","D":"成牙本质细胞层萎缩、修复性牙本质形成","E":"牙髓坏死并见胆固醇结晶"},"answer":"A"},{"n":15,"type":"single","stem":"根尖周囊肿的衬里上皮主要来源于( )","options":{"A":"缩余釉上皮","B":"马拉瑟(Serre)上皮剩余","C":"口腔黏膜上皮","D":"呼吸道上皮","E":"结合上皮"},"answer":"B"},{"n":16,"type":"single","stem":"牙周炎始发期浸润的主要炎症细胞是( )","options":{"A":"淋巴细胞","B":"浆细胞","C":"中性粒细胞","D":"巨噬细胞","E":"嗜酸性粒细胞"},"answer":"C"},{"n":17,"type":"single","stem":"口腔白斑最好发的部位是( )","options":{"A":"牙龈","B":"舌和颊黏膜","C":"口底","D":"硬腭","E":"唇红"},"answer":"B"},{"n":18,"type":"single","stem":"天疱疮最具诊断价值的病理变化是( )","options":{"A":"上皮下疱伴基底细胞液化变性","B":"上皮内疱伴棘层松解,可见天疱疮细胞","C":"上皮内疱伴病毒包涵体","D":"上皮下疱伴基底膜增厚","E":"角化过度伴上皮异常增生"},"answer":"B"},{"n":19,"type":"single","stem":"成釉细胞瘤滤泡型镜下,上皮岛周边层细胞的典型表现是( )","options":{"A":"透明细胞,胞界清楚","B":"立方状,核居中,排列紊乱","C":"扁平状,与基底膜平行","D":"多核巨细胞,胞质嗜酸性","E":"高柱状,栅栏状排列,核远离基底膜"},"answer":"E"},{"n":20,"type":"single","stem":"多形性腺瘤最好发的部位及其特征性间质成分是( )","options":{"A":"下颌下腺;淋巴样间质伴生发中心","B":"腮腺;黏液样及软骨样间质","C":"舌下腺;黏液湖与印戒细胞","D":"腭部小唾液腺;筛孔状腔隙","E":"腮腺;双层嗜酸细胞与淋巴组织"},"answer":"B"},{"n":21,"type":"single","stem":"关于釉柱排列方向的叙述,正确的是( )","options":{"A":"釉柱自釉牙本质界至表面呈直线走行","B":"绞釉在牙尖及切缘处最明显,可增强釉质抗剪强度","C":"釉柱在牙颈部呈水平方向排列","D":"釉柱数目在牙颈部最密集","E":"绞釉仅见于乳牙"},"answer":"B"},{"n":22,"type":"single","stem":"牙髓中数量最多的细胞是( )","options":{"A":"树突状细胞","B":"巨噬细胞","C":"淋巴细胞","D":"成纤维细胞","E":"成牙本质细胞"},"answer":"D"},{"n":23,"type":"single","stem":"釉牙骨质界最常见的连接方式是( )","options":{"A":"二者之间留有间隙","B":"釉质覆盖牙骨质","C":"牙骨质覆盖釉质","D":"釉质与牙骨质端端相接","E":"二者由牙周膜纤维分隔"},"answer":"C"},{"n":24,"type":"single","stem":"关于前期牙本质的叙述,正确的是( )","options":{"A":"位于牙本质最外层,已完全矿化","B":"位于牙本质最内层,尚未矿化,厚 10~15 μm","C":"是成牙本质细胞最初分泌的牙本质","D":"其内牙本质小管数目最多","E":"仅存在于牙根部"},"answer":"B"},{"n":25,"type":"single","stem":"下列部位中,缺乏黏膜下层的是( )","options":{"A":"唇黏膜","B":"口底黏膜","C":"颊黏膜","D":"软腭","E":"牙龈与硬腭"},"answer":"E"},{"n":26,"type":"single","stem":"关于舌乳头的叙述,错误的是( )","options":{"A":"丝状乳头表面覆有角化上皮,亦含味蕾","B":"轮廓乳头位于界沟前方,含味蕾","C":"叶状乳头位于舌侧缘后部,含味蕾","D":"丝状乳头数量最多,体积最小","E":"菌状乳头散在分布于丝状乳头之间,含味蕾"},"answer":"A"},{"n":27,"type":"single","stem":"唾液腺纹状管(分泌管)上皮细胞的特征性结构是( )","options":{"A":"胞质内含大量酶原颗粒","B":"基底面有纵纹,为质膜内褶所形成,参与唾液电解质调节","C":"细胞呈扁平状,管腔大而不规则","D":"细胞间有大量杯状细胞","E":"管壁由复层扁平上皮构成"},"answer":"B"},{"n":28,"type":"single","stem":"牙周膜中上皮剩余的来源是( )","options":{"A":"缩余釉上皮","B":"上皮根鞘断裂后的残留","C":"牙龈上皮向深部增生","D":"牙板残余","E":"口腔黏膜上皮"},"answer":"B"},{"n":29,"type":"single","stem":"口腔黏膜中细胞更新速度最快的是( )","options":{"A":"咀嚼黏膜的角化层","B":"被覆黏膜的基层","C":"舌背丝状乳头","D":"龈沟上皮与结合上皮","E":"颊黏膜的粒层"},"answer":"D"},{"n":30,"type":"single","stem":"牙板由原发性上皮带分叉后形成,与其同时形成的结构是( )","options":{"A":"上皮根鞘","B":"缩余釉上皮","C":"前庭板","D":"牙乳头","E":"牙囊"},"answer":"C"},{"n":31,"type":"single","stem":"上皮根鞘在牙根发育中的主要作用是( )","options":{"A":"分泌釉质","B":"分泌牙骨质","C":"形成牙周膜主纤维","D":"形成固有牙槽骨","E":"诱导牙乳头外周细胞分化为成牙本质细胞并决定牙根形态"},"answer":"E"},{"n":32,"type":"single","stem":"上唇人中部分主要由下列哪一结构发育而来( )","options":{"A":"下颌突","B":"外侧鼻突","C":"内侧鼻突(球状突)","D":"额鼻突","E":"上颌突"},"answer":"C"},{"n":33,"type":"single","stem":"平滑面龋早期最典型的病理改变是( )","options":{"A":"牙本质小管内有细菌侵入","B":"表层首先完全脱矿","C":"牙骨质出现吸收","D":"表层下脱矿而表层相对完整,形成表层下病损","E":"牙髓发生炎症"},"answer":"D"},{"n":34,"type":"single","stem":"慢性根尖周脓肿的病理特点是( )","options":{"A":"根尖周组织内形成脓腔,周围为肉芽组织及纤维组织增生","B":"根尖周组织内可见大量泡沫细胞而无脓腔","C":"根尖周组织坏死而无炎症反应","D":"根尖区骨组织增生形成致密骨块","E":"根尖周组织内见上皮条索增生而无炎症"},"answer":"A"},{"n":35,"type":"single","stem":"口腔念珠菌病最具诊断价值的病理表现是( )","options":{"A":"角化层内见 PAS 染色阳性的菌丝与孢子","B":"上皮过度角化","C":"基底细胞液化变性","D":"上皮内微脓肿","E":"固有层嗜酸性粒细胞浸润"},"answer":"A"},{"n":36,"type":"single","stem":"口腔扁平苔藓的典型病理改变是( )","options":{"A":"上皮内疱形成","B":"基底细胞液化变性,上皮下淋巴细胞呈带状浸润","C":"上皮下纤维组织玻璃样变","D":"上皮层内大量中性粒细胞浸润","E":"黏膜下层黏液腺增生"},"answer":"B"},{"n":37,"type":"single","stem":"口腔黏膜下纤维性变的病理特征是( )","options":{"A":"上皮层显著增厚,角化过度","B":"上皮萎缩,固有层胶原纤维玻璃样变,血管减少","C":"上皮内大量嗜酸性粒细胞浸润","D":"固有层见大量泡沫细胞","E":"黏膜下腺体显著增生"},"answer":"B"},{"n":38,"type":"single","stem":"牙源性腺样瘤最具有诊断意义的组织学结构是( )","options":{"A":"周边栅栏状、中央星网状的上皮岛","B":"玫瑰花样结构与筛孔状结构,常伴钙化","C":"淀粉样物质沉积与环状钙化","D":"黏液样间质与星形细胞","E":"大量多核巨细胞"},"answer":"B"},{"n":39,"type":"single","stem":"牙源性钙化上皮瘤的确诊依据是( )","options":{"A":"上皮岛周边细胞极性倒置","B":"上皮细胞间淀粉样物质沉积及 Liesegang 环状钙化","C":"上皮与间质混合呈多形性","D":"基底样细胞形成筛孔","E":"纤维间质内见大量炎症细胞"},"answer":"B"},{"n":40,"type":"single","stem":"判断口腔鳞状细胞癌分化程度的主要依据是( )","options":{"A":"患者年龄与性别","B":"肿瘤体积与病程长短","C":"有无淋巴结转移","D":"有无疼痛","E":"角化珠形成、细胞间桥、细胞异型性及核分裂象数目"},"answer":"E"},{"n":41,"type":"single","stem":"釉牙本质界的形态学特点及其意义是( )","options":{"A":"呈直线相接,便于釉质与牙本质同步代谢","B":"呈圆弧形凹面,釉质突入牙本质小凹内","C":"呈扇形凹凸相嵌,增大接触面积并阻止裂纹扩展","D":"呈平滑移行带,二者之间有过渡层组织","E":"呈波浪状,其凹面恒定朝向釉质侧"},"answer":"C"},{"n":42,"type":"single","stem":"关于罩牙本质(mantle dentin)的叙述,正确的是( )","options":{"A":"是成牙本质细胞在矿化成熟期分泌的最后一段牙本质","B":"冠部罩牙本质胶原纤维与釉牙本质界垂直,是牙本质最先矿化的部分","C":"其矿化程度高于其余原发性牙本质,磨片下色深","D":"根部罩牙本质的胶原纤维与小管方向垂直","E":"罩牙本质内不含牙本质小管"},"answer":"B"},{"n":43,"type":"single","stem":"关于继发性牙本质的叙述,错误的是( )","options":{"A":"由成牙本质细胞在牙根发育完成后持续分泌形成","B":"沉积于髓腔与根管内壁,使髓腔逐渐缩小","C":"其形成速度与磨耗速度相关,磨耗重者形成快","D":"在颊侧与切缘处沉积最厚","E":"小管方向与原发性牙本质明显交叉成网"},"answer":"E"},{"n":44,"type":"single","stem":"牙髓中构成牙髓-牙本质复合体防御屏障的第一道结构是( )","options":{"A":"Hertwig 上皮根鞘","B":"牙髓神经末梢的轴突反射","C":"成纤维细胞合成的胶原纤维束","D":"成牙本质细胞层与牙本质小管内液","E":"髓周牙髓的无细胞层(Weil 层)"},"answer":"D"},{"n":45,"type":"single","stem":"牙本质过敏症的主要发生机制目前公认的是( )","options":{"A":"成牙本质细胞突起内的神经传导学说","B":"牙本质小管内液体流动的流体动力学说","C":"牙髓内压力感受器激活学说","D":"釉质微裂纹传导应力学说","E":"牙骨质崩解释放疼痛介质学说"},"answer":"B"},{"n":46,"type":"single","stem":"牙本质龋的病理分层中,脱矿最早、细菌尚未侵入的是( )","options":{"A":"细菌侵入层","B":"坏死崩解层","C":"脱矿层","D":"脂肪变性层","E":"透明层"},"answer":"C"},{"n":47,"type":"single","stem":"口腔黏膜上皮与结缔组织交界处的基底膜,在光镜下 PAS 染色阳性带对应的超微结构主要是( )","options":{"A":"致密板(基板)与网板的胶原成分","B":"半桥粒","C":"密板","D":"透明板","E":"锚纤维"},"answer":"A"},{"n":48,"type":"single","stem":"味蕾的分布部位与结构特点是( )","options":{"A":"仅分布于菌状乳头的轮廓沟内","B":"分布于轮廓乳头、叶状乳头、菌状乳头及软腭、会厌等处,由支持细胞与味细胞构成","C":"主要分布于丝状乳头,数量最多","D":"味细胞基部与神经末梢形成突触,顶部有味孔开口于口腔","E":"味蕾由 5~10 个细胞构成,感觉细胞可分裂再生"},"answer":"B"},{"n":49,"type":"single","stem":"关于肌上皮细胞的叙述,正确的是( )","options":{"A":"位于腺泡与小导管的外围,介于基底膜与腺细胞之间","B":"胞质内富含酶原颗粒,具有分泌功能","C":"属外胚层来源的平滑肌样细胞","D":"细胞突起呈星形,含大量肌微丝与致密小体,具收缩功能","E":"仅存在于大唾液腺,小唾液腺缺如"},"answer":"D"},{"n":50,"type":"single","stem":"下颌下腺的组织学特点是( )","options":{"A":"纯浆液性腺,闰管长,分泌管多","B":"混合性腺,以浆液性腺泡为主,闰管短而分泌管长","C":"混合性腺,以黏液性腺泡为主,无分泌管","D":"纯黏液性腺,导管系统不发达","E":"混合性腺,浆液性与黏液性腺泡各半,闰管最长"},"answer":"B"},{"n":51,"type":"single","stem":"颞下颌关节盘的组织学构成是( )","options":{"A":"透明软骨,表面覆滑膜","B":"纤维软骨样致密结缔组织,无血管神经分布于中央区","C":"弹性软骨,富含弹性纤维","D":"纤维结缔组织,全层富血管神经","E":"骨性结构覆以纤维软骨帽"},"answer":"B"},{"n":52,"type":"single","stem":"牙槽骨中与牙周膜纤维直接相连、Sharpey 纤维埋入的骨组织是( )","options":{"A":"密质骨(皮质骨)","B":"固有牙槽骨中的哈氏骨","C":"松质骨(小梁骨)","D":"哈佛系统骨","E":"束状骨"},"answer":"E"},{"n":53,"type":"single","stem":"关于牙槽骨改建的叙述,正确的是( )","options":{"A":"骨改建受机械力调控,压力侧骨沉积、张力侧骨吸收","B":"破骨细胞吸收骨质的平均速度远快于成骨细胞沉积","C":"牙槽嵴顶至釉牙骨质界的距离恒定不变","D":"牙槽骨终生不发生改建","E":"骨吸收陷窝内的细胞为成骨细胞"},"answer":"B"},{"n":54,"type":"single","stem":"牙周膜中未分化间充质细胞的主要功能与分布是( )","options":{"A":"分布于主纤维束内,分泌Sharpey纤维","B":"分布于血管周围,具有多向分化潜能,可分化为成骨细胞、成牙骨质细胞与成纤维细胞","C":"位于牙骨质表面,参与牙骨质吸收","D":"仅存在于老年牙周膜中","E":"分化为Malassez上皮剩余"},"answer":"B"},{"n":55,"type":"single","stem":"牙龈固有层中,防止牙龈向牙冠方向移位的主要纤维组是( )","options":{"A":"龈牙组","B":"牙槽龈组","C":"环行组","D":"牙骨膜组","E":"越隔组"},"answer":"A"},{"n":56,"type":"single","stem":"唾液腺导管系统中,能分裂增殖并被认为是唾液腺再生与肿瘤起源关键部位的导管是( )","options":{"A":"总导管","B":"排泄管","C":"纹状管(分泌管)","D":"闰管","E":"小叶间导管"},"answer":"D"},{"n":57,"type":"single","stem":"神经嵴细胞迁移异常可导致的先天性疾病是( )","options":{"A":"唐氏综合征","B":"血友病","C":"DiGeorge 综合征(先天性胸腺与甲状旁腺发育不全)","D":"苯丙酮尿症","E":"成年型多囊肾"},"answer":"C"},{"n":58,"type":"single","stem":"舌体(舌前 2/3)的胚胎学来源是( )","options":{"A":"甲状舌管残余发育","B":"额鼻突下部隆起发育","C":"第二鳃弓间充质直接形成","D":"舌后 1/3 位置相同的联合突发育","E":"两侧侧舌隆突与奇结节(盲孔前方)联合发育"},"answer":"E"},{"n":59,"type":"single","stem":"甲状舌管囊肿发生的胚胎学基础是( )","options":{"A":"第二鳃弓退缩不全","B":"侧腭突未融合","C":"甲状腺发育过程中甲状舌管未完全退化","D":"Meckel 软骨残留","E":"奇结节与侧舌隆突未融合"},"answer":"C"},{"n":60,"type":"single","stem":"唾液腺发育的共同规律是( )","options":{"A":"均由内胚层上皮下陷形成,间充质诱导分支形态发生","B":"在相应部位的原始口腔上皮增殖下陷形成上皮芽,向外间充质内生长、分支成树状,间充质分化为结缔组织包膜与隔","C":"由外胚层直接细胞团聚集分化,无导管系统","D":"腺体发育完成于胚胎第 6 周","E":"唾液腺发育不依赖神经血管长入"},"answer":"B"},{"n":61,"type":"single","stem":"钟状期成釉器中,诱导内釉上皮分化为成釉细胞并调控釉质形态的结构是( )","options":{"A":"釉龛","B":"中间层","C":"星网状层","D":"釉结(enamel knot)与釉索","E":"外釉上皮"},"answer":"D"},{"n":62,"type":"single","stem":"牙根发育中,决定多根牙根数的结构及其作用是( )","options":{"A":"上皮隔的伸展与侧面扩张","B":"上皮根鞘的斜行断裂","C":"星网状层的残留","D":"牙板的分叉","E":"牙囊纤维的牵拉"},"answer":"A"},{"n":63,"type":"single","stem":"牙本质龋中,细菌侵入层的典型病理表现是( )","options":{"A":"小管完全崩解呈坏死腔隙","B":"小管内充满细菌,管壁脱矿软化,部分小管呈串珠状扩张","C":"仅无机盐溶解,小管空虚而管壁完整","D":"小管矿化闭塞呈透明状","E":"成牙本质细胞突起脂肪变性"},"answer":"B"},{"n":64,"type":"single","stem":"根面龋与冠部釉质龋的主要区别是( )","options":{"A":"根面龋沿釉牙本质界扩展","B":"根面龋发生于牙骨质/根部牙本质,脱矿沿夏普纤维与层板状结构平行侵入,呈浅碟形","C":"根面龋进展较慢且不易形成龋洞","D":"根面龋只发生于年轻恒牙","E":"根面龋的表层先崩解、深层再脱矿,与釉质龋相反"},"answer":"B"},{"n":65,"type":"single","stem":"慢性增生性牙髓炎(牙髓息肉)的形成条件是( )","options":{"A":"患牙穿髓孔大、根尖孔粗大、血供丰富且患牙承受咀嚼压力(多见于年轻恒磨牙)","B":"牙髓已完全坏死液化","C":"必伴根尖周瘘管","D":"髓腔完整封闭、根尖孔粗大","E":"患牙为老年人残根"},"answer":"A"},{"n":66,"type":"single","stem":"根尖周肉芽肿的镜下特征性表现是( )","options":{"A":"根尖周致密骨板增生,骨髓腔狭窄","B":"肉芽组织团块内含大量胆固醇晶体裂隙与巨噬细胞(泡沫细胞),可有上皮条索增生","C":"囊腔内衬复层鳞状上皮","D":"脓腔形成伴周围纤维包绕","E":"骨小梁内大量破骨细胞"},"answer":"B"},{"n":67,"type":"single","stem":"致密性骨炎(condensing osteitis)的病理特点是( )","options":{"A":"根尖周骨小梁变细、骨髓腔扩大","B":"根尖周骨质致密化,骨小梁增粗、骨髓腔变小,髓腔内可见少量慢性炎症细胞","C":"骨组织液化坏死形成死骨","D":"骨内大量多核巨细胞浸润","E":"骨组织被纤维组织取代"},"answer":"B"},{"n":68,"type":"single","stem":"牙周炎组织病理学上,“病损确立期”的主要特征是( )","options":{"A":"结合上皮下少量中性粒细胞,胶原轻度破坏","B":"病损内以 T 淋巴细胞为主,与上皮连接保持完整","C":"病损内大量 B 淋巴细胞与浆细胞,结合上皮增生并开始向根方移位","D":"附着丧失已达根尖 1/3","E":"牙槽骨完全吸收"},"answer":"C"},{"n":69,"type":"single","stem":"良性黏膜类天疱疮(黏膜类天疱疮)与天疱疮的病理鉴别要点是( )","options":{"A":"类天疱疮为上皮内疱,天疱疮为上皮下疱","B":"类天疱疮为上皮下疱、基底膜为疱底,DIF 示基底膜线状 IgG/C3 沉积;天疱疮为上皮内疱、DIF 示细胞间鱼网状 IgG","C":"二者均为上皮下疱,仅 DIF 图形不同","D":"类天疱疮有病毒包涵体","E":"天疱疮可见胶样小体"},"answer":"B"},{"n":70,"type":"multi","stem":"盘状红斑狼疮()最具诊断价值的病理与免疫病理组合是( )","options":{"A":"上皮内疱与棘层松解","B":"固有层胶原玻璃样变","C":"淋巴细胞带状浸润伴胶样小体","D":"上皮萎缩伴不全角化、PAS 阳性菌丝","E":"上皮过度角化伴角质栓、基底细胞液化变性,基底膜区(DIF)线状荧光"},"answer":"CE"},{"n":71,"type":"single","stem":"颌骨纤维结构不良(骨纤维异常增殖症)的组织学特征是( )","options":{"A":"边界清楚的纤维包囊内有成熟骨小梁","B":"病变纤维组织内有幼稚的编织骨小梁直接形成,与周围正常骨移行、无包膜","C":"大量破骨细胞聚集于骨陷窝","D":"上皮岛与钙化团块并存","E":"骨小梁周边见成排恶性细胞"},"answer":"B"},{"n":72,"type":"single","stem":"颌骨中心性巨细胞病变(巨细胞肉芽肿)与甲状旁腺功能亢进性骨病变的鉴别关键在于( )","options":{"A":"多核巨细胞数目多少","B":"是否含新骨形成","C":"病变是否含出血灶","D":"临床血钙、血磷与甲状旁腺激素水平是否异常","E":"巨细胞分布是否均匀成簇"},"answer":"D"},{"n":73,"type":"single","stem":"成釉细胞瘤的组织学亚型中,被认为上皮成分可能恶变、需与癌鉴别的是( )","options":{"A":"棘皮瘤型","B":"滤泡型","C":"基底细胞型","D":"丛状型","E":"颗粒细胞型"},"answer":"A"},{"n":74,"type":"single","stem":"成釉细胞纤维瘤与成釉细胞瘤的关键鉴别点是( )","options":{"A":"前者间质为细胞丰富的幼稚结缔组织(似牙乳头),上皮与间质均为肿瘤成分,多见于青少年","B":"前者好发于老年男性下颌","C":"前者有牙体硬组织形成","D":"前者为恶性","E":"前者不含成釉器样上皮"},"answer":"A"},{"n":75,"type":"single","stem":"釉柱横纹(cross striations)的形成原因是( )","options":{"A":"釉柱晶体排列方向每天周期性变化,为釉质每日基质沉积节律的体现","B":"成釉细胞分泌基质时发生间断性细胞死亡","C":"釉质矿化在夜间完全停止","D":"釉柱之间桥粒连接的周期性松解","E":"釉质成熟期蛋白酶降解的残余痕迹"},"answer":"A"},{"n":76,"type":"single","stem":"牙本质通透性与其结构的关系,正确的是( )","options":{"A":"牙本质小管密度自表面向髓腔递减,故深部牙本质通透性更低","B":"小管内液体外流(正向流动)可减少刺激传入,是牙髓防御机制之一","C":"牙本质的通透性与龋病进展无关","D":"表层牙本质小管密度高、通透性最高","E":"釉质完整时牙本质仍与口腔直接相通"},"answer":"B"},{"n":77,"type":"single","stem":"酸蚀粘接技术中釉质表面发生的主要组织学变化是( )","options":{"A":"釉柱体被优先溶解,形成微观孔隙网络,树脂突嵌入","B":"釉质晶体整体均匀溶解,表面平滑","C":"釉柱鞘有机质被矿化沉积封闭","D":"仅表层 10 μm 完全脱失","E":"酸蚀导致釉质发生再矿化"},"answer":"A"},{"n":78,"type":"single","stem":"牙髓内具有抗原提呈功能的细胞是( )","options":{"A":"成牙本质细胞","B":"施万细胞","C":"成纤维细胞","D":"巨细胞","E":"树突状细胞"},"answer":"E"},{"n":79,"type":"single","stem":"Sharpey 纤维在牙骨质与牙槽骨中的矿化特点是( )","options":{"A":"在牙槽骨侧与牙骨质侧均不完全矿化,保持柔韧连接","B":"两侧均不矿化,完全为有机质","C":"在两骨中均完全矿化,与骨基质融为一体","D":"仅牙骨质侧矿化","E":"仅牙槽骨侧矿化"},"answer":"A"},{"n":80,"type":"multi","stem":"牙髓干细胞()的主要来源部位与分化潜能是( )","options":{"A":"来源于釉质,可分化为成釉细胞","B":"为终末分化细胞,无增殖能力","C":"仅存在于乳牙牙髓","D":"位于牙髓血管周,可分化为成牙本质细胞样细胞、成骨细胞等间充质谱系细胞","E":"分化为上皮细胞形成导管"},"answer":"D"},{"n":81,"type":"single","stem":"唇红缘(唇红)与其他部位唇组织的区别在于( )","options":{"A":"唇红上皮厚且有完整黏膜下层","B":"唇红为皮肤结构,含毛囊汗腺","C":"唇红部上皮薄而透明、无或仅有不全角化、无唾液腺,固有层乳头伸入上皮接近表面,毛细血管透见使唇呈红色","D":"唇红部含大量小唾液腺","E":"唇红角化层厚于皮肤部"},"answer":"C"},{"n":82,"type":"single","stem":"唾液腺分泌单位()的功能组成顺序是( )","options":{"A":"纹状管—腺泡—排泄管—闰管","B":"排泄管—纹状管—闰管—腺泡","C":"闰管—腺泡—排泄管—纹状管","D":"腺泡—纹状管—闰管—排泄管","E":"腺泡—闰管—纹状管—排泄管"},"answer":"E"},{"n":83,"type":"single","stem":"排泄管(collecting duct)的组织学特征是( )","options":{"A":"单层立方上皮,无基底膜","B":"行于小叶间结缔组织中,上皮由单层柱状渐变为假复层或复层柱状,含基底细胞","C":"管壁含大量肌上皮细胞","D":"管腔内衬杯状细胞为主","E":"是唾液电解质调节的主要部位"},"answer":"B"},{"n":84,"type":"single","stem":"鉴定肌上皮细胞最常用的免疫组织化学标记组合是( )","options":{"A":"CK 与 CEA","B":"S-100 蛋白、肌动蛋白(actin)、GFAP 与 vimentin","C":"CD34 与 CD31","D":"Ki-67 与 p53","E":"PAS 与 AB 染色"},"answer":"B"},{"n":85,"type":"single","stem":"牙周膜主纤维中,将牙齿向牙槽窝内牵引、抵抗侧向力并维持牙直立的主要纤维组是( )","options":{"A":"根尖组","B":"牙槽嵴组","C":"水平组","D":"越隔组","E":"斜行组(已证明为最多最有力者)"},"answer":"E"},{"n":86,"type":"single","stem":"固有牙槽骨在 X 线片上呈环绕牙根的白色阻射线,其本质是( )","options":{"A":"松质骨小梁密集区","B":"牙骨质外层","C":"密质骨的骨膜板","D":"筛状板(cribriform plate),骨内含大量血管神经穿通的孔隙","E":"骨膜内成骨层"},"answer":"D"},{"n":87,"type":"single","stem":"正常结合上皮与牙面附着的结构基础是( )","options":{"A":"半桥粒与基板样结构(内基板)附着于釉质或牙骨质表面","B":"桥粒连接","C":"紧密连接环抱牙面","D":"缝隙连接传导信号","E":"纤毛插入牙面微孔"},"answer":"A"},{"n":88,"type":"single","stem":"咀嚼黏膜与被覆黏膜在结构上的核心区别是( )","options":{"A":"咀嚼黏膜有味蕾","B":"咀嚼黏膜角化、固有层致密且大多无黏膜下层,直接附着于骨或经骨膜附着,被覆黏膜无角化、有黏膜下层、可动","C":"被覆黏膜上皮更厚且角化","D":"咀嚼黏膜富含唾液腺","E":"二者上皮层次完全相同仅厚度不同"},"answer":"B"},{"n":89,"type":"single","stem":"腭的发育中,侧腭突上抬转向水平位的关键诱导因素是( )","options":{"A":"鼻中隔推动侧腭突上抬","B":"侧腭突直接由上颌突顶端翻转","C":"侧腭突由第二鳃弓迁移形成","D":"舌体持续占据腭部空间直至腭融合完成","E":"舌体位置下降与下颌变宽、侧腭突自身生长,使其由垂直位转为水平位并与鼻中隔融合"},"answer":"E"},{"n":90,"type":"single","stem":"牙本质形成的正确过程是( )","options":{"A":"牙本质由牙囊细胞直接矿化","B":"釉基质先形成、牙本质随之被动矿化","C":"成牙本质细胞先矿化后分泌基质","D":"成牙本质细胞极化后分泌前期牙本质(未矿化基质),矿化沿成牙本质细胞突起推进,以矿化球(calcospherites)形式融合成层","E":"牙本质矿化不依赖成牙本质细胞突起"},"answer":"D"},{"n":91,"type":"single","stem":"牙萌出时,牙冠穿通口腔黏膜的通道由哪一结构引导形成( )","options":{"A":"牙板残端","B":"牙囊纤维溶解","C":"缩余釉上皮(Reduced enamel epithelium)与口腔黏膜上皮融合形成的萌出通道","D":"固有牙槽骨自动开口","E":"星网状层液化区"},"answer":"C"},{"n":92,"type":"single","stem":"乳恒牙替换的组织学机制是( )","options":{"A":"恒牙萌出压迫乳牙根尖区,破骨细胞吸收乳牙根,乳牙牙髓随根吸收逐渐变性,最终乳牙脱落","B":"乳牙根不发生吸收,随牙槽骨生长被挤出","C":"乳牙根由巨噬细胞吞噬溶解","D":"乳恒牙替换依赖乳牙髓腔钙化","E":"恒牙直接推挤乳牙冠使其脱落"},"answer":"A"},{"n":93,"type":"single","stem":"可复性牙髓炎(牙髓充血)的病理特点是( )","options":{"A":"牙髓内脓肿形成","B":"牙髓血管扩张充血、少量淋巴细胞与浆细胞浸润,无穿髓孔、去除刺激后可恢复正常","C":"牙髓广泛坏死","D":"修复性牙本质大量形成","E":"牙髓纤维玻璃样变"},"answer":"B"},{"n":94,"type":"single","stem":"慢性溃疡性牙髓炎的典型病理表现是( )","options":{"A":"牙髓发生鳞状化生","B":"牙髓广泛钙化闭锁根管","C":"牙髓内大量多核巨细胞","D":"髓腔完整封闭,炎症局限于冠髓","E":"穿髓孔处牙髓表面形成溃疡,炎性肉芽组织覆盖,深部牙髓可见成纤维细胞与胶原增生,炎症细胞散在"},"answer":"E"},{"n":95,"type":"single","stem":"急性根尖周脓肿最常见的自然排脓途径是( )","options":{"A":"穿通牙槽骨与黏膜(或皮肤)形成窦道,向口腔前庭/口内黏膜排脓","B":"经牙周膜向龈沟排脓为主","C":"经根尖孔逆行入髓腔","D":"经血行播散至远处器官","E":"经上颌窦排脓"},"answer":"A"},{"n":96,"type":"single","stem":"口腔白斑临床分型中癌变风险最高的是( )","options":{"A":"直径小于 1 cm 的白斑","B":"皱纹纸样白斑","C":"均质型白斑","D":"非均质型(疣状、颗粒、溃疡型)白斑","E":"发生于唇红部的白斑"},"answer":"D"},{"n":97,"type":"single","stem":"口腔扁平苔藓直接免疫荧光的特征性表现是( )","options":{"A":"基底膜区 IgG 线状沉积","B":"上皮细胞间 IgG 网状沉积","C":"基底膜区纤维蛋白原(fibrinogen)带状沉积","D":"未见任何免疫球蛋白沉积","E":"IgA 颗粒状沉积于乳头层"},"answer":"C"},{"n":98,"type":"single","stem":"HIV 相关毛状白斑的病原与镜下特征是( )","options":{"A":"HPV 感染,见挖空细胞","B":"HSV 感染,见多核巨细胞与包涵体","C":"白念珠菌感染,见菌丝","D":"梭形杆菌与螺旋体混合感染","E":"EB 病毒感染,上皮棘层增厚、表层细胞气球样变,可见 nuclear beading(核周空晕与染色质边集)与角化不全"},"answer":"E"},{"n":99,"type":"single","stem":"外周型(骨外型)成釉细胞瘤与中心型(骨内型)的区别是( )","options":{"A":"外周型为恶性","B":"外周型多发于下颌升支","C":"外周型发生于牙龈或无牙颌牙槽黏膜,不侵犯骨组织(或仅压迫性浅凹),预后良好、局部切除即可","D":"外周型必含牙","E":"外周型组织学无成釉细胞瘤特征"},"answer":"C"},{"n":100,"type":"single","stem":"口腔软组织血管畸形与血管瘤的现代病理区分是( )","options":{"A":"血管瘤只见于成人","B":"血管畸形为恶性肿瘤","C":"二者均为真性肿瘤","D":"血管瘤为细胞增殖性真性肿瘤(婴幼儿富细胞性、增殖期 GLUT1 阳性),血管畸形为血管结构发育异常(不增殖、随身体生长)","E":"二者均以血栓形成为特征"},"answer":"D"}]},{"id":"u2","paper":"口腔组织病理学","subject":"第 2 单元 · 题 101–200","questions":[{"n":101,"type":"single","stem":"男,25 岁。右下第一磨牙咬合面窝沟处呈黑褐色,探诊质软、可卡住探针,无自发痛,冷热刺激仅一过性敏感。镜下见病损呈三角形,底朝向釉质表面、顶指向牙本质。该病变最可能是( )","options":{"A":"急性龋","B":"静止龋","C":"平滑面龋","D":"窝沟龋","E":"继发龋"},"answer":"D"},{"n":102,"type":"single","stem":"男,40 岁。左上第一前磨牙深龋去腐后近髓,未做充填。3 个月后复查牙髓活力正常,X 线片示近髓处髓腔壁出现一层致密影像。形成该层结构的主要细胞及其名称是( )","options":{"A":"成牙本质细胞;修复性牙本质","B":"成纤维细胞;纤维瘢痕","C":"成釉细胞;釉质","D":"成骨细胞;骨组织","E":"成牙骨质细胞;牙骨质"},"answer":"A"},{"n":103,"type":"single","stem":"女,32 岁。刷牙时牙龈出血 1 年。检查:游离龈红肿、点彩消失,龈沟深度 3 mm,探诊出血,无附着丧失,X 线片示牙槽嵴顶未见吸收。最可能的诊断是( )","options":{"A":"坏死性溃疡性龈炎","B":"妊娠期龈炎","C":"牙龈纤维瘤病","D":"慢性牙周炎","E":"慢性龈炎"},"answer":"E"},{"n":104,"type":"single","stem":"男,45 岁。左腮腺下极无痛性肿块 3 年,质软、有囊性感,边界清楚。穿刺抽出乳白色液体。镜下见囊腔衬以双层嗜酸细胞,有乳头突入囊腔,间质含大量淋巴组织并见生发中心。最可能的诊断是( )","options":{"A":"黏液表皮样癌","B":"嗜酸性腺瘤","C":"腺样囊性癌","D":"腺淋巴瘤(Warthin 瘤)","E":"多形性腺瘤"},"answer":"D"},{"n":105,"type":"single","stem":"女,50 岁。口干、眼干 2 年,双侧腮腺弥漫性肿大。唇腺活检:腺泡萎缩,导管周围大量淋巴细胞浸润并形成淋巴滤泡,可见肌上皮岛。最可能的诊断是( )","options":{"A":"米库利兹病","B":"流行性腮腺炎","C":"舍格伦综合征","D":"腺样囊性癌","E":"慢性硬化性下颌下腺炎"},"answer":"C"},{"n":106,"type":"single","stem":"男,7 岁。上颌中切牙已萌,牙冠呈黄褐色、半透明,釉质易剥脱,X 线片示髓腔变小、牙根短小。其兄有类似表现。该病最可能涉及的基因突变产物是( )","options":{"A":"釉原蛋白","B":"牙本质涎磷蛋白","C":"成釉蛋白","D":"釉丛蛋白","E":"基质金属蛋白酶 20"},"answer":"B"},{"n":107,"type":"single","stem":"男,30 岁。右下颌第三磨牙区反复肿痛 1 年。X 线片示 48 阻生,牙冠周围可见边界清楚的透射影,牙冠位于透射区内。镜下见囊壁内衬复层鳞状上皮,伴大量慢性炎细胞浸润,上皮钉突增生呈网状。最可能的诊断是( )","options":{"A":"含牙囊肿","B":"牙源性角化囊肿","C":"萌出囊肿","D":"根尖周囊肿","E":"牙旁囊肿"},"answer":"A"},{"n":108,"type":"single","stem":"女,28 岁。左下颌骨无痛性肿胀 1 年。X 线片示多房透射影,房大小不等呈\"肥皂泡\"样,内含未萌的 38,37 牙根可见吸收。镜下见上皮形成岛状团块,周边细胞柱状、核远离基底膜,中央细胞疏松呈星网状。最可能的诊断是( )","options":{"A":"牙源性黏液瘤","B":"牙源性钙化上皮瘤","C":"牙源性角化囊肿","D":"牙源性腺样瘤","E":"成釉细胞瘤(滤泡型)"},"answer":"E"},{"n":109,"type":"single","stem":"男,60 岁。左颊黏膜白色斑块 3 年,不能擦除。近 2 个月表面变粗糙并出现红色区域。活检:上皮过度角化伴不全角化,上皮下 1/2 以上细胞极性紊乱、核深染、核分裂增多,基底膜完整。最可能的诊断是( )","options":{"A":"口腔白斑伴中度上皮异常增生","B":"口腔扁平苔藓","C":"白色海绵状斑痣","D":"口腔原位癌","E":"口腔鳞状细胞癌"},"answer":"A"},{"n":110,"type":"single","stem":"女,45 岁。左上腭无痛性肿块 2 年,近 3 个月出现腭部麻木及针刺样疼痛。镜下见基底样细胞呈筛状排列,筛孔内含嗜酸性物质,并见肿瘤细胞围绕神经束呈同心圆状浸润。最可能的诊断是( )","options":{"A":"多形性腺瘤","B":"腺样囊性癌","C":"黏液表皮样癌","D":"多形性低度恶性腺癌","E":"基底细胞腺瘤"},"answer":"B"},{"n":111,"type":"single","stem":"男,28 岁。上前牙外伤后牙冠逐渐变暗 2 年,无疼痛。检查:11 牙冠呈灰褐色,无龋,叩痛(-),不松动,牙龈无红肿及瘘管,电活力测试无反应。X 线示根尖周未见透射影。该牙最可能的诊断是( )","options":{"A":"牙内吸收","B":"慢性牙髓炎","C":"急性根尖周炎","D":"牙髓坏死","E":"牙髓充血"},"answer":"D"},{"n":112,"type":"single","stem":"女,32 岁。右下前牙区牙龈反复肿胀 1 年。检查:42 牙冠完整、色泽正常,电活力测试正常;X 线示 42 牙根中部髓腔呈椭圆形膨大,边界清楚,根管壁变薄。该病变最可能的诊断是( )","options":{"A":"根尖周囊肿","B":"牙中牙","C":"牙内吸收","D":"牙骨质增生","E":"牙源性角化囊肿"},"answer":"C"},{"n":113,"type":"single","stem":"男,25 岁。下唇黏膜出现半透明小疱,破溃后形成浅溃疡,1 周自愈,反复发作。近 3 个月同一部位反复肿起,触之柔软,穿刺抽出蛋清样黏液。镜下见黏膜下黏液池,周围为肉芽组织,无上皮衬里。该病变是( )","options":{"A":"黏液表皮样癌","B":"鳃裂囊肿","C":"表皮样囊肿","D":"舌下囊肿","E":"黏液囊肿(外渗性)"},"answer":"E"},{"n":114,"type":"single","stem":"女,29 岁,妊娠 6 个月。右下牙龈乳头出现紫红色肿块,质软、易出血,无明显疼痛,局部有牙石及不良修复体。镜下见毛细血管增生、内皮细胞肿胀,间质水肿并见炎症细胞浸润。该病变最可能是( )","options":{"A":"外周型成釉细胞瘤","B":"牙龈鳞状细胞癌","C":"化脓性肉芽肿(妊娠期龈瘤)","D":"牙龈纤维瘤","E":"血管瘤"},"answer":"C"},{"n":115,"type":"single","stem":"男,42 岁。进食时左侧腮腺区反复肿胀、胀痛 3 年,进食后逐渐缓解。检查:左侧腮腺轻度肿大,导管口轻度充血,按压腮腺可见浑浊唾液溢出。涎腺造影示主导管扩张、粗细不均。该病变最可能的诊断是( )","options":{"A":"舍格伦综合征","B":"沃辛瘤","C":"腺样囊性癌","D":"慢性复发性腮腺炎(涎石病继发)","E":"多形性腺瘤"},"answer":"D"},{"n":116,"type":"single","stem":"男,8 岁。全口恒牙牙冠呈白垩色,表面有黄褐色横带状凹陷,左右对称。追问病史,患儿 2 岁前曾患高热性疾病。该病变最可能是( )","options":{"A":"釉质发育不全(分泌期障碍)","B":"四环素牙","C":"遗传性乳光牙本质","D":"氟牙症","E":"牙本质发育不全"},"answer":"A"},{"n":117,"type":"single","stem":"男,65 岁。下唇唇红部溃疡 1 年不愈,边缘隆起呈堤状,表面结痂。患者务农,长期户外劳动。活检见上皮异型增生并突破基底膜,可见角化珠。该病变最可能是( )","options":{"A":"光化性唇炎","B":"唇疱疹","C":"盘状红斑狼疮","D":"慢性唇炎","E":"下唇鳞状细胞癌"},"answer":"E"},{"n":118,"type":"single","stem":"女,36 岁。癫痫病史 5 年,长期服苯妥英钠。近 2 年全口牙龈弥漫性增生,覆盖牙冠 1/3,质韧、色淡粉、不易出血。镜下见胶原纤维束增粗、成纤维细胞增多,炎症细胞少。该病变是( )","options":{"A":"白血病性龈病损","B":"慢性龈炎","C":"妊娠期龈炎","D":"药物性牙龈增生","E":"牙龈纤维瘤病"},"answer":"D"},{"n":119,"type":"single","stem":"男,48 岁。右侧腭部无痛性肿块 1 年,缓慢增大。检查:硬软腭交界处 2.0 cm 肿块,表面黏膜正常,质中。活检见黏液细胞、表皮样细胞及中间细胞,可见囊腔,腔内含黏液,细胞异型轻。该病变最可能是( )","options":{"A":"坏死性唾液腺化生","B":"多形性腺瘤","C":"黏液表皮样癌(高分化)","D":"腺泡细胞癌","E":"腺样囊性癌"},"answer":"C"},{"n":120,"type":"single","stem":"男,56 岁。左舌腹红色斑块 6 个月,无症状,边界清楚,表面呈天鹅绒样。患者吸烟 30 年。活检见上皮萎缩、角化不全,细胞异型累及全层,基底膜完整。该病变最可能是( )","options":{"A":"口腔红斑(原位癌)","B":"扁平苔藓","C":"均质型白斑","D":"创伤性溃疡","E":"念珠菌性白斑"},"answer":"A"},{"n":121,"type":"single","stem":"男,48 岁。后牙冷热酸甜敏感半年,检查见多个后牙咬合面釉质磨耗变平、牙本质暴露,探诊敏感,无龋洞及穿髓点,X 线示髓腔较同龄人缩小。镜下最可能见到的变化是( )","options":{"A":"成牙本质细胞坏死、牙髓脓肿","B":"修复性牙本质沉积于相应髓腔壁、继发性牙本质增多使髓腔缩小","C":"牙髓网状萎缩伴囊性变","D":"牙本质小管完全空虚的死区","E":"釉质龋沿釉柱扩展"},"answer":"B"},{"n":122,"type":"single","stem":"女,19 岁。全口牙面见对称性白垩色斑块与黄褐色横纹,以前牙唇面及磨牙咬合面明显,出生地为高氟饮水地区,无幼年高热病史。最可能的诊断是( )","options":{"A":"四环素牙","B":"釉质发育不全(全身性疾病所致)","C":"牙本质发育不全","D":"乳光牙本质","E":"氟牙症(氟斑牙)"},"answer":"E"},{"n":123,"type":"single","stem":"男,35 岁。左上前牙颈部楔形缺损 2 年,缺损边缘整齐、表面坚硬光滑,伴冷刺激敏感,刷牙习惯为横向大力刷牙。该缺损的主要发生机制是( )","options":{"A":"应力疲劳与酸性环境协同作用下颈部牙体组织疲损失用性破坏,刷牙机械磨损参与","B":"牙髓坏死使牙体脱矿","C":"釉质发育缺陷","D":"龋病沿釉牙本质界扩展","E":"牙骨质过度增生"},"answer":"A"},{"n":124,"type":"single","stem":"女,10 岁。11 外伤冠折露髓 2 小时,行直接盖髓术。术后复查组织学上,盖髓剂下方牙髓最可能出现的反应是( )","options":{"A":"牙髓发生鳞状上皮化生","B":"牙髓坏死液化","C":"牙髓内大量多核巨细胞浸润","D":"成牙本质细胞样细胞分化并分泌修复性牙本质(牙本质桥),伴轻度局限炎症","E":"牙髓完全纤维玻璃样变"},"answer":"D"},{"n":125,"type":"single","stem":"男,72 岁。多个后牙根面浅碟状龋损,探诊质软、边缘不清,进展较快。关于该病变的病理特点,正确的是( )","options":{"A":"病损区小管钙化闭塞为主","B":"为牙髓来源的病变","C":"发生于牙骨质与根部牙本质,脱矿沿牙骨质层板与 Sharpey 纤维侧向扩展,呈浅碟形弥散","D":"病损沿釉柱方向深入釉质","E":"只在釉质表面形成白垩斑"},"answer":"C"},{"n":126,"type":"single","stem":"女,30 岁。右下磨牙反复钝痛 1 年,无冷热刺激痛,偶放射至同侧颞部,X 线示髓室内高密度圆形影像,边界清楚。该牙髓病变最可能是( )","options":{"A":"牙髓坏死","B":"牙髓钙化弥漫型","C":"牙内吸收","D":"髓腔闭锁","E":"髓石"},"answer":"E"},{"n":127,"type":"single","stem":"男,26 岁。正畸治疗 8 个月后,右上尖牙冷刺激敏感加重,X 线示该牙根尖周膜增宽、硬骨板变薄。其组织病理学基础主要是( )","options":{"A":"牙髓坏死","B":"牙本质增生","C":"牙周膜与根尖周组织受持续压力后局部玻璃样变,随后破骨细胞吸收骨组织,压力侧骨改建活跃","D":"釉质脱矿","E":"牙骨质吸收导致的牙固连"},"answer":"C"},{"n":128,"type":"single","stem":"女,26 岁。左口底舌下区半透明蓝紫色囊性包块 3 个月,质软有波动感,穿刺抽出黏稠黏液,舌体被推移。最可能的诊断是( )","options":{"A":"黏液表皮样癌","B":"血管畸形","C":"表皮样囊肿","D":"舌下囊肿(蛤蟆肿,多为舌下腺来源的潴留性或外渗性囊肿)","E":"鳃裂囊肿"},"answer":"D"},{"n":129,"type":"single","stem":"男,32 岁。下唇反复肿胀 1 年,唇部弥漫肥大、触之韧,间断发作后不能完全消退。活检见固有层血管周围非干酪性上皮样细胞肉芽肿。最可能的诊断是( )","options":{"A":"肉芽肿性唇炎","B":"血管性水肿","C":"慢性脱屑性唇炎","D":"腺性唇炎","E":"鳞状细胞癌"},"answer":"A"},{"n":130,"type":"single","stem":"女,20 岁。颊黏膜见多个淡黄色小颗粒,无自觉症状,表面光滑,分布对称。最可能的诊断是( )","options":{"A":"白斑","B":"皮脂腺腺瘤","C":"黏脂贮积症","D":"念珠菌性口炎","E":"Fordyce 斑(颊黏膜异位皮脂腺)"},"answer":"E"},{"n":131,"type":"single","stem":"男,68 岁。口干伴多颗牙颈部龋 2 年,长期服用降压药与抗抑郁药。唇腺活检示腺泡部分萎缩、轻度淋巴细胞浸润,无上皮-肌上皮岛。最可能的诊断是( )","options":{"A":"慢性复发性腮腺炎","B":"放射性口炎","C":"舍格伦综合征","D":"药物性(医源性)口干伴唾液腺增龄性萎缩","E":"坏死性唾液腺化生"},"answer":"D"},{"n":132,"type":"single","stem":"女,24 岁。舌背见多个游走性环形红色区域,周边绕以灰白色隆起边缘,位置与形态逐日变化,偶有轻度灼感。最可能的诊断是( )","options":{"A":"正中菱形舌炎","B":"黑毛舌","C":"地图舌","D":"游走性红斑(Lyme 病皮肤损害)","E":"沟纹舌"},"answer":"C"},{"n":133,"type":"single","stem":"女,28 岁。张闭口时右耳前弹响伴疼痛 2 年,开口度受限。MRI 示关节盘前移位。关节盘的组织学特征是( )","options":{"A":"致密结缔组织(纤维软骨样),中央区无血管神经,表面覆滑膜分泌滑液营养","B":"疏松结缔组织,含大量味蕾样细胞","C":"骨组织覆纤维膜","D":"透明软骨,中央区富血管","E":"弹性软骨,全层富含血管"},"answer":"A"},{"n":134,"type":"single","stem":"男,50 岁。下前牙区 X 线示牙槽嵴顶吸收至釉牙骨质界下 4 mm,硬骨板消失。病变区牙槽骨的组织学改变主要是( )","options":{"A":"骨膜下大量层状新骨","B":"骨小梁玻璃样变","C":"骨组织被软骨取代","D":"骨小梁增粗、骨髓腔缩小","E":"破骨细胞沿骨小梁表面形成 Howship 陷窝活跃吸收,骨小梁变细,骨髓腔内慢性炎症细胞浸润"},"answer":"E"},{"n":135,"type":"single","stem":"女,36 岁。右下第一磨牙咬合痛,X 线示根尖周局限性透射影、牙周膜间隙一致性增宽。组织学上牙周膜最先受累的结构是( )","options":{"A":"牙周膜胶原纤维束排列紊乱、水肿,血管扩张,随之破骨细胞活跃","B":"主纤维束断裂后完全消失","C":"牙骨质层板状沉积","D":"神经束坏死","E":"上皮剩余大量增生"},"answer":"A"},{"n":136,"type":"single","stem":"男,19 岁。腭部小唾液腺肿块切除后病理:肿瘤由立方/柱状细胞围成小管与乳头囊状结构,含黏液细胞与嗜酸细胞,无浸润。最可能的诊断是( )","options":{"A":"多形性腺瘤","B":"黏液表皮样癌","C":"腺样囊性癌","D":"囊腺瘤","E":"坏死性唾液腺化生"},"answer":"D"},{"n":137,"type":"single","stem":"女,40 岁。下唇内侧反复破溃形成浅溃疡后愈合,1 个月同一部位又肿起,穿刺抽出蛋清样黏液。切除后病理:黏液池周为肉芽组织与巨噬细胞,无上皮衬里。该病变是( )","options":{"A":"潴留性黏液囊肿(有上皮衬里)","B":"表皮样囊肿","C":"外渗性黏液囊肿(黏液溢入结缔组织形成无上皮衬里的黏液池)","D":"腺淋巴瘤","E":"舌下囊肿"},"answer":"C"},{"n":138,"type":"single","stem":"男,55 岁。舌根部肿物 1 年,活检示黏膜下淋巴组织增生伴上皮轻度萎缩,未见异型细胞。关于舌根黏膜的组织学基础,正确的是( )","options":{"A":"舌根为咀嚼黏膜","B":"舌根上皮全层角化","C":"舌根为特殊黏膜,丝状乳头密集","D":"舌根固有层无淋巴组织","E":"舌根黏膜无乳头,固有层含大量淋巴组织(舌扁桃体),上皮内可有味蕾,黏膜下层有混合性腺"},"answer":"E"},{"n":139,"type":"single","stem":"女,45 岁。舌根部无痛性肿块 2 年,吞咽轻度异物感,颈部无肿大淋巴结。核素扫描示舌根部摄锝浓聚,颈部正常甲状腺位置无显影。最可能的诊断是( )","options":{"A":"舌淋巴管畸形","B":"甲状舌管囊肿","C":"舌甲状腺(异位甲状腺)","D":"舌癌","E":"舌纤维瘤"},"answer":"C"},{"n":140,"type":"single","stem":"男婴,出生 5 天。上颌牙槽嵴黏膜下多个小白色囊性结节,自限不破溃,数周内自行消退。该病变的组织学来源是( )","options":{"A":"血管畸形","B":"含牙囊肿早期","C":"白色念珠菌感染","D":"新生儿牙槽骨内囊肿(婴儿龈囊肿),来源于牙板上皮剩余(Serre 上皮剩余)","E":"表皮样囊肿恶变"},"answer":"D"},{"n":141,"type":"single","stem":"女,12 岁。颈前正中线舌骨上方反复肿胀破溃,溢出淡黄色黏液,瘘口与舌根部相通。最可能的诊断是( )","options":{"A":"甲状舌管瘘","B":"皮样囊肿","C":"颌下腺瘘","D":"淋巴管畸形","E":"鳃裂瘘"},"answer":"A"},{"n":142,"type":"single","stem":"男婴,出生 2 天。上唇正中部自唇红至鼻小柱完全裂开,两侧上唇外侧部形态正常。该畸形的胚胎学基础是( )","options":{"A":"上颌突与内侧鼻突未融合","B":"两侧下颌突未融合","C":"额鼻突发育不全","D":"两侧侧腭突未融合","E":"两侧内侧鼻突(球状突)未在中线融合"},"answer":"E"},{"n":143,"type":"single","stem":"女婴,出生 1 天。左内眦至同侧鼻翼基底呈斜行裂开,泪道冲洗通畅度差,伴同侧面部发育不良。该畸形的胚胎学基础是( )","options":{"A":"两侧下颌突未融合","B":"两侧内侧鼻突未融合","C":"侧腭突未融合","D":"上颌突与同侧外侧鼻突未融合(面斜裂,Tessier 唇-鼻-眼裂系)","E":"鼻中隔过度生长"},"answer":"D"},{"n":144,"type":"single","stem":"女,8 岁。双侧上颌侧切牙缺失、锥形牙,伴有牙列间隙,其余恒牙发育正常,家族中类似表现者 2 人。该牙发育异常最可能的机制是( )","options":{"A":"釉质矿化障碍","B":"乳牙早失导致恒牙缺失","C":"牙板局部发育不足或缺失(侧切牙牙胚未形成),伴形态调控基因(如 PAX9、MSX1)变异","D":"营养缺乏致釉质发育不全","E":"外伤致牙胚破坏"},"answer":"C"},{"n":145,"type":"single","stem":"男,5 岁。发热 3 天后牙龈与唇内侧出现成簇小水疱,破溃形成浅溃疡,患儿流涎拒食。涂片见多核巨细胞,核内嗜酸性包涵体。最可能的诊断是( )","options":{"A":"原发性疱疹性龈口炎(HSV-1)","B":"手足口病(柯萨奇病毒)","C":"疱疹性咽峡炎","D":"坏死性溃疡性龈炎","E":"鹅口疮"},"answer":"A"},{"n":146,"type":"single","stem":"女,23 岁。口腔黏膜多处糜烂伴唇部血痂,手背与小腿见环形靶形红斑,近期服用磺胺类药物。最可能的诊断是( )","options":{"A":"多形红斑(药物诱发)","B":"扁平苔藓","C":"多形性腺瘤恶变","D":"天疱疮","E":"盘状红斑狼疮"},"answer":"A"},{"n":147,"type":"single","stem":"女,55 岁。牙龈反复起疱、剥脱性龈炎样表现 1 年,双眼异物感、结膜瘢痕化。活检:上皮下疱,DIF 示基底膜带线状 IgG 与 C3 沉积。最可能的诊断是( )","options":{"A":"大疱性类天疱疮(皮肤型)","B":"线状 IgA 病","C":"糜烂型扁平苔藓","D":"寻常型天疱疮","E":"黏膜类天疱疮(瘢痕性类天疱疮)"},"answer":"E"},{"n":148,"type":"single","stem":"女婴,出生 10 天。上颌牙槽嵴见 1 cm 紫红色光滑肿块,生长迅速,母孕期正常。活检示富含内皮细胞的毛细血管增生伴出血。最可能的诊断是( )","options":{"A":"先天性龈瘤(先天性(epulis)婴儿牙龈瘤)","B":"血管畸形","C":"横纹肌肉瘤","D":"神经纤维瘤","E":"淋巴管瘤"},"answer":"A"},{"n":149,"type":"single","stem":"男,34 岁。下前牙区牙龈局限性紫红色肿块 3 个月,易出血,局部有牙石。切除后病理:富血管肉芽组织、大量毛细血管与炎症细胞,表面上皮萎缩,无异型细胞。最可能的诊断是( )","options":{"A":"妊娠期龈瘤(无妊娠依据)","B":"血管肉瘤","C":"纤维瘤","D":"化脓性肉芽肿","E":"外周性巨细胞肉芽肿"},"answer":"D"},{"n":150,"type":"single","stem":"女,19 岁。右下颌体部单房透射影 2 cm,边界清楚、无含牙,相应牙活力正常,穿刺抽出淡黄色清亮液体。术中见骨内空腔,几无内容物。病理最可能为( )","options":{"A":"动脉瘤样骨囊肿","B":"含牙囊肿","C":"单纯性骨囊肿(外伤性/空腔性骨囊肿),骨腔空虚或含少量液体,无上皮衬里","D":"根尖周囊肿","E":"牙源性角化囊肿"},"answer":"C"},{"n":151,"type":"single","stem":"男,30 岁。鼻翼旁上颌前部黏膜下囊性肿块,内眦处轻度膨隆,穿刺液含黏液与胆固醇结晶。最可能的诊断是( )","options":{"A":"鼻腭管囊肿","B":"根尖周囊肿","C":"含牙囊肿","D":"球上颌囊肿","E":"鼻唇囊肿(鼻牙槽囊肿),位于鼻翼基部牙槽突软组织内,与牙无关"},"answer":"E"},{"n":152,"type":"single","stem":"男,7 岁。下颌恒中切牙区萌出部位蓝紫色半球形隆起,质软,表面黏膜正常,乳牙已脱落。最可能的诊断是( )","options":{"A":"黏液囊肿","B":"血管畸形","C":"萌出囊肿(滤泡囊肿),缩余釉上皮与黏膜之间积液所致","D":"婴儿龈囊肿","E":"含牙囊肿"},"answer":"C"},{"n":153,"type":"single","stem":"女,12 岁。上颌前部阻生牙区 X 线示多发小团块状高密度影,影似小牙,周边有透射带环绕。术后病理示多个大小不等、形态各异的牙样结构,中心含牙髓样组织。最可能的诊断是( )","options":{"A":"牙源性钙化上皮瘤","B":"成釉细胞纤维牙瘤","C":"混合性牙瘤","D":"组合性牙瘤","E":"骨化纤维瘤"},"answer":"D"},{"n":154,"type":"single","stem":"男,13 岁。左下颌磨牙区缓慢膨大 2 年,X 线示单房透射影伴小钙化点,含未萌磨牙。病理:成釉器样上皮岛(外周柱状、中央星网状)+细胞丰富幼稚间质(似牙乳头)。最可能的诊断是( )","options":{"A":"成釉细胞纤维瘤","B":"牙源性黏液瘤","C":"含牙囊肿","D":"成釉细胞瘤","E":"成釉细胞纤维牙瘤"},"answer":"A"},{"n":155,"type":"single","stem":"男,58 岁。右下颌磨牙后区溃疡 3 个月,表面呈乳头状/疣状增生,质硬,活检示上皮呈宽乳头状外生性增生、伴钝性推挤式向下生长,基底膜完整,细胞异型轻。最可能的诊断是( )","options":{"A":"乳头状瘤","B":"颗粒细胞瘤","C":"白斑疣状增生","D":"普通型鳞状细胞癌","E":"疣状癌"},"answer":"E"},{"n":156,"type":"single","stem":"女,50 岁。腮腺实性肿块,术中冰冻:肿瘤细胞呈腺泡样、含嗜碱性酶原颗粒,实性片状与微囊结构并存,部分细胞空泡状。最可能的诊断是( )","options":{"A":"嗜酸性腺瘤","B":"腺样囊性癌","C":"基底细胞腺瘤","D":"腺泡细胞癌","E":"多形性腺瘤"},"answer":"D"},{"n":157,"type":"single","stem":"男,67 岁。腮腺下极单发实性肿块,病理示肿瘤细胞胞质充满嗜酸性细颗粒,排列成实性梁状与小管,间质少,包膜基本完整。最可能的诊断是( )","options":{"A":"腺淋巴瘤","B":"多形性腺瘤嗜酸化生","C":"嗜酸性腺瘤(oncocytoma)","D":"腺泡细胞癌","E":"嗜酸细胞癌"},"answer":"C"},{"n":158,"type":"single","stem":"女,45 岁。腭部无痛性实性肿块,病理:索状、梁状与管状排列的基底样细胞,外周细胞栅栏状排列,可见膜性型基底膜样玻璃样带,无筛孔结构与嗜神经浸润。最可能的诊断是( )","options":{"A":"基底细胞腺瘤","B":"基底细胞腺癌","C":"多形性低度恶性腺癌","D":"腺样囊性癌","E":"多形性腺瘤"},"answer":"A"},{"n":159,"type":"single","stem":"男,46 岁。右下颌第一磨牙根尖区 X 线示单房透射影,牙髓活力测试正常,拔牙时发现囊肿位于牙根侧方、不与根尖孔相通。病理:衬里上皮薄,部分为纤毛柱状细胞,囊壁炎症轻。最可能的诊断是( )","options":{"A":"鼻腭管囊肿","B":"牙源性角化囊肿","C":"根尖周囊肿","D":"含牙囊肿","E":"牙旁囊肿(炎症性颊侧牙周囊肿,或发育性者须与根侧囊肿鉴别)"},"answer":"E"},{"n":160,"type":"single","stem":"女,60 岁。下颌骨体部无痛性膨大 2 年,X 线示磨牙区溶骨性透射影、边界不清,牙根呈漂浮状。病理:异型鳞状上皮细胞巢浸润骨组织,无口腔黏膜原发病灶,牙周黏膜未见异常。最可能的诊断是( )","options":{"A":"原发性骨内鳞状细胞癌(颌骨中心性鳞癌)","B":"成釉细胞瘤","C":"骨肉瘤","D":"牙源性角化囊肿恶变","E":"转移性鳞癌(已排除口腔黏膜原发灶者仍需排除远处原发)"},"answer":"A"},{"n":161,"type":"single","stem":"男,52 岁。全口牙龈退缩、根面暴露,遇冷风及酸甜食物时出现短暂锐痛,刺激去除后疼痛立即消失;探诊根面敏感,未见龋损及充填体,牙髓活力测试正常。该疼痛产生的主要机制是( )","options":{"A":"牙本质小管内液体流动,机械性刺激牙髓神经末梢","B":"成牙本质细胞突起的机械性牵拉直接产生疼痛","C":"牙髓腔内炎症介质直接激活无髓鞘神经纤维","D":"牙骨质层板间液体渗透引起化学性刺激","E":"釉质裂纹将温度直接传导至牙髓"},"answer":"A"},{"n":162,"type":"single","stem":"女,35 岁。因上前牙唇面釉质发育不全行复合树脂修复,术中以 35% 磷酸酸蚀釉质 30 秒,冲洗吹干后表面呈均匀白垩色。此时釉质表层发生的改变是( )","options":{"A":"表层釉质再矿化形成致密层","B":"有机基质完全溶解而无机晶体完好","C":"釉柱横纹消失、釉质变透明","D":"釉柱周缘与柱间质选择性脱矿,形成微孔隙层","E":"釉质整体均匀溶解,表面变得光滑"},"answer":"D"},{"n":163,"type":"single","stem":"男,45 岁。左下第一磨牙残根拔除,拔除前 X 线片示根尖区牙根增粗呈球状,根尖周见边界清楚的透射影。镜下最可能的改变是( )","options":{"A":"牙本质小管扩张、管周牙本质溶解","B":"牙周膜内出现成片异位骨化","C":"牙骨质呈层板状增生、含部分细胞性牙骨质,根尖区增厚","D":"牙髓腔内牙本质吸收形成空洞","E":"根尖区牙乳头残留形成牙本质瘤"},"answer":"C"},{"n":164,"type":"single","stem":"女,40 岁。因正畸治疗需拔除前磨牙,术前 X 线示髓室内有境界清楚的阻射团块,牙体无龋。拔牙后镜下见髓室内游离钙化团块,周围牙髓组织基本正常。该病变的本质是( )","options":{"A":"牙髓坏死后的营养不良性钙化","B":"牙骨质瘤","C":"牙本质瘤","D":"继发性牙本质过度沉积","E":"髓石,牙髓内钙盐沉积形成的钙化团块"},"answer":"E"},{"n":165,"type":"single","stem":"男,60 岁。右上第一磨牙深龋已充填 10 年,近期因咬硬物牙体劈裂而拔除。镜下见充填体下方牙本质小管内成牙本质细胞突起变性、小管被矿物盐封闭,该区域染色较深。此区域称为( )","options":{"A":"脱矿层","B":"修复性牙本质","C":"死区","D":"透明层","E":"罩牙本质"},"answer":"C"},{"n":166,"type":"single","stem":"男,30 岁。全口牙龈色粉、质韧,探诊无出血,探诊深度 2 mm,X 线示牙槽嵴顶未见吸收。活检标本中,结合上皮与牙面的附着方式是( )","options":{"A":"上皮细胞以张力丝直接插入釉质晶体之间","B":"上皮以桥粒与釉柱鞘直接连接","C":"上皮下结缔组织纤维垂直插入釉质","D":"借基板与半桥粒附着,结合上皮宽度约 0.25~1.35 mm","E":"上皮细胞与牙面间由牙骨质层黏附"},"answer":"D"},{"n":167,"type":"single","stem":"女,48 岁。腮腺肿物 2 年,镜下见肿瘤由双层细胞构成的管状结构,部分区域出现鳞状化生与黏液细胞。关于该肿瘤的组织发生,目前认为最可能的起源细胞位于( )","options":{"A":"闰管与纹管交界处的储备细胞","B":"成熟的肌上皮细胞","C":"导管周围成纤维细胞","D":"排泄管基底细胞","E":"浆液性腺泡细胞"},"answer":"A"},{"n":168,"type":"single","stem":"男,55 岁。腮腺肿瘤镜下见上皮与肌上皮两种细胞成分,需判断肌上皮是否存在以协助鉴别良恶性。下列免疫组化标记组合中最能标示肌上皮细胞的是( )","options":{"A":"仅 S-100 强阳性","B":"仅细胞角蛋白强阳性","C":"仅 CD68 阳性","D":"仅波形蛋白阳性","E":"细胞角蛋白与波形蛋白双表达,并表达 calponin、p63、平滑肌肌动蛋白"},"answer":"E"},{"n":169,"type":"single","stem":"女,28 岁。开口初弹响伴关节区钝痛 3 个月,MRI 示关节盘前移位。该关节盘的组织学构成是( )","options":{"A":"纤维软骨,含典型成软骨细胞带","B":"滑膜性组织,表面衬以滑膜细胞","C":"透明软骨,含大量软骨陷窝","D":"致密纤维结缔组织,几乎无血管神经,胶原以Ⅰ型为主","E":"疏松结缔组织,血管丰富"},"answer":"D"},{"n":170,"type":"single","stem":"男,40 岁。硬腭中线旁肿物半年,表面黏膜完整光滑,活检见黏膜下成团黏液性腺泡。关于该处黏膜与腺体的组织学关系,正确的是( )","options":{"A":"为被覆黏膜,腺体位于疏松黏膜下层","B":"上皮为正角化,腺体位于骨组织内","C":"为咀嚼黏膜、无黏膜下层,腺体位于黏膜与骨膜之间","D":"有厚黏膜下层,腺体位于脂肪组织中","E":"上皮无角化,腺体紧邻上皮下分布"},"answer":"C"},{"n":171,"type":"single","stem":"女,20 岁。正畸加力 1 个月后上前牙松动度增加,X 线未见牙槽骨明显吸收。此时牙周膜最主要的改变是( )","options":{"A":"压力侧主纤维束排列紊乱、破骨细胞性骨吸收,张力侧成骨活跃","B":"牙周膜宽度显著变窄、纤维玻璃样变","C":"主纤维束完全断裂,牙周膜坏死","D":"牙周膜被炎性肉芽组织替代","E":"牙周膜内出现大片黏液样变性"},"answer":"A"},{"n":172,"type":"single","stem":"男,38 岁。因慢性根尖周炎行根尖周囊肿摘除,囊壁衬里为复层鳞状上皮。该上皮最可能的来源是( )","options":{"A":"口腔黏膜上皮植入","B":"呼吸道上皮化生","C":"缩余釉上皮","D":"牙板上皮剩余(Serres 上皮剩余)","E":"牙周膜内的上皮剩余(Malassez 上皮剩余)"},"answer":"E"},{"n":173,"type":"single","stem":"男,8 岁。颈前中线舌骨下方触及 3 cm 囊性肿物,随吞咽及伸舌上下移动,表面无红肿压痛。该病变的胚胎学基础是( )","options":{"A":"甲状舌管未退化,残留上皮增殖并囊性变","B":"舌盲孔上皮异位植入","C":"颈窦残留","D":"鳃弓间充质残留","E":"第二鳃裂未闭合"},"answer":"A"},{"n":174,"type":"single","stem":"女,新生儿。出生后发现硬腭中线至软腭全层裂开,喂养时乳汁自鼻腔反流。该畸形最主要的胚胎学机制是( )","options":{"A":"球状突退化不全","B":"下颌突融合失败","C":"上颌突发育过度","D":"侧腭突未上抬至水平位并与鼻中隔融合","E":"舌体下降过早"},"answer":"D"},{"n":175,"type":"single","stem":"男,12 岁。X 线示下颌第一前磨牙为单根、下颌第一磨牙为两根,牙根形态与数目正常。决定牙根数目与形态的结构是( )","options":{"A":"牙囊","B":"牙乳头","C":"Hertwig 上皮根鞘","D":"缩余釉上皮","E":"成釉器星网状层"},"answer":"C"},{"n":176,"type":"single","stem":"女,9 岁。左上乳中切牙未脱落,X 线示恒中切牙牙冠位于其腭侧、牙根发育约 3/4。该乳牙滞留的主要机制是( )","options":{"A":"牙板残留形成多生牙","B":"乳牙牙髓坏死","C":"乳牙牙根发育过度","D":"恒牙先天缺失","E":"恒牙萌出方向异常,未压迫乳牙根使其吸收"},"answer":"E"},{"n":177,"type":"single","stem":"男,6 岁。双侧面颊无痛性对称性膨隆,X 线示双侧下颌骨多房透射影、边界清楚,其父有类似病史。镜下最可能的改变是( )","options":{"A":"成片异型浆细胞浸润","B":"上皮岛与星网状层结构","C":"纤维结缔组织增生伴散在多核巨细胞","D":"黏液软骨样基质伴导管结构","E":"层板骨破坏伴干酪样坏死"},"answer":"C"},{"n":178,"type":"single","stem":"女,25 岁。右侧颈上部、胸锁乳突肌前缘触及囊性肿物,穿刺得浑浊液体。镜下见囊壁衬以复层鳞状上皮,上皮下见大量淋巴组织及淋巴滤泡。该囊肿来源于( )","options":{"A":"甲状舌管残留","B":"牙源性上皮剩余","C":"咽囊黏液腺异位","D":"第二鳃裂(颈窦)上皮残留","E":"腮腺导管扩张"},"answer":"D"},{"n":179,"type":"single","stem":"男,45 岁。右下颌下腺区硬性肿块 1 年,偶有进食后胀痛;超声示腺体弥漫性肿大、导管扩张。镜下最可能的改变是( )","options":{"A":"小叶间纤维化、腺泡萎缩消失、导管扩张伴慢性炎症","B":"上皮与肌上皮双相增生形成管状结构","C":"大量淋巴上皮岛伴淋巴滤泡形成","D":"腺泡细胞内出现病毒包涵体","E":"腺泡增生伴嗜酸性粒细胞浸润"},"answer":"A"},{"n":180,"type":"single","stem":"男,12 岁。下颌骨体部溶骨性病变,X 线呈穿凿样透射影、边界尚清;镜下见片状胞质淡染、核有沟的细胞,伴大量嗜酸性粒细胞浸润。最可能的诊断是( )","options":{"A":"化脓性颌骨骨髓炎","B":"嗜酸性淋巴肉芽肿","C":"伯基特淋巴瘤","D":"骨纤维结构不良","E":"朗格汉斯细胞组织细胞增生症(嗜酸性肉芽肿)"},"answer":"E"},{"n":181,"type":"single","stem":"女,18 岁。全口牙龈弥漫性增生覆盖牙冠 1/2,质地坚韧、色粉,无服药史,其兄有类似表现。镜下最可能的改变是( )","options":{"A":"大量浆细胞浸润伴上皮溃疡","B":"上皮异常增生伴角化珠形成","C":"毛细血管增生伴中性粒细胞浸润","D":"牙龈固有层致密胶原纤维增生,炎症细胞少","E":"上皮下淀粉样物质沉积"},"answer":"D"},{"n":182,"type":"single","stem":"男,35 岁。咀嚼槟榔 10 年,近 1 年张口受限,双颊黏膜灰白、触之僵硬呈板状。镜下最特征性的改变是( )","options":{"A":"固有层大量嗜酸性粒细胞浸润","B":"上皮过度角化伴重度异常增生","C":"黏膜下胶原纤维玻璃样变,上皮萎缩,血管减少","D":"上皮下疱形成","E":"黏膜下层脂肪组织增生"},"answer":"C"},{"n":183,"type":"single","stem":"男,45 岁。全口深牙周袋,探诊深度 6~8 mm,探诊出血明显,附着丧失 5 mm。龈下菌斑中与病变进展关系最密切的微生物是( )","options":{"A":"牙龈卟啉单胞菌、福赛坦氏菌与齿垢密螺旋体组成的红色复合体","B":"变形链球菌与乳杆菌","C":"粘性放线菌与内氏放线菌","D":"血链球菌与轻链球菌","E":"白色念珠菌与金黄色葡萄球菌"},"answer":"A"},{"n":184,"type":"single","stem":"男,14 岁。上颌前牙区阻生,X 线示阻射团块伴窄透射晕,其中可见多个小牙样结构。镜下见多个发育不全的牙样结构,釉质、牙本质与牙骨质排列关系类似正常牙。该病变是( )","options":{"A":"混合性牙瘤(组织紊乱、无牙形)","B":"牙源性腺样瘤","C":"成釉细胞瘤","D":"牙骨质化纤维瘤","E":"组合性牙瘤"},"answer":"E"},{"n":185,"type":"single","stem":"女,60 岁。硬腭无痛性肿物 2 年,镜下见形态单一的立方细胞构成管状与小梁状结构,可见神经周侵犯,细胞异型性不明显。最可能的诊断是( )","options":{"A":"多形性低度恶性腺癌","B":"多形性腺瘤","C":"黏液表皮样癌","D":"基底细胞腺瘤","E":"腺样囊性癌"},"answer":"A"},{"n":186,"type":"single","stem":"男,45 岁。硬腭后部无痛性溃疡 3 周,边界清楚、无硬结。活检见腺小叶轮廓保留,腺泡与导管鳞状化生,伴坏死与炎症。最需鉴别的是( )","options":{"A":"韦格纳肉芽肿","B":"腺样囊性癌","C":"恶性黑色素瘤","D":"黏液表皮样癌与鳞状细胞癌","E":"多形性腺瘤"},"answer":"D"},{"n":187,"type":"single","stem":"女,30 岁。右下第一磨牙拔除后 2 年,拔牙窝区 X 线见圆形透射影、边界清楚,无临床症状。镜下囊壁衬以薄层复层鳞状上皮、无角化,上皮下炎症轻微。最可能的诊断是( )","options":{"A":"根尖周肉芽肿","B":"牙源性角化囊肿","C":"残余囊肿","D":"含牙囊肿","E":"单纯性骨囊肿"},"answer":"C"},{"n":188,"type":"single","stem":"男,20 岁。下颌骨多发透射影,病理为牙源性角化囊肿;双手掌跖见多处凹陷,胸片示肋骨分叉。该综合征的致病基因是( )","options":{"A":"NF1","B":"RET","C":"APC","D":"SH3BP2","E":"PTCH1"},"answer":"E"},{"n":189,"type":"single","stem":"男,15 岁。左下第一磨牙龋坏伴根尖周炎,下颌骨下缘 X 线见局限性层状骨膜成骨、皮质增厚。镜下见致密层板骨与哈弗系统,炎症细胞少。最可能的诊断是( )","options":{"A":"骨纤维结构不良","B":"骨化性纤维瘤","C":"慢性骨髓炎伴增生性骨膜炎(Garre 硬化性骨髓炎)","D":"化脓性骨髓炎伴死骨形成","E":"骨肉瘤"},"answer":"C"},{"n":190,"type":"single","stem":"男,40 岁。进食时右下颌下腺反复肿胀、胀痛,餐后逐渐缓解;口底触及硬结,挤压见导管口少量浑浊唾液。该病变最主要的病理变化是( )","options":{"A":"腺体内干酪样坏死","B":"纤维组织内出现黏液池","C":"腺上皮异型增生","D":"导管内结石形成,伴导管扩张、慢性炎症与腺泡萎缩","E":"腺泡弥漫性增生"},"answer":"D"},{"n":191,"type":"single","stem":"病例 男，45 岁。右下后牙遇冷热酸痛 3 个月，近 1 周出现自发性、阵发性剧痛，夜间加重，疼痛不能定位。检查：46 牙合面深龋，探诊已穿髓，探痛明显，叩痛（±），不松动，牙龈无红肿及瘘管。X 线示龋损达牙本质深层，根尖周未见透射影。该牙最可能的诊断是( )","options":{"A":"慢性牙髓炎急性发作","B":"牙本质敏感症","C":"可复性牙髓炎","D":"牙髓坏死","E":"急性根尖周炎"},"answer":"A"},{"n":192,"type":"single","stem":"病例 男，45 岁。右下后牙遇冷热酸痛 3 个月，近 1 周出现自发性、阵发性剧痛，夜间加重，疼痛不能定位。检查：46 牙合面深龋，探诊已穿髓，探痛明显，叩痛（±），不松动，牙龈无红肿及瘘管。X 线示龋损达牙本质深层，根尖周未见透射影。镜下该牙牙髓最可能出现的改变是( )","options":{"A":"成牙本质细胞层完整,牙髓内无炎症细胞浸润","B":"穿髓孔附近牙髓充血、中性粒细胞浸润并形成小脓肿,其外周为肉芽组织","C":"牙髓细胞与血管完全消失,呈均匀红染的坏死物","D":"牙髓内广泛钙化,根管部分闭锁","E":"牙髓网状萎缩,细胞间液体潴留"},"answer":"B"},{"n":193,"type":"single","stem":"病例 女，48 岁。刷牙出血 5 年，近 1 年右下后牙松动。检查：全口牙龈红肿，探诊出血（＋）；46 牙周袋深 6 mm，附着丧失 5 mm，松动Ⅱ度。X 线示 46 近中牙槽骨垂直吸收达根长 1/2。 该牙周袋的形成机制主要是( )","options":{"A":"结合上皮向冠方增殖,形成假性牙周袋","B":"结合上皮向根方增殖移位并与牙面分离,袋底位于釉牙骨质界根方","C":"牙龈结缔组织增生使龈缘向冠方移动","D":"牙槽骨增生压迫牙龈所致","E":"牙骨质增生使袋底向冠方移位"},"answer":"B"},{"n":194,"type":"single","stem":"病例 女，48 岁。刷牙出血 5 年，近 1 年右下后牙松动。检查：全口牙龈红肿，探诊出血（＋）；46 牙周袋深 6 mm，附着丧失 5 mm，松动Ⅱ度。X 线示 46 近中牙槽骨垂直吸收达根长 1/2。 该患者牙龈炎症细胞浸润最密集的部位是( )","options":{"A":"牙槽骨的骨髓腔","B":"牙龈上皮的角化层","C":"结合上皮的细胞间隙内","D":"牙周膜主纤维束内","E":"龈沟(袋)上皮下方的结缔组织"},"answer":"E"},{"n":195,"type":"single","stem":"病例 女，48 岁。刷牙出血 5 年，近 1 年右下后牙松动。检查：全口牙龈红肿，探诊出血（＋）；46 牙周袋深 6 mm，附着丧失 5 mm，松动Ⅱ度。X 线示 46 近中牙槽骨垂直吸收达根长 1/2。 该患者牙槽骨吸收的直接效应细胞是( )","options":{"A":"成骨细胞","B":"浆细胞","C":"成纤维细胞","D":"破骨细胞","E":"肥大细胞"},"answer":"D"},{"n":196,"type":"single","stem":"病例 男婴，出生 3 天。左侧上唇自唇红缘至鼻底完全裂开，同侧牙槽嵴亦有裂隙，鼻翼塌陷。家族中无类似病史，母亲孕期未服用特殊药物。 该畸形发生的胚胎学基础是( )","options":{"A":"两侧内侧鼻突未融合","B":"两侧下颌突未融合","C":"上颌突与同侧内侧鼻突未融合","D":"两侧侧腭突未融合","E":"上颌突与同侧外侧鼻突未融合"},"answer":"C"},{"n":197,"type":"single","stem":"若该患儿同时存在腭裂,其形成的关键时期约为胚胎( )","options":{"A":"第 8~12 周","B":"第 7 周","C":"第 5 周","D":"第 3 周","E":"第 16 周"},"answer":"A"},{"n":198,"type":"single","stem":"病例 男，58 岁。左舌侧缘白色斑块 2 年，近 2 个月表面变粗糙并出现红斑及小溃疡，偶有疼痛。吸烟 30 年，每日 20 支。检查：左舌腹后份 1.5 cm×1.0 cm 非均质白斑，红斑区触之稍硬，颌下及颈部未触及肿大淋巴结。活检：上皮表层不全角化，棘层增生；上皮下 1/2 以上细胞极性紊乱，核分裂象增多，可见核异型；基底膜完整。 该病变最可能的诊断是( )","options":{"A":"原位癌","B":"口腔白斑伴中度上皮异常增生","C":"口腔白斑伴轻度上皮异常增生","D":"口腔白斑伴重度上皮异常增生","E":"鳞状细胞癌(早期浸润)"},"answer":"D"},{"n":199,"type":"single","stem":"判断该病变生物学风险最重要的指标是( )","options":{"A":"上皮异常增生的程度及基底膜是否完整","B":"白斑的面积大小","C":"患者吸烟年限","D":"病变是否对称","E":"有无自觉疼痛"},"answer":"A"},{"n":200,"type":"single","stem":"随访中若见异型上皮细胞突破基底膜进入下方结缔组织,诊断应改为( )","options":{"A":"增殖性疣状白斑","B":"疣状癌","C":"鳞状细胞癌","D":"原位癌","E":"重度上皮异常增生"},"answer":"C"}]},{"id":"u3","paper":"口腔组织病理学","subject":"第 3 单元 · 题 201–300","questions":[{"n":201,"type":"single","stem":"病例 男，34 岁。上前牙外伤后牙冠变色 2 年，近 1 个月咬合时轻微疼痛。检查：21 牙冠灰褐色，无龋，叩痛（＋），不松动；唇侧牙龈近根尖处可见一小瘘管，挤压时有脓液溢出。X 线示 21 根尖区 8 mm×6 mm 透射影，边界较清。 该牙最可能的诊断是( )","options":{"A":"根尖周囊肿","B":"牙髓坏死继发慢性根尖周炎","C":"牙周脓肿","D":"急性根尖周脓肿","E":"慢性牙髓炎"},"answer":"B"},{"n":202,"type":"single","stem":"镜下该病变最可能的表现是( )","options":{"A":"根尖周组织内见上皮衬里的囊腔,囊壁炎症轻","B":"根尖周组织坏死液化形成脓腔,周围为肉芽组织及纤维组织增生","C":"根尖周组织内仅见纤维组织增生,无炎症细胞","D":"根尖区骨组织增生形成致密骨块","E":"根尖周组织内见大量泡沫细胞及胆固醇结晶"},"answer":"B"},{"n":203,"type":"single","stem":"病例 男，23 岁。牙龈疼痛、出血伴口臭 5 天，进食困难。检查：体温 37.8 ℃；下前牙龈乳头呈火山口样坏死缺损，表面覆灰白色假膜，去除假膜后创面易出血；口臭明显；颌下淋巴结肿大压痛。血常规示白细胞轻度升高。 该患者最可能的诊断是( )","options":{"A":"疱疹性龈口炎","B":"白血病性龈病损","C":"药物性牙龈增生","D":"慢性龈炎","E":"急性坏死性溃疡性龈炎"},"answer":"E"},{"n":204,"type":"single","stem":"病变区涂片最可能查见的病原体是( )","options":{"A":"金黄色葡萄球菌","B":"放线菌","C":"单纯疱疹病毒","D":"梭形杆菌与螺旋体","E":"白色念珠菌菌丝"},"answer":"D"},{"n":205,"type":"single","stem":"该病变假膜的主要成分是( )","options":{"A":"胶原纤维玻璃样变产物","B":"纤维素、坏死组织、炎症细胞与细菌的凝结物","C":"上皮细胞增生形成的角化物","D":"免疫复合物沉积","E":"黏液与唾液蛋白的混合物"},"answer":"B"},{"n":206,"type":"single","stem":"病例 男婴，出生 1 天。口腔检查见硬腭中线自切牙孔至软腭完全裂开，与鼻腔相通，喂养时乳汁自鼻腔溢出。母亲孕期无特殊用药史，家族无类似病史。 该畸形发生的胚胎学基础是( )","options":{"A":"两侧内侧鼻突未融合","B":"两侧侧腭突未融合或未正常上抬","C":"上颌突与外侧鼻突未融合","D":"鼻中隔发育过度","E":"舌体下降延迟"},"answer":"B"},{"n":207,"type":"single","stem":"该畸形的修复手术一般宜在( )","options":{"A":"出生后 1~2 岁、语音发育前","B":"6 岁以后","C":"12 岁以后","D":"出生后 1 周内","E":"成年后"},"answer":"A"},{"n":208,"type":"single","stem":"病例 男，60 岁。左舌侧缘溃疡 2 个月不愈，逐渐增大并伴疼痛，向耳颞部放射。吸烟 40 年，每日 20 支，长期饮白酒。检查：左舌侧缘中 1/3 处 2.5 cm×1.8 cm 溃疡，边缘隆起外翻、基底硬、固定于深部组织，触之易出血；舌活动轻度受限。左侧颈深上可触及 2 cm 淋巴结，质硬、活动度差。 该患者最可能的诊断是( )","options":{"A":"创伤性溃疡","B":"梅毒性溃疡","C":"舌结核性溃疡","D":"复发性阿弗他溃疡","E":"舌鳞状细胞癌伴颈淋巴结转移"},"answer":"E"},{"n":209,"type":"single","stem":"若镜下见癌巢中央出现层状角化物、细胞间可见细胞间桥,其分化程度应判为( )","options":{"A":"低分化","B":"中分化","C":"高分化","D":"未分化","E":"原位癌"},"answer":"C"},{"n":210,"type":"single","stem":"该肿瘤最主要的转移途径是( )","options":{"A":"血行转移至肺","B":"沿神经扩散至颅内","C":"直接蔓延至对侧舌","D":"淋巴道转移至颈深上淋巴结","E":"种植性转移至口底"},"answer":"D"},{"n":211,"type":"single","stem":"病例 男，34 岁。右下第一磨牙咬合面窝沟黑褐色 2 年，近 1 个月冷热刺激痛明显，食物嵌塞痛，无自发痛与夜间痛。检查：46 咬合面深龋洞，探诊质软、探痛敏感，未穿髓，叩痛（－），不松动。X 线示龋损达牙本质中层，根尖周未见异常。 该牙龋损的病理类型及 X 线/临床形态特点是( )","options":{"A":"根面龋,沿牙骨质层板侧向扩展","B":"平滑面龋,底向釉质表面","C":"窝沟龋,病损呈三角形、底向釉质表面、顶指向牙本质深处","D":"静止龋,病损表面再矿化","E":"继发龋,沿充填体边缘扩展"},"answer":"C"},{"n":212,"type":"single","stem":"若将该牙龋损制备成磨片,由病损深层至表面最可能观察到的牙本质改变顺序是( )","options":{"A":"透明层—细菌侵入层—脱矿层—坏死崩解层","B":"坏死崩解层—细菌侵入层—脱矿层—透明层","C":"脱矿层—透明层—细菌侵入层—坏死崩解层","D":"细菌侵入层—透明层—脱矿层—坏死崩解层","E":"透明层—脱矿层—细菌侵入层—坏死崩解层"},"answer":"E"},{"n":213,"type":"single","stem":"该牙釉质龋损磨片上,由表层向深层(由外向内)的分层是( )","options":{"A":"表层—病损体部—暗层—透明层","B":"透明层—暗层—病损体部—表层","C":"暗层—透明层—表层—病损体部","D":"病损体部—表层—透明层—暗层","E":"表层—暗层—病损体部—透明层"},"answer":"A"},{"n":214,"type":"single","stem":"治疗过程中若去除腐质后意外穿髓、露髓孔小于 1 mm 且出血鲜红,此时的诊断与处理原则是( )","options":{"A":"牙髓息肉,切除后充填","B":"意外露髓、可复性牙髓状态,可行直接盖髓术并暂封观察","C":"根尖周炎,根尖手术","D":"急性牙髓炎,牙髓摘除术","E":"牙髓坏死,根管治疗"},"answer":"B"},{"n":215,"type":"single","stem":"病例 女，47 岁。全口牙龈出血伴口臭 3 年，近半年上前牙移位出现缝隙。检查：全口菌斑牙石中量，牙龈红肿易出血；11、21 牙周袋 6 mm，探诊附着丧失 4 mm，松动Ⅰ度；全口牙槽骨水平吸收达根长 1/3，11、21 区吸收更重。该患者真性牙周袋形成的组织学核心是( )","options":{"A":"牙龈增生使龈缘向冠方移动形成假性袋","B":"牙周膜水肿撑开间隙","C":"牙槽骨增生推挤牙龈","D":"结合上皮向根方增殖移位并与牙面分离,袋底位于釉牙骨质界根方","E":"牙骨质沉积使龈沟变深"},"answer":"D"},{"n":216,"type":"single","stem":"牙周袋壁组织中最具代表性的病理变化组合是( )","options":{"A":"袋壁全层坏死","B":"结缔组织完全玻璃样变","C":"袋壁以中性粒细胞单一浸润为主","D":"牙周膜主纤维完整排列如常","E":"袋壁上皮增厚钉突伸长、结缔组织内大量浆细胞与淋巴细胞浸润、胶原破坏"},"answer":"E"},{"n":217,"type":"single","stem":"该患者牙槽骨水平吸收的直接效应细胞与调节机制是( )","options":{"A":"骨细胞直接溶解骨基质","B":"破骨细胞在 RANKL/M-CSF 等诱导下分化活化,贴附骨面形成吸收陷窝","C":"破牙细胞吸收牙槽骨","D":"牙周膜成纤维细胞吞噬骨基质","E":"成骨细胞在细胞因子 RANKL/M-CSF 作用下直接吸收骨"},"answer":"B"},{"n":218,"type":"single","stem":"对 11、21 区更重吸收的骨组织学基础,解释正确的是( )","options":{"A":"前牙区骨小梁粗大致密,故吸收更慢","B":"上前牙根尖孔更大","C":"上前牙唇侧骨板薄(骨开窗、骨开裂好发),炎症破坏时更易吸收","D":"前牙牙周膜神经支配更丰富","E":"上前牙区无束状骨"},"answer":"C"},{"n":219,"type":"single","stem":"病例 女，30 岁。颈前正中线舌骨上方肿物 2 年，随吞咽上下移动，近期感染破溃形成瘘口，溢出黏液。同时因聘部不适就诊发现舌根部隆起，触之较韧。 该颈部肿物最可能的诊断与胚胎学基础是( )","options":{"A":"甲状舌管囊肿,甲状舌管未完全退化","B":"淋巴管畸形","C":"鳃裂囊肿,第二鳃弓残余","D":"皮样囊肿,表皮植入","E":"颌下腺囊肿,导管阻塞"},"answer":"A"},{"n":220,"type":"single","stem":"舌根部的组织来源与感觉神经支配是( )","options":{"A":"舌根来自外侧鼻突","B":"舌体来源(第一鳃弓),三叉神经支配","C":"舌根来自下颌突,下牙槽神经支配","D":"舌根来自第二、三、四鳃弓(联合突),感觉由舌咽神经等支配","E":"舌根来自额鼻突,嗅神经支配"},"answer":"D"},{"n":221,"type":"single","stem":"若术中发现该瘘管上端止于舌盲孔,则该部位对应的胚胎学标志是( )","options":{"A":"奇结节与联合突的交界,甲状腺起始下降处,也是舌体与舌根的分界","B":"第一与第二鳃弓外胚层交界","C":"侧舌隆突融合点","D":"外侧鼻突融合点","E":"上颌突与内侧鼻突融合点"},"answer":"A"},{"n":222,"type":"single","stem":"术中活检舌根部黏膜,其组织学特点是( )","options":{"A":"丝状乳头丰富、角化明显","B":"无舌乳头,固有层含大量淋巴组织(舌扁桃体),上皮内可有味蕾","C":"与颊黏膜相同,有厚黏膜下层","D":"被覆假复层纤毛柱状上皮","E":"固有层为脂肪组织"},"answer":"B"},{"n":223,"type":"single","stem":"病例 女，38 岁。口干、眼干 4 年，进食干性食物需水送服，双侧腮腺反复肿大。检查：全口多发龋（猛性龋），口腔黏膜干燥、舌背光滑发红。唇腺活检：小叶结构保留，导管周围局灶性淋巴细胞聚集（≥1 灶/4 mm²），可见上皮-肌上皮岛，腺泡萎缩。 唇腺活检局灶性淋巴细胞涎腺炎(focus score ≥1)的诊断学意义是( )","options":{"A":"为结核性感染表现","B":"仅提示普通慢性炎症","C":"为舍格伦综合征的组织学诊断标准之一,每 4 mm² 腺体中 ≥1 个 ≥50 个淋巴细胞聚集灶","D":"为恶性肿瘤早期表现","E":"无诊断价值"},"answer":"C"},{"n":224,"type":"single","stem":"该患者唾液减少导致猛性龋的组织学基础是( )","options":{"A":"牙釉质结构先天缺陷","B":"唾液腺导管增生","C":"纹状管分泌功能亢进","D":"唾液黏蛋白过度分泌","E":"唾液量与缓冲能力下降、抗菌与再矿化成分减少,釉质脱矿-再矿化平衡被破坏"},"answer":"E"},{"n":225,"type":"single","stem":"上皮-肌上皮岛的组织学构成与诊断意义是( )","options":{"A":"为结核结节","B":"为癌前病变的肯定标志","C":"为转移癌的表现","D":"导管上皮细胞与周围肌上皮细胞增生形成的 island,为舍格伦/良性淋巴上皮病变最具诊断价值的特征","E":"为正常腺泡结构"},"answer":"D"},{"n":226,"type":"single","stem":"该患者长期随访最重要的恶变风险是( )","options":{"A":"恶变为鳞状细胞癌","B":"约 5%~10% 发展为淋巴瘤(多为 B 细胞 MALT 型),涎腺持续肿大、变硬时应警惕","C":"恶变为骨肉瘤","D":"恶变为黑色素瘤","E":"无恶变风险"},"answer":"B"},{"n":227,"type":"single","stem":"病例 男，26 岁。右下颌第三磨牙区反复肿胀 2 年。X 线示 48 近中阻生，冠周及根方单房透射影，边界清楚有骨白线，沿下颌支前缘扩展，牙根未见明显吸收。穿刺液为淡黄色清亮液体，涂片见角化物脱落细胞。 最可能的诊断及其关键鉴别依据是( )","options":{"A":"牙旁囊肿","B":"牙源性角化囊肿(角化囊肿性牙源性肿瘤),透射影沿下颌支长轴扩展、含角化物、牙根吸收不明显","C":"根尖周囊肿,因位于根方","D":"含牙囊肿,因透射影含阻生牙冠","E":"成釉细胞瘤,因下颌支扩展"},"answer":"B"},{"n":228,"type":"single","stem":"若病理切片见衬里上皮 5~8 层、表面呈波浪状不全角化、基底细胞柱状栅栏状排列且核远离基底膜、囊壁内见卫星囊,这些改变的名称与意义是( )","options":{"A":"含牙囊肿的特征","B":"鳞状细胞癌的表现","C":"OKC 四联征(薄上皮、波浪状角化、基底细胞极性倒置、卫星囊),支持 OKC 诊断;注意极性倒置并非其独有特征","D":"根尖周囊肿的特征","E":"成釉细胞瘤滤泡型的特征"},"answer":"C"},{"n":229,"type":"single","stem":"该病变术后复发率较高的组织学原因不包括( )","options":{"A":"囊壁衬里上皮增殖活性较高(Ki-67 阳性率高)","B":"病变沿骨小梁间隙指突状扩展、刮治难以彻底","C":"囊壁内大量淋巴细胞生发中心为其复发主因","D":"囊壁内卫星囊残留","E":"衬里上皮薄、易碎裂残留"},"answer":"C"},{"n":230,"type":"single","stem":"按 2022 年 WHO 分类该病变的处理原则最恰当的是( )","options":{"A":"仅作开窗引流即可","B":"仅拔除阻生牙即可","C":"按良性肿瘤处理:完整切除(包括周缘骨质),并长期随访;多发者筛查痣样基底细胞癌综合征(PTCH1)","D":"按恶性肿瘤行颌骨切除","E":"无需治疗观察"},"answer":"C"},{"n":231,"type":"single","stem":"病例 男，40 岁。右下第一磨牙咬合面深龋洞 3 年，近 2 周遇冷热刺激后疼痛持续数分钟，偶有夜间钝痛。检查：龋洞达牙本质深层，近髓处见一小穿孔点，探痛明显；叩痛（±），不松动，牙龈无红肿。X 线示龋损近髓，根尖周未见明显异常。 该牙龋损由表层至深层在镜下的分层依次是( )","options":{"A":"脱矿层—透明层—细菌侵入层—坏死崩解层","B":"细菌侵入层—脱矿层—透明层—坏死崩解层","C":"透明层—脱矿层—细菌侵入层—坏死崩解层","D":"坏死崩解层—细菌侵入层—脱矿层—透明层","E":"坏死崩解层—脱矿层—透明层—细菌侵入层"},"answer":"D"},{"n":232,"type":"single","stem":"若行牙髓活检,最可能的病理诊断是( )","options":{"A":"急性浆液性牙髓炎","B":"牙髓坏死","C":"慢性溃疡性牙髓炎","D":"牙髓网状萎缩","E":"牙髓钙化"},"answer":"C"},{"n":233,"type":"single","stem":"该牙髓炎症向根尖周扩展时,最先发生化脓坏死的部位是( )","options":{"A":"冠部牙髓","B":"根尖孔附近的根髓","C":"髓室角","D":"成牙本质细胞层","E":"牙髓中央"},"answer":"B"},{"n":234,"type":"single","stem":"决定该牙能否保留活髓的主要依据是( )","options":{"A":"牙髓炎症是否局限、有无不可复性炎症表现","B":"患者的年龄","C":"X 线示龋损深度","D":"龋洞内细菌的种类","E":"龋洞的大小"},"answer":"A"},{"n":235,"type":"single","stem":"病例 女，9 岁。上前牙牙面呈白垩色，部分区域凹陷并呈黄褐色，左右基本对称。患儿 2 岁前有高热惊厥与营养不良史，无高氟区居住史，未服用四环素类药物。检查：11、21 唇面釉质厚薄不均、表面粗糙，探诊粗糙但质地坚硬。 最可能的诊断是( )","options":{"A":"牙本质发育不全","B":"四环素牙","C":"单纯性釉质混浊","D":"氟牙症","E":"釉质发育不全"},"answer":"E"},{"n":236,"type":"single","stem":"该病变在组织学上的基本表现是( )","options":{"A":"釉质表层矿化良好而深层矿化差","B":"釉牙本质界呈规则锯齿状","C":"釉柱横纹间距普遍增大","D":"釉质厚度减少、釉柱排列紊乱,生长线加重","E":"釉质内出现大量空泡"},"answer":"D"},{"n":237,"type":"single","stem":"若该患儿生自高氟区、病损为白垩色斑点且累及全口同名牙,其镜下的基本改变是( )","options":{"A":"釉质基质形成量不足","B":"成牙本质细胞变性","C":"牙本质小管扩张","D":"釉牙本质界破坏","E":"釉质表层下矿化不良、柱间质多孔"},"answer":"E"},{"n":238,"type":"single","stem":"关于该牙釉质形成过程,叙述正确的是( )","options":{"A":"成釉细胞先分泌有机基质并使其即刻部分矿化,无胶原参与","B":"釉质矿化自釉牙本质界向表面推进","C":"釉质基质以胶原为主要成分","D":"分泌期成釉细胞不形成托姆斯突","E":"釉质形成后由成牙本质细胞完成矿化"},"answer":"A"},{"n":239,"type":"single","stem":"若要从根本上改善该前牙的外观与耐磨性,最合理的处置是( )","options":{"A":"不作处理、长期观察","B":"即刻行复合树脂充填恢复外形","C":"待恒牙列稳定后行贴面或全冠修复,症状明显者先行脱敏","D":"拔除患牙后种植修复","E":"立即行全冠修复"},"answer":"C"},{"n":240,"type":"single","stem":"病例 女，35 岁。刷牙出血 3 个月。检查：全口龈缘及龈乳头红肿，探诊出血（＋），探诊深度 3～4 mm；X 线示牙槽嵴顶完整，无附着丧失；口腔卫生欠佳，见软垢与龈上牙石。 该患者龈沟加深但无附着丧失,其本质是( )","options":{"A":"牙周脓肿形成","B":"假性牙周袋(龈袋),结合上皮位置未迁移","C":"骨下袋","D":"骨上袋","E":"真性牙周袋,结合上皮已根向迁移"},"answer":"B"},{"n":241,"type":"single","stem":"镜下牙龈组织最突出的改变是( )","options":{"A":"基底细胞液化变性","B":"上皮下疱形成","C":"上皮重度异常增生","D":"龈沟上皮下血管扩张充血,中性粒细胞与浆细胞浸润,胶原纤维破坏","E":"固有层胶原致密增生而炎症轻微"},"answer":"D"},{"n":242,"type":"single","stem":"该患者结合上皮在牙面的附着部位是( )","options":{"A":"釉质表面,位于釉牙骨质界冠方","B":"牙骨质表面","C":"根分叉处","D":"龈沟底根方 2 mm","E":"牙槽嵴顶"},"answer":"A"},{"n":243,"type":"single","stem":"若该患者未接受治疗,提示病变已进展为牙周炎的关键标志是( )","options":{"A":"牙龈出血加重","B":"龈沟液量增多","C":"龈缘退缩","D":"龈上牙石增多","E":"结合上皮根向迁移与牙槽骨吸收"},"answer":"E"},{"n":244,"type":"single","stem":"病例 女，55 岁。口干、眼干 2 年，进食需饮水送服，两侧腮腺反复肿大。检查：口底黏膜干燥，舌乳头萎缩，多牙龋坏。拟行唇腺活检协助诊断。 正常腮腺与下颌下腺在组织学上的主要区别是( )","options":{"A":"腮腺为混合性腺","B":"腮腺为纯浆液性腺,下颌下腺为混合性腺且以浆液性腺泡为主","C":"两者均为纯黏液性腺","D":"腮腺内含大量黏液细胞","E":"下颌下腺为纯黏液性腺"},"answer":"B"},{"n":245,"type":"single","stem":"唾液腺导管系统中,能主动转运钠、钾离子并使唾液变为低渗的管道是( )","options":{"A":"闰管","B":"小叶间导管","C":"纹管(分泌管)","D":"腺泡腔","E":"排泄管"},"answer":"C"},{"n":246,"type":"single","stem":"唇腺活检诊断舍格伦综合征的主要依据是( )","options":{"A":"导管单纯性扩张","B":"腺体纤维化","C":"肌上皮岛形成","D":"小叶内淋巴细胞灶性浸润,灶性指数不小于 1","E":"腺泡弥漫性增生"},"answer":"D"},{"n":247,"type":"single","stem":"该患者腺体分泌功能下降的组织学基础是( )","options":{"A":"腺泡代偿性增生","B":"腺泡萎缩破坏、被淋巴细胞浸润替代,晚期纤维化","C":"导管广泛鳞状化生","D":"黏液细胞化生","E":"腺体内钙盐沉积"},"answer":"B"},{"n":248,"type":"single","stem":"病例 男，30 岁。开口偏斜伴关节区弹响 6 个月，大开口时疼痛，无外伤史。MRI 示关节盘前移位，盘后区信号改变。 该关节盘最厚的部位是( )","options":{"A":"中间带","B":"前带","C":"后带","D":"双板区","E":"关节结节后斜面"},"answer":"C"},{"n":249,"type":"single","stem":"关节盘最易发生穿孔的部位是( )","options":{"A":"中间带","B":"髁突软骨","C":"前带","D":"关节结节","E":"后带与双板区(盘后附着)"},"answer":"E"},{"n":250,"type":"single","stem":"关于该关节髁突表面软骨的组织学特点,正确的是( )","options":{"A":"为纤维软骨,表层为纤维层,深部软骨细胞增生、肥大并钙化","B":"为滑膜组织,表面衬以滑膜细胞","C":"为弹性软骨,含大量弹性纤维","D":"为致密骨组织,无软骨层","E":"为透明软骨,无纤维层覆盖"},"answer":"A"},{"n":251,"type":"single","stem":"病例 口腔组织胚胎学实验课观察人胚 8 周颌骨连续切片：牙胚已进入钟状期，成釉器包绕牙乳头，牙囊环绕其外，部分区域开始出现硬组织沉积。 该期成釉器由外至内的四层结构依次是( )","options":{"A":"内釉上皮—中间层—星网状层—外釉上皮","B":"外釉上皮—内釉上皮—星网状层—中间层","C":"外釉上皮—中间层—星网状层—内釉上皮","D":"外釉上皮—星网状层—中间层—内釉上皮","E":"外釉上皮—星网状层—内釉上皮—牙乳头"},"answer":"D"},{"n":252,"type":"single","stem":"诱导内釉上皮分化为成釉细胞、并决定牙尖形态的结构是( )","options":{"A":"外釉上皮","B":"牙囊","C":"釉结与中间层","D":"牙板","E":"星网状层"},"answer":"C"},{"n":253,"type":"single","stem":"釉质形成时,成釉细胞分泌基质的一端形成( )","options":{"A":"托姆斯突,基质沿其分泌并即刻部分矿化","B":"细胞体全表面均匀分泌","C":"纤毛结构","D":"树突状胞质突起","E":"密集微绒毛"},"answer":"A"},{"n":254,"type":"single","stem":"牙本质形成时,最先沉积的一层牙本质是( )","options":{"A":"球间牙本质","B":"罩牙本质,位于牙髓最外周、紧邻成釉细胞","C":"继发性牙本质","D":"透明牙本质","E":"修复性牙本质"},"answer":"B"},{"n":255,"type":"single","stem":"牙根发育的启动标志是( )","options":{"A":"成釉器退化为缩余釉上皮","B":"星网状层消失","C":"牙囊细胞分化为成牙骨质细胞","D":"牙乳头细胞大量凋亡","E":"内外釉上皮在釉牙本质界处增生形成 Hertwig 上皮根鞘"},"answer":"E"},{"n":256,"type":"single","stem":"病例 男，35 岁。右下颌角区无痛性肿胀 1 年，增长缓慢。检查：右下颌角区膨隆、质硬、无压痛，表面黏膜正常；44～47 无松动，叩痛（－）。X 线示下颌角及升支多房透射影，房隔清晰、边缘有切迹，47 牙根吸收。 最可能的诊断是( )","options":{"A":"牙源性角化囊肿","B":"骨化性纤维瘤","C":"含牙囊肿","D":"成釉细胞瘤","E":"中心性巨细胞肉芽肿"},"answer":"D"},{"n":257,"type":"single","stem":"镜下最具诊断意义的表现是( )","options":{"A":"纤维组织增生伴多核巨细胞","B":"衬里上皮薄、表面呈波浪状角化","C":"黏液软骨样基质与导管结构","D":"上皮与间质同时增生并见牙本质形成","E":"上皮岛或条索周边细胞呈柱状、核远离基底膜,中央见星网状层"},"answer":"E"},{"n":258,"type":"single","stem":"若镜下仅见囊壁衬里上皮局部增厚、向囊腔内形成结节状增生并侵入纤维囊壁,应诊断为( )","options":{"A":"牙源性腺样瘤","B":"牙源性角化囊肿","C":"单囊型成釉细胞瘤(壁性型)","D":"成釉细胞纤维瘤","E":"含牙囊肿"},"answer":"C"},{"n":259,"type":"single","stem":"与牙源性角化囊肿鉴别的核心依据是( )","options":{"A":"有无极性倒置","B":"有无星网状层与岛状上皮团块","C":"有无牙根吸收","D":"有无角化层","E":"有无钙化团块"},"answer":"B"},{"n":260,"type":"single","stem":"病例 男，55 岁。右颊黏膜白色斑块 1 年，不能擦去，偶有粗糙感，无明显疼痛。吸烟 30 年，每日 20 支。检查：右颊黏膜后部见 2.5 cm×2 cm 灰白色斑块，表面粗糙呈颗粒状，边界较清，触之稍硬，无充血糜烂。 该患者行下颌骨方块切除后仍须长期随访,主要原因是( )","options":{"A":"肿瘤呈浸润性生长,局部复发率高","B":"易恶变为癌","C":"易继发感染","D":"易发生病理性骨折","E":"易发生血行转移"},"answer":"A"},{"n":261,"type":"single","stem":"最可能的临床诊断是( )","options":{"A":"口腔念珠菌病","B":"口腔扁平苔藓","C":"盘状红斑狼疮","D":"口腔白斑(颗粒型)","E":"白色海绵状斑痣"},"answer":"D"},{"n":262,"type":"single","stem":"该病变镜下最应关注的是( )","options":{"A":"上皮异常增生及其程度","B":"血管数量","C":"角化层厚度","D":"固有层胶原密度","E":"炎症细胞的种类"},"answer":"A"},{"n":263,"type":"single","stem":"下列表现中最支持扁平苔藓而非白斑的是( )","options":{"A":"单侧斑块、表面粗糙","B":"有长期吸烟史","C":"双侧对称的白色网状条纹,镜下基底细胞液化变性、上皮下带状浸润","D":"表面呈颗粒状突起","E":"边界不清、触之较硬"},"answer":"C"},{"n":264,"type":"single","stem":"若镜检见上皮表层不全角化、棘层增生,基底细胞极向紊乱并见核分裂象达上皮下 1/3,应判断为( )","options":{"A":"浸润性癌","B":"轻度上皮异常增生","C":"重度上皮异常增生","D":"原位癌","E":"无上皮异常增生"},"answer":"B"},{"n":265,"type":"single","stem":"对该患者最恰当的处置是( )","options":{"A":"局部涂布抗生素","B":"全口抗真菌治疗","C":"立即行放射治疗","D":"仅观察、不作处理","E":"戒烟、去除局部刺激因素并切取活检,确诊异常增生者切除后随访"},"answer":"E"},{"n":266,"type":"single","stem":"病例 女，45 岁。左耳下无痛性肿物 5 年，缓慢增大。检查：左腮腺区可及 3 cm 肿块，质中偏硬、活动、边界尚清，无面瘫。超声示腮腺浅叶实性低回声结节，血流不丰富。 最可能的诊断是( )","options":{"A":"嗜酸性腺瘤","B":"黏液表皮样癌","C":"腺样囊性癌","D":"多形性腺瘤","E":"基底细胞腺瘤"},"answer":"D"},{"n":267,"type":"single","stem":"该肿瘤镜下最特征的表现是( )","options":{"A":"双层嗜酸性细胞构成乳头囊状结构,伴大量淋巴组织","B":"上皮与肌上皮细胞构成多形性结构,伴黏液软骨样间质","C":"单形性基底样细胞巢","D":"筛状结构伴神经周侵犯","E":"黏液细胞、中间细胞与表皮样细胞混合"},"answer":"B"},{"n":268,"type":"single","stem":"若镜下见囊腔内乳头状突起,被覆双层嗜酸性细胞,间质含大量淋巴组织伴生发中心,应考虑( )","options":{"A":"沃辛瘤(腺淋巴瘤)","B":"嗜酸性腺瘤","C":"腺泡细胞癌","D":"多形性腺瘤","E":"黏液表皮样癌"},"answer":"A"},{"n":269,"type":"single","stem":"若镜下见黏液细胞、中间细胞与表皮样细胞并形成囊腔,判断其恶性程度主要依据( )","options":{"A":"患者的年龄","B":"有无淋巴组织","C":"有无钙化","D":"肿瘤的体积","E":"黏液细胞比例、细胞异型性与浸润生长方式"},"answer":"E"},{"n":270,"type":"single","stem":"若肿瘤沿神经扩散并引起疼痛与面瘫,镜下见筛状或管状结构、细胞小、核深染,其生物学行为是( )","options":{"A":"高分化黏液表皮样癌,预后良好","B":"基底细胞腺瘤,良性","C":"腺样囊性癌,嗜神经侵袭、易血行转移、预后差","D":"沃辛瘤,良性、可多发","E":"多形性腺瘤,良性、复发为主"},"answer":"C"},{"n":271,"type":"single","stem":"B1 型标准配伍题(第 271~300 题,共 13 组 30 题) 答题说明:每组题先列 A~E 五个备选答案,其下若干题干共用该组答案;每个备选答案可选用一次、多次或不被选用。 龋病刺激下成牙本质细胞突起变性,矿物质盐沉积使小管闭塞,磨片上该区域呈透明状( )","options":{"A":"修复性牙本质","B":"原发性牙本质","C":"死区","D":"透明牙本质","E":"球间牙本质"},"answer":"D"},{"n":272,"type":"single","stem":"成牙本质细胞因重度刺激而坏死,牙本质小管内空虚并含空气,磨片上该区域呈黑色( )","options":{"A":"修复性牙本质","B":"原发性牙本质","C":"死区","D":"透明牙本质","E":"球间牙本质"},"answer":"C"},{"n":273,"type":"single","stem":"牙周膜主纤维中数量最多、力量最强,可抵抗垂直向压力并将牙向牙槽窝内牵引( )","options":{"A":"牙槽嵴组","B":"斜行组","C":"牙槽龈组","D":"根尖组","E":"水平组"},"answer":"B"},{"n":274,"type":"single","stem":"起自牙颈周围牙骨质,呈扇形分布于牙龈固有层,牵引牙龈使其与牙面紧贴( )","options":{"A":"牙槽嵴组","B":"斜行组","C":"牙槽龈组","D":"根尖组","E":"水平组"},"answer":"A"},{"n":275,"type":"single","stem":"成釉器分化为外釉上皮、内釉上皮和星网状层三层,其凹陷内为牙乳头,此期称为( )","options":{"A":"上皮根鞘期","B":"蕾状期","C":"牙板期","D":"钟状期","E":"帽状期"},"answer":"E"},{"n":276,"type":"single","stem":"衬里上皮薄,仅 5~8 层,表面呈波浪状角化;基底细胞柱状、栅栏状排列且核远离基底膜;囊壁内可见卫星囊( )","options":{"A":"牙源性角化囊肿","B":"根尖周囊肿","C":"鼻腭管囊肿","D":"含牙囊肿","E":"鳃裂囊肿"},"answer":"A"},{"n":277,"type":"single","stem":"衬里上皮为复层鳞状上皮,囊壁内大量炎症细胞浸润并见胆固醇结晶裂隙,囊肿位于死髓牙根尖且与根尖孔相通( )","options":{"A":"牙源性角化囊肿","B":"根尖周囊肿","C":"鼻腭管囊肿","D":"含牙囊肿","E":"鳃裂囊肿"},"answer":"B"},{"n":278,"type":"single","stem":"衬里上皮为假复层纤毛柱状上皮或复层鳞状上皮,囊壁内可见黏液腺,位于上颌中线前部( )","options":{"A":"牙源性角化囊肿","B":"根尖周囊肿","C":"鼻腭管囊肿","D":"含牙囊肿","E":"鳃裂囊肿"},"answer":"C"},{"n":279,"type":"single","stem":"由黏液细胞、中间细胞和表皮样细胞构成,常形成囊腔,腔内可见黏液( )","options":{"A":"沃辛瘤","B":"腺泡细胞癌","C":"多形性腺瘤","D":"黏液表皮样癌","E":"腺样囊性癌"},"answer":"D"},{"n":280,"type":"single","stem":"由双层嗜酸性细胞构成乳头状囊性结构,间质为富含生发中心的淋巴组织,多见于腮腺下极( )","options":{"A":"沃辛瘤","B":"腺泡细胞癌","C":"多形性腺瘤","D":"黏液表皮样癌","E":"腺样囊性癌"},"answer":"A"},{"n":281,"type":"single","stem":"位于釉牙本质界处、呈草丛状分支、矿化程度较低的釉质结构( )","options":{"A":"釉梭","B":"釉板","C":"无釉柱釉质","D":"釉结","E":"釉丛"},"answer":"E"},{"n":282,"type":"single","stem":"起自釉牙本质界、向釉质内延伸、末端膨大并含成牙本质细胞突起的结构( )","options":{"A":"釉梭","B":"釉板","C":"无釉柱釉质","D":"釉结","E":"釉丛"},"answer":"A"},{"n":283,"type":"single","stem":"细胞呈锥形,核圆而位于基部,胞质内含嗜碱性酶原颗粒( )","options":{"A":"闰管","B":"浆液性腺泡","C":"纹状管","D":"黏液性腺泡","E":"混合性腺泡"},"answer":"B"},{"n":284,"type":"single","stem":"管壁为单层高柱状细胞,基底面有纵纹,可主动转运钠、钾离子以调节唾液电解质( )","options":{"A":"闰管","B":"浆液性腺泡","C":"纹状管","D":"黏液性腺泡","E":"混合性腺泡"},"answer":"C"},{"n":285,"type":"single","stem":"牙板形成、成釉器进入蕾状期的时期是( )","options":{"A":"口腔扁平苔藓","B":"天疱疮","C":"口腔红斑","D":"口腔念珠菌病","E":"口腔白斑"},"answer":"A"},{"n":286,"type":"single","stem":"上皮过度角化或不全角化、棘层增生,固有层炎症细胞浸润,无基底细胞液化变性( )","options":{"A":"口腔扁平苔藓","B":"天疱疮","C":"口腔红斑","D":"口腔念珠菌病","E":"口腔白斑"},"answer":"E"},{"n":287,"type":"single","stem":"基底细胞液化变性,上皮下淋巴细胞呈带状浸润,可见胶样小体( )","options":{"A":"口腔扁平苔藓","B":"天疱疮","C":"口腔红斑","D":"口腔念珠菌病","E":"口腔白斑"},"answer":"A"},{"n":288,"type":"single","stem":"上皮萎缩伴角化不全,PAS 染色见角化层内菌丝与孢子( )","options":{"A":"口腔扁平苔藓","B":"天疱疮","C":"口腔红斑","D":"口腔念珠菌病","E":"口腔白斑"},"answer":"D"},{"n":289,"type":"single","stem":"镜下见玫瑰花样结构、筛孔状结构,并可见钙化团块( )","options":{"A":"成釉细胞瘤","B":"牙源性腺样瘤","C":"牙源性钙化上皮瘤","D":"牙源性黏液瘤","E":"牙骨质母细胞瘤"},"answer":"B"},{"n":290,"type":"single","stem":"镜下见上皮细胞间有淀粉样物质沉积,并见 Liesegang 环状钙化( )","options":{"A":"成釉细胞瘤","B":"牙源性腺样瘤","C":"牙源性钙化上皮瘤","D":"牙源性黏液瘤","E":"牙骨质母细胞瘤"},"answer":"C"},{"n":291,"type":"single","stem":"牙周膜中数量最多、合成胶原与基质的细胞( )","options":{"A":"Malassez 上皮剩余","B":"破骨细胞","C":"成牙骨质细胞","D":"未分化间充质细胞","E":"成纤维细胞"},"answer":"E"},{"n":292,"type":"single","stem":"牙周骨吸收时贴附于骨小梁表面、形成 Howship 陷窝的多核巨细胞( )","options":{"A":"Malassez 上皮剩余","B":"破骨细胞","C":"成牙骨质细胞","D":"未分化间充质细胞","E":"成纤维细胞"},"answer":"B"},{"n":293,"type":"single","stem":"牙周膜的储备干细胞,位于血管周围、可多向分化( )","options":{"A":"Malassez 上皮剩余","B":"破骨细胞","C":"成牙骨质细胞","D":"未分化间充质细胞","E":"成纤维细胞"},"answer":"D"},{"n":294,"type":"single","stem":"牙根发育完成后残存于牙周膜内的上皮细胞团( )","options":{"A":"Malassez 上皮剩余","B":"破骨细胞","C":"成牙骨质细胞","D":"未分化间充质细胞","E":"成纤维细胞"},"answer":"A"},{"n":295,"type":"single","stem":"钟状期成釉器中心的信号中心,诱导成釉细胞分化并决定牙尖形态( )","options":{"A":"颈环(cervical loop)","B":"上皮隔(epithelial diaphragm)","C":"釉索(enamel cord)","D":"星网状层","E":"釉结(enamel knot)"},"answer":"E"},{"n":296,"type":"single","stem":"连接釉结与外釉上皮的细胞索,将信号传递至外周成釉器( )","options":{"A":"颈环(cervical loop)","B":"上皮隔(epithelial diaphragm)","C":"釉索(enamel cord)","D":"星网状层","E":"釉结(enamel knot)"},"answer":"C"},{"n":297,"type":"single","stem":"内、外釉上皮在成釉器边缘反折相接的结构,其后延伸形成上皮根鞘( )","options":{"A":"颈环(cervical loop)","B":"上皮隔(epithelial diaphragm)","C":"釉索(enamel cord)","D":"星网状层","E":"釉结(enamel knot)"},"answer":"A"},{"n":298,"type":"single","stem":"口腔多发糜烂伴皮肤靶形红斑,可有药物诱因( )","options":{"A":"盘状红斑狼疮","B":"多形红斑","C":"肉芽肿性唇炎","D":"瘢痕性类天疱疮","E":"毛状白斑"},"answer":"B"},{"n":299,"type":"single","stem":"牙龈剥脱样病损伴眼结膜瘢痕化,DIF 示基底膜线状 IgG/C3( )","options":{"A":"盘状红斑狼疮","B":"多形红斑","C":"肉芽肿性唇炎","D":"瘢痕性类天疱疮","E":"毛状白斑"},"answer":"D"},{"n":300,"type":"single","stem":"下唇或颊部盘状红斑、中央萎缩周围放射状条纹,DIF 基底膜狼疮带阳性( )","options":{"A":"盘状红斑狼疮","B":"多形红斑","C":"肉芽肿性唇炎","D":"瘢痕性类天疱疮","E":"毛状白斑"},"answer":"A"}]}]};
+const LSKEY = 'oral_anat_quiz_v1';
+const TYPENAME = {judge:'判断题', single:'单选题', multi:'多选题'};
+/* 口解题库全部为单选题，每题 1 分 */
+const WEIGHT = {single:1};
+const SUBJECTIVE = [];
+
+/* ---------- 存储 ---------- */
+function defaults(){
+  return {v:2, records:{}, wrong:{}, errs:{}, marks:{}, daily:{}, last:{}, hist:[], settings:{theme:'auto', font:16, goal:30}, exam:{}, subjective:{}};
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(LSKEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      const hadErrs = parsed && Object.prototype.hasOwnProperty.call(parsed, 'errs');
+      const s = Object.assign(defaults(), parsed);
+      // 老数据迁移：把现有错题计入累积错题（次数记为 1）
+      if(!hadErrs){
+        s.errs = {};
+        Object.keys(s.wrong||{}).forEach(sid=>{
+          s.errs[sid] = {};
+          Object.keys(s.wrong[sid]||{}).forEach(n=>{ s.errs[sid][n] = 1; });
+        });
+      }
+      return s;
+    }
+    // 迁移 v1
+    const old = JSON.parse(localStorage.getItem('daoyou_quiz_v1')||'null');
+    const s = defaults();
+    if(old){
+      s.records = old.records||{}; s.marks = old.marks||{}; s.last = old.last||{};
+      Object.keys(s.records).forEach(sid=>{
+        Object.keys(s.records[sid]).forEach(n=>{
+          const r = s.records[sid][n];
+          if(r && r.ok===false){
+            (s.wrong[sid]=s.wrong[sid]||{})[n]=1;
+            (s.errs[sid]=s.errs[sid]||{})[n]=1;
+          }
+        });
+      });
+    }
+    return s;
+  }catch(e){ return defaults(); }
+}
+let store = load();
+function save(){ try{ localStorage.setItem(LSKEY, JSON.stringify(store)); }catch(e){} }
+function getSet(id){ return BANK.sets.find(s=>s.id===id); }
+function recs(id){ return store.records[id] || (store.records[id]={}); }
+function examRec(){ return store.exam[S.set] || (store.exam[S.set]={}); }
+/* 考试用独立作答记录，避免和平时练习的成绩混在一起；复看成绩时读快照 */
+function curRec(){ return S.review || (S.mode==='exam' ? examRec() : recs(S.set)); }
+function wrongs(id){ return store.wrong[id] || (store.wrong[id]={}); }
+function marks(id){ return store.marks[id] || (store.marks[id]={}); }
+function todayKey(d){ d=d||new Date(); const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+
+/* ---------- 工具 ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1500); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function applyTheme(){
+  const t = store.settings.theme;
+  const dark = t==='dark' || (t==='auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark?'dark':'light';
+  document.documentElement.style.setProperty('--fs', (store.settings.font||16)+'px');
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ if(store.settings.theme==='auto') applyTheme(); });
+
+/* ---------- 全局状态 ---------- */
+let S = { tab:'home', view:'tab', set:null, list:[], pos:0, mode:'practice', submitted:false,
+          fromWrong:false,
+          deadline:0, timer:null, search:'', kpFilter:'', wrongTab:'errs', errSort:'desc', errType:'all', errSet:'all', examAnswers:{}, review:null };
+
+/* ---------- 顶栏 ---------- */
+function topbar(title, opts){
+  opts = opts||{};
+  $('#topbar').innerHTML = `
+    ${opts.back?`<button class="icon-btn" id="tbBack">‹</button>`:'<span style="width:36px"></span>'}
+    <h1>${esc(title)}</h1>
+    ${opts.star?`<button class="icon-btn" id="tbStar">${opts.starOn?'★':'☆'}</button>`:'<span style="width:36px"></span>'}`;
+  if(opts.back) $('#tbBack').onclick = opts.back;
+  if(opts.star) $('#tbStar').onclick = opts.star;
+}
+
+/* ---------- 今日统计 ---------- */
+function todayStat(){
+  const d = store.daily[todayKey()] || {q:0,c:0};
+  return {q:d.q||0, c:d.c||0};
+}
+function streak(){
+  let n=0; const d=new Date();
+  for(;;){
+    const k=todayKey(d);
+    if((store.daily[k]||{}).q>0){ n++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  return n;
+}
+function totalStat(){
+  let q=0,c=0;
+  Object.values(store.records).forEach(m=>Object.values(m).forEach(r=>{
+    if(r && r.ok!==null && r.ok!==undefined){ q++; if(r.ok) c++; }
+  }));
+  return {q,c,rate: q? Math.round(c/q*100):0};
+}
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  S.view='tab'; S.tab='home'; setTabbar('home');
+  $('#topbar').innerHTML='';
+  const t = todayStat(), goal = store.settings.goal||30;
+  const g = totalStat(), TOTAL = BANK.sets.reduce((a,s)=>a+s.questions.length,0);
+  const donePct = TOTAL? Math.round(g.q/TOTAL*100):0;
+  const pct = Math.min(100, Math.round(t.q/goal*100));
+  const R=26, C=2*Math.PI*R;
+  const groups = {};
+  BANK.sets.forEach(s=>{ (groups[s.paper]=groups[s.paper]||[]).push(s); });
+  const icons = ['🦷','🪥','🔬','🧠','📐','🫧','🪞','🧪'];
+  let idx = 0;
+
+  let html = `<section class="hero">
+    <span class="hero-eyebrow">ORAL HISTOLOGY STUDY SPACE</span>
+    <h1 class="hero-title">把口腔组织病理<br>刷成肌肉记忆</h1>
+    <p class="hero-sub">300 道客观题，按 3 个单元分段练习，练习、背题、模拟考试一体化。每天练一点，把每个考点都刷成本能。</p>
+    <div class="hero-actions">
+      <button class="btn-main" id="heroStart">开始刷题 <span>→</span></button>
+    </div>
+  </section>
+
+  <section class="stats-grid" id="homeKpis">
+    <div class="stat-card"><span class="stat-icon">📘</span><div class="stat-num">${TOTAL}</div><div class="stat-label">客观题</div></div>
+    <div class="stat-card"><span class="stat-icon p">📚</span><div class="stat-num">${BANK.sets.length}</div><div class="stat-label">练习单元</div></div>
+    <div class="stat-card"><span class="stat-icon g">✅</span><div class="stat-num">${g.q}<small>/${TOTAL}</small></div><div class="stat-label">已答 · 总进度 ${donePct}%</div></div>
+    <div class="stat-card"><span class="stat-icon a">🎯</span><div class="stat-num">${g.rate}<small>%</small></div><div class="stat-label">正确率 · 答对 ${g.c}</div></div>
+  </section>
+
+  <div class="card today">
+    <div class="ring">
+      <svg width="62" height="62"><circle cx="31" cy="31" r="${R}" stroke="var(--bg2)" stroke-width="6" fill="none"/>
+      <circle cx="31" cy="31" r="${R}" stroke="var(--primary)" stroke-width="6" fill="none"
+        stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" stroke-linecap="round"/></svg>
+      <div class="c">${pct}%</div>
+    </div>
+    <div style="flex:1">
+      <div class="t1">今日已练 ${t.q} 题 · 正确 ${t.c} 题</div>
+      <div class="t2">目标 ${goal} 题${t.q>=goal?' · 已完成 🎉':''}</div>
+    </div>
+    <div class="streak"><b>${streak()}</b><span>连续打卡</span></div>
+  </div>
+
+  <div class="searchbox" id="searchEntry"><span>🔍</span><span>搜索题干 / 选项关键词</span></div>`;
+
+  const lastId = Object.keys(store.last).pop();
+  if(lastId && getSet(lastId)){
+    const s=getSet(lastId), i=store.last[lastId]||0;
+    html += `<div class="card cont" id="contCard">
+      <div style="font-size:19px">▶️</div>
+      <div class="t"><b>继续上次：${esc(s.paper)} · ${esc(s.subject)}</b>
+      <span>第 ${Math.min(i, s.questions.length-1)+1} 题 / 共 ${s.questions.length} 题</span></div>
+      <div class="go">继续</div></div>`;
+  }
+
+  Object.keys(groups).forEach(paper=>{
+    const sets=groups[paper], scanned=sets.some(s=>s.scanned);
+    html += `<section class="block"><div class="block-h"><h3>${esc(paper)}</h3>
+      ${scanned?'<span class="tag warn">扫描件·部分题已剔除</span>':''}</div><div class="list-card">`;
+    sets.forEach(s=>{
+      const r = store.records[s.id]||{};
+      const done = Object.values(r).filter(x=>x && x.ok!==null && x.ok!==undefined).length;
+      const total = s.questions.length;
+      const ok = Object.values(r).filter(x=>x && x.ok).length;
+      const pct2 = total? Math.round(done/total*100):0;
+      const ic = icons[idx % icons.length]; idx++;
+      html += `<button class="unit-row" data-open="${s.id}">
+        <span class="unit-icon">${ic}</span>
+        <span class="unit-main">
+          <span class="unit-title">${esc(s.subject)}</span>
+          <span class="unit-meta">${total} 题<span class="dot"></span>已做 ${done}<span class="dot"></span>正确 ${ok}</span>
+        </span>
+        <span class="unit-bar"><i style="width:${pct2}%"></i></span>
+        <span class="unit-go">开始</span>
+      </button>`;
+    });
+    html += `</div></section>`;
+  });
+
+  if(SUBJECTIVE.length){
+  html += `<section class="block"><div class="block-h"><h3>主观题</h3><span class="more">${SUBJECTIVE.length} 题</span></div><div class="list-card">`;
+  SUBJ_TYPES.forEach((tt, ti)=>{
+    const cnt=SUBJECTIVE.filter(x=>subjType(x.n).key===tt.key).length;
+    const d=subjDoneCount(tt.key);
+    const ic = ['📖','📝','🧾','🩺'][ti % 4];
+    html += `<button class="unit-row" data-subjtype="${tt.key}">
+      <span class="unit-icon">${ic}</span>
+      <span class="unit-main">
+        <span class="unit-title">${tt.name}</span>
+        <span class="unit-meta">${cnt} 题<span class="dot"></span>已掌握 ${d}<span class="dot"></span>答案待补充</span>
+      </span>
+      <span class="unit-bar"><i style="width:${cnt?Math.round(d/cnt*100):0}%"></i></span>
+      <span class="unit-go">进入</span>
+    </button>`;
+  });
+  html += `</div></section>`;
+  }
+
+  html += `<div class="hint">练习模式选完即判题；模拟考试 90 分钟、100 题 1 分；背题模式直接看答案。学习记录只保存在当前浏览器，可在「我的」里导出备份。</div>`;
+  $('#main').innerHTML = html;
+  $('#bottom').style.display='none';
+  document.body.classList.remove('has-bottom');
+  document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>modeDialog(el.dataset.open));
+  const hs=$('#heroStart');
+  if(hs) hs.onclick=()=>{
+    if(lastId && getSet(lastId)){
+      const s=getSet(lastId), i=Math.min(store.last[lastId]||0, s.questions.length-1);
+      startSession(lastId,'practice',null,i);
+    } else {
+      modeDialog(BANK.sets[0].id);
+    }
+  };
+  const hsub=$('#heroSubj');
+  if(hsub) hsub.onclick=()=>renderSubjective();
+  $('#searchEntry').onclick = renderSearch;
+  document.querySelectorAll('[data-subjtype]').forEach(el=>el.onclick=()=>renderSubjective(el.dataset.subjtype));
+  $('#homeKpis').onclick = renderStats;
+  const cc=$('#contCard'); if(cc) cc.onclick=()=>{
+    const s=getSet(lastId), i=Math.min(store.last[lastId]||0, s.questions.length-1);
+    startSession(lastId,'practice',null,i);
+  };
+}
+
+/* ---------- 模式选择 ---------- */
+function modeDialog(id){
+  const s=getSet(id);
+  const answered = Object.values(store.records[id]||{}).filter(x=>x&&x.ok!==null&&x.ok!==undefined).length;
+  openSheet(`<div class="sheet-h"><h3>${esc(s.paper)} · ${esc(s.subject)}</h3>
+      <button class="icon-btn" id="shClose">✕</button></div>
+    <div style="padding:14px 16px 22px;display:flex;flex-direction:column;gap:10px">
+      <button class="btn primary" style="height:50px" data-mode="practice">练习模式 · 选完即判题</button>
+      <button class="btn" style="height:50px" data-mode="exam">模拟考试 · 90 分钟 / 计分</button>
+      <button class="btn" style="height:50px" data-mode="recite">背题模式 · 直接看答案</button>
+      <button class="btn" style="height:50px" data-mode="random">随机练习 · 题型内乱序，只刷未做</button>
+      <div class="hint">共 ${s.questions.length} 题 · 已做 ${answered} 题</div>
+    </div>`, ()=>{
+      document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+        closeSheet();
+        startSession(id, b.dataset.mode);
+      });
+    });
+}
+
+/* ---------- 会话 ---------- */
+function startSession(setId, mode, listOverride, startPos){
+  const set = getSet(setId);
+  let qs, label;
+  if(listOverride){
+    qs = listOverride;
+    // 重做时清空这些题的旧作答记录，确保能重新作答并重新累计错题次数
+    if(mode==='practice'||mode==='wrong'){
+      const rc = recs(setId);
+      qs.forEach(q=>{ delete rc[q.n]; });
+      save();
+    }
+  }
+  else if(mode==='random'){
+    const done = new Set(Object.keys(store.records[setId]||{}).filter(n=>(store.records[setId][n]||{}).ok!==null));
+    const pool = set.questions.filter(q=>!done.has(String(q.n)));
+    const use = pool.length>=10 ? pool : set.questions.slice();
+    const byType = {judge:[],single:[],multi:[]};
+    use.forEach(q=>byType[q.type].push(q));
+    qs = [...shuffle(byType.judge), ...shuffle(byType.single), ...shuffle(byType.multi)];
+    label = '随机练习';
+  } else {
+    qs = set.questions.slice();
+  }
+  S = {tab:'quiz', view:'quiz', set:setId, list:qs, pos:startPos||0,
+       mode: mode, fromWrong: mode==='wrong', submitted:false,
+       deadline:0, timer:null, search:'', kpFilter:'', wrongTab:'errs', errSort:'desc', errType:'all', errSet:'all', examAnswers:{}, review:null};
+  if(mode==='exam'){
+    S.deadline = Date.now() + 90*60*1000;
+    // 考试使用独立记录，开始新考试时清空本套考试作答
+    store.exam[setId] = {};
+    save();
+    startTimer();
+  }
+  renderQuiz();
+}
+function startTimer(){
+  clearInterval(S.timer);
+  S.timer = setInterval(()=>{
+    if(S.tab!=='quiz' || S.mode!=='exam' || S.submitted){ return; }
+    const left = S.deadline - Date.now();
+    const el = $('#clock');
+    if(el){ el.textContent = fmtLeft(left); el.style.color = left<5*60*1000 ? 'var(--red)' : ''; }
+    if(left<=0){ clearInterval(S.timer); toast('考试时间到，自动交卷'); submitExam(true); }
+  }, 1000);
+}
+function fmtLeft(ms){
+  if(ms<0) ms=0;
+  const s=Math.floor(ms/1000), m=Math.floor(s/60), ss=s%60;
+  return '⏱ '+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+}
+
+/* ---------- 答题页 ---------- */
+function curQ(){ return S.list[S.pos]; }
+function renderQuiz(){
+  S.view='quiz'; S.tab='quiz';
+  document.body.dataset.view='quiz';
+  document.querySelector('.tabbar').style.display='none';
+  const set=getSet(S.set), q=curQ();
+  const total=S.list.length;
+  const r=curRec()[q.n];
+  const answered = r && r.ok!==null && r.ok!==undefined;
+  const showAns = ((S.mode==='practice'||S.mode==='random'||S.mode==='wrong') && answered) || S.mode==='recite' || S.submitted;
+  const sel = r ? r.sel : null;
+  const starred = !!marks(S.set)[q.n];
+
+  topbar(set.paper+' · '+set.subject, {
+    back: ()=>{ clearInterval(S.timer); pushHist(); renderHome(); },
+    star: ()=>{ const m=marks(S.set); m[q.n]?delete m[q.n]:m[q.n]=1; save(); renderQuiz(); toast(m[q.n]?'已收藏':'已取消收藏'); },
+    starOn: starred
+  });
+
+  let html = `<div class="qhead">
+    <span class="qtype">${TYPENAME[q.type]}</span>
+    ${q.kp?`<span class="kp">${esc(q.kp)}</span>`:''}
+    ${S.mode==='exam'?`<span class="qno" id="clock">${fmtLeft(S.deadline-Date.now())}</span>`:`<span class="qno">${S.pos+1} / ${total} · 原题 ${q.n}</span>`}
+  </div>
+  <div class="progress"><i style="width:${(S.pos+1)/total*100}%"></i></div>
+  <div class="qkpis">${(()=>{const all=Object.values(curRec()).filter(x=>x&&x.sel);const graded=all.filter(x=>x.ok!==null&&x.ok!==undefined);const a=all.length,right=graded.filter(x=>x.ok).length;return `<div><b>${a}</b>已答</div><div class="ok"><b>${right}</b>答对</div><div class="bad"><b>${(S.mode==='exam'&&!S.submitted)?'—':a-right}</b>答错</div><div><b>${graded.length?Math.round(right/graded.length*100)+'%':'—'}</b>正确率</div>`;})()}</div>
+  <div class="stem">${esc(q.stem)}</div>`;
+
+  if(q.type==='judge'){
+    const right=q.answer;
+    html += `<div class="judge-row">`+['对','错'].map(v=>{
+      let cls='judge';
+      const picked = sel===v;
+      if(showAns){
+        if(v===right) cls+=' right';
+        else if(picked) cls+=' wrong';
+      } else if(picked) cls+=' sel';
+      return `<button class="${cls}" data-opt="${v}">${v}</button>`;
+    }).join('')+`</div>`;
+  } else {
+    const keys=Object.keys(q.options);
+    html += `<div class="opts">`+keys.map(k=>{
+      const right=q.answer.includes(k);
+      const picked=Array.isArray(sel)?sel.includes(k):sel===k;
+      let cls='opt';
+      if(showAns){ if(right) cls+=' right'; else if(picked) cls+=' wrong'; }
+      else if(picked) cls+=' sel';
+      return `<button class="${cls}" data-opt="${k}"><span class="k">${k}</span><span>${esc(q.options[k])}</span></button>`;
+    }).join('')+`</div>`;
+    if(q.type==='multi' && !showAns && S.mode!=='recite'){
+      const has = Array.isArray(sel)&&sel.length;
+      html += `<div style="margin-top:12px"><button class="btn primary" id="btnMulti" ${has?'':'disabled'} style="width:100%">确认答案（多选）</button></div>`;
+    }
+  }
+
+  if(showAns){
+    if(S.mode==='recite'){
+      html += `<div class="feedback ok"><div class="fb-title"><span class="dot" style="background:var(--primary)">i</span>
+        正确答案 <span style="margin-left:auto;font-weight:600">${esc(q.answer)}</span></div>
+        ${q.explanation?`<div class="exp"><b>解析：</b>${esc(q.explanation)}</div>`:''}</div>`;
+    } else if(answered || S.submitted){
+      const ok = r ? !!r.ok : false;
+      html += `<div class="feedback ${ok?'ok':'no'}">
+        <div class="fb-title"><span class="dot">${ok?'✓':'✕'}</span>${r?(ok?'回答正确':'回答错误'):'未作答'}
+        <span style="margin-left:auto;font-weight:600">正确答案 ${esc(q.answer)}</span></div>
+        ${q.explanation?`<div class="exp"><b>解析：</b>${esc(q.explanation)}</div>`:''}</div>`;
+    }
+  }
+
+  if(S.mode==='wrong' && S.pos===0){
+    html += `<div class="hint">错题重做：答对后自动从错题本移除</div>`;
+  }
+
+  $('#main').innerHTML = html;
+  document.querySelectorAll('[data-opt]').forEach(el=>el.onclick=()=>answer(el.dataset.opt));
+  const bm=$('#btnMulti'); if(bm) bm.onclick=confirmMulti;
+  renderBottom();
+  window.scrollTo({top:0});
+}
+
+function renderBottom(){
+  if(S.view!=='quiz'){ $('#bottom').style.display='none'; return; }
+  $('#bottom').style.display='block';
+  const bin=$('#bottomIn');
+  if(S.mode==='exam' && !S.submitted){
+    const answered = S.list.filter(q=>{const x=curRec()[q.n]; return x&&x.sel;}).length;
+    bin.innerHTML = `<button class="btn small" id="bPrev">‹</button>
+      <button class="btn" id="bSheet">答题卡 ${answered}/${S.list.length}</button>
+      <button class="btn small" id="bNext">›</button>
+      <button class="btn primary" id="bSubmit" style="flex:0 0 88px">交卷</button>`;
+    $('#bPrev').onclick=()=>go(-1); $('#bNext').onclick=()=>go(1);
+    $('#bSheet').onclick=openAnswerSheet; $('#bSubmit').onclick=()=>submitExam(false);
+    return;
+  }
+  bin.innerHTML = `<button class="btn small" id="bPrev">‹</button>
+    <button class="btn" id="bSheet">答题卡</button>
+    <button class="btn small" id="bNext">›</button>`;
+  $('#bPrev').onclick=()=>go(-1); $('#bNext').onclick=()=>go(1); $('#bSheet').onclick=openAnswerSheet;
+}
+
+function go(step){
+  const n=S.pos+step;
+  if(n<0||n>=S.list.length) return;
+  S.pos=n; store.last[S.set]=n; save(); renderQuiz();
+}
+
+/* ---------- 作答 ---------- */
+function answer(val){
+  const q=curQ();
+  if(S.submitted) return;
+  const r=curRec()[q.n];
+  const answered = r && r.ok!==null && r.ok!==undefined;
+  if(S.mode==='recite'){ return; }
+  if(S.mode==='practice' && answered) return;
+
+  if(q.type==='multi' && !(S.mode==='exam')){
+    const prev=(r&&Array.isArray(r.sel))?r.sel.slice():[];
+    const i=prev.indexOf(val); if(i>=0) prev.splice(i,1); else prev.push(val);
+    prev.sort();
+    curRec()[q.n]={sel:prev, ok:null};
+    save(); renderQuiz(); return;
+  }
+  if(q.type==='multi' && S.mode==='exam'){
+    const prev=(r&&Array.isArray(r.sel))?r.sel.slice():[];
+    const i=prev.indexOf(val); if(i>=0) prev.splice(i,1); else prev.push(val);
+    prev.sort();
+    curRec()[q.n]={sel:prev, ok:null};
+    save(); renderQuiz(); return;
+  }
+
+  const ok = judge(q,val);
+  curRec()[q.n]={sel:val, ok: S.mode==='exam'? null : ok};
+  if(S.mode!=='exam'){
+    bumpDaily(ok);
+    // 只有「待消除」自己入口进来做题，答对才移出待消除；其他入口答对不消除
+    if(!ok) addWrong(S.set,q.n); else if(S.fromWrong) removeWrong(S.set,q.n);
+  }
+  save(); renderQuiz();
+  if((S.mode==='practice'||S.mode==='random'||S.mode==='wrong') && ok && S.pos<S.list.length-1){ setTimeout(()=>{ if(S.view==='quiz') go(1); }, 620); }
+}
+function confirmMulti(){
+  const q=curQ(); const r=curRec()[q.n];
+  if(!r||!Array.isArray(r.sel)||!r.sel.length) return;
+  const ok=judge(q,r.sel);
+  r.ok = S.mode==='exam'? null : ok;
+  if(S.mode!=='exam'){ bumpDaily(ok); if(!ok) addWrong(S.set,q.n); else if(S.fromWrong) removeWrong(S.set,q.n); }
+  save(); renderQuiz();
+  if(S.mode!=='exam' && ok && S.pos<S.list.length-1){ setTimeout(()=>{ if(S.view==='quiz') go(1); }, 620); }
+}
+function judge(q,sel){
+  if(q.type==='judge'||q.type==='single') return sel===q.answer;
+  const a=Array.isArray(sel)?sel.slice().sort().join(''):String(sel);
+  return a===q.answer.split('').sort().join('');
+}
+function bumpDaily(ok){
+  const k=todayKey(); const d=store.daily[k]||(store.daily[k]={q:0,c:0});
+  d.q++; if(ok) d.c++;
+}
+function addWrong(sid,n){
+  (store.wrong[sid]=store.wrong[sid]||{})[n]=1;
+  const e=(store.errs[sid]=store.errs[sid]||{});
+  e[n]=(e[n]||0)+1;
+}
+function removeWrong(sid,n){ const w=store.wrong[sid]; if(w) delete w[n]; }
+
+/* ---------- 练习记录 ---------- */
+const MODENAME={practice:'练习',exam:'模拟考试',recite:'背题',random:'随机练习',wrong:'错题重做'};
+function pushHist(){
+  if(S.histRecorded) return;
+  const r=curRec(), items=S.list;
+  const answered=items.filter(q=>{const x=r[q.n]; return x&&x.sel;});
+  if(!answered.length) return;
+  const correct=answered.filter(q=>r[q.n].ok).length;
+  const wrong=answered.filter(q=>r[q.n].ok===false).length;
+  const got=items.reduce((a,q)=>{const x=r[q.n]; return a+(x&&x.ok?WEIGHT[q.type]:0);},0);
+  const full=items.reduce((a,q)=>a+WEIGHT[q.type],0);
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  const set=getSet(S.set);
+  store.hist=store.hist||[];
+  store.hist.unshift({t:d.getTime(), ts:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes()),
+    mode:S.mode, paper:set.paper, subject:set.subject,
+    total:items.length, answered:answered.length, correct, wrong, blank:items.length-answered.length,
+    score:Math.round(got*10)/10, full:Math.round(full*10)/10,
+    done: S.mode!=='exam' || S.submitted,
+    rate:Math.round(correct/answered.length*100)});
+  S.histRecorded=true; save();
+}
+
+
+/* ---------- 答题卡 ---------- */
+function openAnswerSheet(){
+  const cells = S.list.map((q,i)=>{
+    const r=curRec()[q.n];
+    let cls='gcell';
+    if(r && r.ok!==null && r.ok!==undefined) cls += r.ok?' ok':' no';
+    else if(r && r.sel) cls += ' sel';
+    if(i===S.pos) cls+=' cur';
+    if(marks(S.set)[q.n]) cls+=' mark';
+    return `<button class="${cls}" data-i="${i}" style="${r&&r.sel&&r.ok===null?'border:1px solid var(--primary)':''}">${i+1}</button>`;
+  }).join('');
+  openSheetHtml(`<div class="sheet-h"><h3>答题卡</h3><button class="icon-btn" id="shClose">✕</button></div>
+    <div class="legend"><span><i style="background:var(--green-soft)"></i>答对</span>
+    <span><i style="background:var(--red-soft)"></i>答错</span>
+    <span><i style="background:var(--card2)"></i>未做</span>
+    <span style="color:var(--amber)">★ 收藏</span></div>
+    <div class="grid">${cells}</div>`, ()=>{
+      document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{
+        S.pos=+el.dataset.i; store.last[S.set]=S.pos; save(); closeSheet(); renderQuiz();
+      });
+    });
+}
+function openSheet(html, after){
+  const sh=$('#sheet');
+  sh.innerHTML = html;
+  sh.classList.add('show'); $('#mask').classList.add('show');
+  const c=$('#shClose'); if(c) c.onclick=closeSheet;
+  if(after) after();
+}
+const openSheetHtml = openSheet;
+let qdChanged=false;   // 详情弹层内作答后，关闭时刷新背后的错题/我的页面
+function closeSheet(){
+  $('#sheet').classList.remove('show'); $('#mask').classList.remove('show');
+  if(qdChanged){
+    qdChanged=false;
+    if(S.view==='tab'){
+      if(S.tab==='wrong') renderWrong();
+      else if(S.tab==='me') renderMe();
+      else if(S.tab==='stats') renderStats();
+    }
+  }
+}
+
+/* ---------- 交卷 ---------- */
+function submitExam(auto){
+  const unanswered = S.list.filter(q=>{ const r=curRec()[q.n]; return !(r&&r.sel); }).length;
+  if(!auto && unanswered>0){
+    openSheet(`<div class="sheet-h"><h3>确认交卷</h3><button class="icon-btn" id="shClose">✕</button></div>
+      <div style="padding:18px 16px 24px">
+        <div style="font-size:14.5px">还有 <b style="color:var(--red)">${unanswered}</b> 题未作答，确定交卷吗？</div>
+        <div style="display:flex;gap:10px;margin-top:18px">
+          <button class="btn" id="cCancel">继续答题</button>
+          <button class="btn primary" id="cOk">确认交卷</button></div>
+      </div>`, ()=>{
+        $('#cCancel').onclick=closeSheet;
+        $('#cOk').onclick=()=>{ closeSheet(); doSubmit(); };
+      });
+    return;
+  }
+  doSubmit();
+}
+function doSubmit(){
+  clearInterval(S.timer);
+  const r=curRec();
+  S.list.forEach(q=>{
+    const x=r[q.n];
+    if(x && x.sel){
+      const ok=judge(q,x.sel);
+      const was = x.ok;
+      x.ok = ok;
+      if(was===null || was===undefined){ bumpDaily(ok); ok?removeWrong(S.set,q.n):addWrong(S.set,q.n); }
+    } else if(!x){
+      // 未作答不计
+    }
+  });
+  save();
+  S.submitted=true;
+  pushHist();
+  renderResult();
+}
+
+/* ---------- 结果 ---------- */
+function renderResult(){
+  document.querySelector('.tabbar').style.display='none';
+  const set=getSet(S.set), r=curRec();
+  const items=S.list;
+  const answered=items.filter(q=>{const x=r[q.n]; return x&&x.ok!==null&&x.ok!==undefined;});
+  const correct=items.filter(q=>{const x=r[q.n]; return x&&x.ok;});
+  const wrong=items.filter(q=>{const x=r[q.n]; return x&&x.ok===false;});
+  const blank=items.length-answered.length;
+  const totalWeight=items.reduce((a,q)=>a+WEIGHT[q.type],0);
+  const gotWeight=correct.reduce((a,q)=>a+WEIGHT[q.type],0);
+  const score=Math.round(gotWeight*10)/10;
+
+  topbar('成绩单', {back: renderHome});
+  $('#bottom').style.display='block';
+  $('#bottomIn').innerHTML = `<button class="btn" id="bHome">返回首页</button>
+    <button class="btn primary" id="bW">查看错题 (${wrong.length})</button>`;
+  $('#bHome').onclick=renderHome;
+  $('#bW').onclick=()=>{ if(!wrong.length){ toast('没有错题'); return; }
+    S.review = Object.assign({}, curRec());
+    S.list=wrong; S.pos=0; S.mode='practice'; S.submitted=true; renderQuiz(); };
+
+  const wrongHtml = wrong.slice(0,30).map(q=>{
+    const x=r[q.n];
+    return `<div class="wq"><div class="t">${TYPENAME[q.type]} · 第 ${q.n} 题${q.kp?' · '+esc(q.kp):''}</div>
+      <div>${esc(q.stem).slice(0,100)}${q.stem.length>100?'…':''}</div>
+      <div style="margin-top:5px"><span class="b">${esc(String(x.sel).replace(/,/g,''))}</span>
+      <span class="a">${esc(q.answer)}</span></div></div>`;
+  }).join('');
+
+  $('#main').innerHTML = `<div style="padding-top:10px">
+    <div class="score-card"><div class="num">${score}</div>
+      <div class="sub">${esc(set.paper)} · ${esc(set.subject)} · 满分 100 分</div>
+      <div class="sub">单选 1 分 · 共 100 题 · 满分 100 分</div></div>
+    <div class="stat-row">
+      <div class="stat"><b style="color:var(--green)">${correct.length}</b><span>答对</span></div>
+      <div class="stat"><b style="color:var(--red)">${wrong.length}</b><span>答错</span></div>
+      <div class="stat"><b>${blank}</b><span>未答</span></div>
+      <div class="stat"><b>${items.length}</b><span>总题</span></div>
+    </div>
+    ${wrong.length?`<div class="list"><div class="list-h">错题（前 30 题）</div>${wrongHtml}</div>`
+      :(blank?`<div class="empty">已答的 ${correct.length} 题全部正确，还有 ${blank} 题未作答</div>`:'<div class="empty">全部答对，太棒了！</div>')}
+    <div class="list"><div class="list-h">操作</div>
+      <div style="padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="bRedoWrong" style="flex:1 1 46%">重做错题</button>
+        <button class="btn" id="bRestart" style="flex:1 1 46%">重做整套</button>
+        <button class="btn" id="bHome2" style="flex:1 1 100%">返回首页</button></div></div></div>`;
+  $('#bHome2').onclick=renderHome;
+  $('#bRestart').onclick=()=>{ store.records[set.id]={}; save(); startSession(set.id, 'practice'); };
+  $('#bRedoWrong').onclick=()=>{
+    const w=wrong.map(q=>q);
+    if(!w.length){ toast('没有错题'); return; }
+    startSession(set.id, 'practice', w);
+  };
+}
+
+/* ---------- 错题详情（支持左右切换/滑动） ---------- */
+function openQDetail(sid,n,ids,idx){
+  const list=(ids&&ids.length)?ids:[sid+':'+n];
+  let pos=(idx!=null&&idx>=0)?idx:Math.max(0,list.indexOf(sid+':'+n));
+  let set=null, q=null, cnt=0, sel=null, revealed=false, recDone=false;
+
+  function load(){
+    const parts=list[pos].split(':');
+    set=getSet(parts[0]); q=set.questions.find(x=>String(x.n)===parts[1]);
+    cnt=((store.errs||{})[parts[0]]||{})[parts[1]]||0;
+    sel = q.type==='multi'?[]:null; revealed=false; recDone=false;
+  }
+  /* 详情内作答与练习数据互通：写入作答记录、今日统计、待消除错题、累积错题；
+     答错一律计入；答对不在详情里消除待消除（只有待消除入口做题才算消除） */
+  function record(){
+    if(sel==null || recDone) return;
+    const ok=judge(q,sel);
+    recDone=true;
+    recs(set.id)[q.n]={sel:Array.isArray(sel)?sel.slice():sel, ok};
+    bumpDaily(ok);
+    if(!ok) addWrong(set.id,q.n);
+    cnt=((store.errs||{})[set.id]||{})[q.n]||0;
+    qdChanged=true; save();
+  }
+  function go(step){
+    const p=pos+step;
+    if(p<0||p>=list.length) return;
+    pos=p; load(); paint();
+    const b=$('#qBody'); if(b) b.scrollTop=0;
+  }
+  function paint(){
+    const t=$('#qdTitle');
+    if(t) t.textContent=`${TYPENAME[q.type]} · 第 ${q.n} 题${list.length>1?`（${pos+1}/${list.length}）`:''}`;
+    const keys = q.type==='judge'?['对','错']:Object.keys(q.options);
+    const opts = keys.map(k=>{
+      const picked = q.type==='multi' ? sel.includes(k) : sel===k;
+      let cls='opt';
+      if(revealed){
+        const right = q.type==='judge' ? (k===q.answer) : q.answer.includes(k);
+        if(right) cls+=' right'; else if(picked) cls+=' wrong';
+      } else if(picked) cls+=' sel';
+      const kk = q.type==='judge' ? (k==='对'?'✓':'✗') : k;
+      return `<button class="${cls}" data-opt="${k}"><span class="k">${kk}</span><span>${q.type==='judge'?k:esc(q.options[k])}</span></button>`;
+    }).join('');
+    let fb='';
+    if(revealed){
+      const ok = sel!=null && judge(q, sel);
+      fb = `<div class="feedback ${sel==null?'':(ok?'ok':'no')}">
+        <div class="fb-title"><span class="dot">${sel==null?'i':(ok?'✓':'✕')}</span>${sel==null?'答案':(ok?'回答正确':'回答错误')}
+        <span style="margin-left:auto;font-weight:600">正确答案 ${esc(q.answer)}</span></div>
+        ${q.explanation?`<div class="exp"><b>解析：</b>${esc(q.explanation)}</div>`:''}</div>`;
+    }
+    $('#qBody').innerHTML = `
+      <div class="meta" style="font-size:12.5px;color:var(--sub);margin-bottom:6px">${esc(set.subject)}${cnt?' · 错 '+cnt+' 次':''}</div>
+      <div class="stem">${esc(q.stem)}</div>
+      <div class="opts">${opts}</div>
+      ${q.type==='multi'&&!revealed?`<div style="margin-top:12px"><button class="btn primary" id="qMulti" ${sel.length?'':'disabled'} style="width:100%">确认答案（多选）</button></div>`:''}
+      ${fb}
+      <div style="display:flex;gap:10px;margin-top:14px">
+        ${revealed
+          ? `<button class="btn" id="qClose" style="flex:1">关闭</button>
+             <button class="btn primary" id="qDo" style="flex:1">去做这道题</button>`
+          : `<button class="btn" id="qReveal" style="flex:1">直接看答案</button>
+             ${q.type==='multi'?`<button class="btn primary" id="qCheck" ${sel.length?'':'disabled'} style="flex:1">确认答案</button>`
+               : `<button class="btn primary" id="qCheck" ${sel?'':'disabled'} style="flex:1">确认答案</button>`}`}
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <button class="btn" id="qPrev" ${pos<=0?'disabled':''} style="flex:1">‹ 上一题</button>
+        <button class="btn" id="qNext" ${pos>=list.length-1?'disabled':''} style="flex:1">下一题 ›</button>
+      </div>`;
+    $('#qBody').querySelectorAll('[data-opt]').forEach(el=>el.onclick=()=>{
+      if(revealed) return;
+      const v=el.dataset.opt;
+      if(q.type==='multi'){
+        const i=sel.indexOf(v); if(i>=0) sel.splice(i,1); else sel.push(v);
+        sel.sort();
+      } else { sel=v; }
+      paint();
+    });
+    const bm=$('#qMulti'); if(bm) bm.onclick=()=>{ if(!sel.length) return; record(); revealed=true; paint(); };
+    const bc=$('#qCheck'); if(bc) bc.onclick=()=>{ if(q.type==='multi'&&!sel.length) return; if(q.type!=='multi'&&!sel) return; record(); revealed=true; paint(); };
+    const br=$('#qReveal'); if(br) br.onclick=()=>{ sel=null; revealed=true; paint(); };
+    const bcl=$('#qClose'); if(bcl) bcl.onclick=closeSheet;
+    const bd=$('#qDo'); if(bd) bd.onclick=()=>{ closeSheet(); startSession(parts0(),'practice',[q]); };
+    const bp=$('#qPrev'); if(bp) bp.onclick=()=>go(-1);
+    const bn=$('#qNext'); if(bn) bn.onclick=()=>go(1);
+  }
+  function parts0(){ return list[pos].split(':')[0]; }
+
+  load();
+  openSheetHtml(`<div class="sheet-h"><h3 id="qdTitle"></h3><button class="icon-btn" id="shClose">✕</button></div>
+    <div id="qBody" style="padding:12px 16px 26px;overflow:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch"></div>`, ()=>{
+      $('#shClose').onclick=closeSheet;
+      const body=$('#qBody');
+      let sx=0, sy=0;
+      body.addEventListener('touchstart', e=>{ if(!e.touches||!e.touches.length) return; sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+      body.addEventListener('touchend', e=>{
+        if(!e.changedTouches||!e.changedTouches.length) return;
+        const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+        if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) go(dx<0?1:-1);
+      }, {passive:true});
+      paint();
+    });
+}
+
+/* ---------- 错题 / 收藏 ---------- */
+function renderWrong(){
+  S.view='tab'; S.tab='wrong'; setTabbar('wrong');
+  topbar('错题与收藏');
+  const tab = S.wrongTab || 'errs';
+  const nErr = Object.values(store.errs||{}).reduce((a,m)=>a+Object.keys(m).length,0);
+  const nWrong = Object.values(store.wrong).reduce((a,m)=>a+Object.keys(m).length,0);
+  const nMark = Object.values(store.marks).reduce((a,m)=>a+Object.keys(m).length,0);
+
+  let html = `<div class="seg">
+    <button class="${tab==='errs'?'on':''}" data-wt="errs">累积错题 ${nErr}</button>
+    <button class="${tab==='wrong'?'on':''}" data-wt="wrong">待消除 ${nWrong}</button>
+    <button class="${tab==='mark'?'on':''}" data-wt="mark">收藏本 ${nMark}</button></div>`;
+
+  let detailIds=[];
+  if(tab==='errs'){
+    const all=[];
+    BANK.sets.forEach(s=>{
+      const m=(store.errs||{})[s.id]||{};
+      Object.keys(m).forEach(n=>{
+        const q=s.questions.find(x=>String(x.n)===String(n));
+        if(q) all.push({set:s, q, count:m[n]||1});
+      });
+    });
+    const type=S.errType||'all', setId=S.errSet||'all';
+    const min=S.errMin||0, max=S.errMax||0;
+    const setOpts=[{id:'all', name:'全部单元'}].concat(BANK.sets.map(s=>({id:s.id,name:s.subject})));
+    let base=all.filter(x=> setId==='all'||x.set.id===setId);
+    if(min) base=base.filter(x=>x.count>=min);
+    if(max) base=base.filter(x=>x.count<=max);
+    let list=base.filter(x=> type==='all'||x.q.type===type);
+    const asc = S.errSort==='asc';
+    list.sort((a,c)=> asc ? (a.count-c.count || a.q.n-c.q.n) : (c.count-a.count || a.q.n-c.q.n));
+    detailIds=list.map(x=>x.set.id+':'+x.q.n);
+    html += `<div class="hint" style="padding:2px 16px 8px">全部为单选题 · 共 ${base.length} 题</div>
+      <div style="padding:0 16px 6px"><select id="errSet" style="width:100%;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 10px;font-size:13.5px">
+        ${setOpts.map(o=>`<option value="${o.id}" ${setId===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}
+      </select></div>
+      <div style="padding:0 16px 8px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)">
+        <span>错次数</span>
+        <input id="errMin" type="number" min="1" inputmode="numeric" placeholder="最少" value="${min||''}"
+          style="width:70px;height:36px;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13.5px">
+        <span>~</span>
+        <input id="errMax" type="number" min="1" inputmode="numeric" placeholder="最多" value="${max||''}"
+          style="width:70px;height:36px;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13.5px">
+        <button class="chip" id="errApply" style="margin-left:auto">筛选</button>
+        <button class="chip" id="errClear">清除</button>
+      </div>`;
+    if(!list.length){
+      html += `<div class="empty">${all.length?'当前筛选条件下没有错题':'还没有累积错题，做错后会一直记录在这里'}</div>`;
+    } else {
+      html += `<div class="hint" style="display:flex;align-items:center;gap:8px">
+        <span style="flex:1">共 ${list.length} 题${min?` · 错≥${min}次`:''}${max?` · 错≤${max}次`:''} · 按做错次数${asc?'由少到多':'由多到少'} · 点开看选项与答案</span>
+        <button class="chip" id="errSort">次数 ${asc?'↑':'↓'}</button></div>
+        <div class="list">${list.map(({set,q,count})=>`<div class="res" data-detail="${set.id}:${q.n}">
+          <div class="meta">${esc(set.paper)} · ${esc(set.subject)} · ${TYPENAME[q.type]} · 第 ${q.n} 题
+            <span class="badge" style="margin-left:6px">错 ${count} 次</span></div>
+          <div>${esc(q.stem).slice(0,90)}${q.stem.length>90?'…':''}</div></div>`).join('')}</div>`;
+    }
+  } else {
+    const isWrong = tab==='wrong';
+    let rows=[], count=0;
+    BANK.sets.forEach(s=>{
+      const arr=[];
+      Object.keys(isWrong?(store.wrong[s.id]||{}):(store.marks[s.id]||{})).forEach(n=>{
+        const q=s.questions.find(x=>String(x.n)===String(n));
+        if(q) arr.push(q);
+      });
+      if(arr.length) rows.push({set:s, arr});
+      count += arr.length;
+    });
+    if(!count){
+      html += `<div class="empty">${isWrong?'待消除错题已清空，去刷几题吧':'还没有收藏的题目'}</div>`;
+    } else {
+      html += `<div class="hint">共 ${count} 题${isWrong?'，点题在本栏练习、答对后自动移出（累积错题里仍保留；其他入口答对不算）':''}</div>`;
+      rows.forEach(({set,arr})=>{
+        html += `<div class="list"><div class="list-h">${esc(set.paper)} · ${esc(set.subject)}
+          <span class="badge">${arr.length}</span>
+          <button class="go" style="margin-left:auto" data-redo="${set.id}">重做</button></div>`;
+        arr.slice(0,8).forEach(q=>{
+          const c = isWrong ? ((store.errs||{})[set.id]||{})[q.n] : 0;
+          html += `<div class="res" data-jump="${set.id}:${q.n}">
+            <div class="meta">${TYPENAME[q.type]} · 第 ${q.n} 题${c?` · 错 ${c} 次`:''}${q.kp?' · '+esc(q.kp):''}</div>
+            <div>${esc(q.stem).slice(0,80)}${q.stem.length>80?'…':''}</div></div>`;
+        });
+        if(arr.length>8) html += `<div class="res" style="color:var(--sub)">还有 ${arr.length-8} 题…</div>`;
+        html += `</div>`;
+      });
+    }
+  }
+
+  $('#main').innerHTML = html;
+  $('#bottom').style.display='none';
+  document.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>{ S.wrongTab=b.dataset.wt; renderWrong(); });
+  document.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>{ S.errType=b.dataset.et; renderWrong(); });
+  const selSet=$('#errSet'); if(selSet) selSet.onchange=()=>{ S.errSet=selSet.value; renderWrong(); };
+  const es=$('#errSort'); if(es) es.onclick=()=>{ S.errSort = S.errSort==='asc'?'desc':'asc'; renderWrong(); };
+  const applyErrRange=()=>{
+    let a=parseInt(($('#errMin')||{}).value,10)||0, b=parseInt(($('#errMax')||{}).value,10)||0;
+    a=Math.max(0,a); b=Math.max(0,b);
+    if(a&&b&&a>b){ const t=a; a=b; b=t; }
+    S.errMin=a; S.errMax=b; renderWrong();
+  };
+  const ea=$('#errApply'); if(ea) ea.onclick=applyErrRange;
+  const ec=$('#errClear'); if(ec) ec.onclick=()=>{ S.errMin=0; S.errMax=0; renderWrong(); };
+  ['#errMin','#errMax'].forEach(id=>{ const el=$(id); if(el) el.onkeydown=e=>{ if(e.key==='Enter') applyErrRange(); }; });
+  document.querySelectorAll('[data-detail]').forEach(el=>el.onclick=()=>{
+    const [sid,n]=el.dataset.detail.split(':');
+    openQDetail(sid,n,detailIds,detailIds.indexOf(el.dataset.detail));
+  });
+  document.querySelectorAll('[data-redo]').forEach(b=>b.onclick=()=>{
+    const setId=b.dataset.redo, set=getSet(setId);
+    const nums=Object.keys(tab==='wrong'?(store.wrong[setId]||{}):(store.marks[setId]||{}));
+    const list=set.questions.filter(q=>nums.includes(String(q.n)));
+    startSession(setId, tab==='wrong'?'wrong':'practice', list);
+  });
+  document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>{
+    const [sid,n]=el.dataset.jump.split(':');
+    const set=getSet(sid); const q=set.questions.find(x=>String(x.n)===n);
+    if(!q) return;
+    // 单题重做：清掉旧作答，避免再次进入时还显示上次的选项和解析；
+    // 这是「待消除」自己的入口，答对才移出待消除
+    startSession(sid,'practice',[q]); S.fromWrong=true;
+  });
+}
+
+/* ---------- 统计 ---------- */
+function renderStats(){
+  S.view='tab'; S.tab='stats'; setTabbar('stats');
+  topbar('学习统计');
+  const t=totalStat(), td=todayStat(), st=streak();
+  const TOTAL=BANK.sets.reduce((a,s)=>a+s.questions.length,0);
+  const donePct=TOTAL?Math.round(t.q/TOTAL*100):0;
+  const days=[]; const d=new Date();
+  for(let i=6;i>=0;i--){ const dd=new Date(); dd.setDate(d.getDate()-i); days.push({k:todayKey(dd), label:(dd.getMonth()+1)+'/'+dd.getDate(), v:(store.daily[todayKey(dd)]||{}).q||0}); }
+  const max=Math.max(10, ...days.map(x=>x.v));
+
+  const perSet = BANK.sets.map(s=>{
+    const r=Object.values(store.records[s.id]||{}).filter(x=>x&&x.ok!==null&&x.ok!==undefined);
+    const ok=r.filter(x=>x.ok).length;
+    return {s, done:r.length, ok, rate: r.length?Math.round(ok/r.length*100):0};
+  });
+
+  const allQ=[];
+  BANK.sets.forEach(s=>s.questions.forEach(q=>allQ.push({s,q})));
+  const segs=[];
+  for(let i=0;i<8;i++){
+    const lo=i*50+1, hi=lo+49;
+    let a=0, r=0;
+    allQ.forEach(({s,q})=>{
+      if(q.n<lo||q.n>hi) return;
+      const rec=(store.records[s.id]||{})[q.n];
+      if(rec&&rec.ok!==null&&rec.ok!==undefined){ a++; if(rec.ok) r++; }
+    });
+    segs.push({lo,hi,a,r,p:a?Math.round(r/a*100):null});
+  }
+
+  const C1=2*Math.PI*52, C2=2*Math.PI*40;
+  const tone = p => p>=80?'var(--green)':p>=60?'var(--amber)':'var(--red)';
+  const barTone = p => p>=80?'':p>=60?' mid':' low';
+
+  $('#main').innerHTML = `<div style="padding-top:12px">
+    <div class="card donutwrap">
+      <div class="donut">
+        <svg width="124" height="124" viewBox="0 0 124 124">
+          <circle cx="62" cy="62" r="52" stroke="var(--card2)" stroke-width="10" fill="none"/>
+          <circle cx="62" cy="62" r="52" stroke="var(--primary)" stroke-width="10" fill="none"
+            stroke-dasharray="${C1.toFixed(1)}" stroke-dashoffset="${(C1*(1-donePct/100)).toFixed(1)}" stroke-linecap="round"/>
+          <circle cx="62" cy="62" r="40" stroke="var(--card2)" stroke-width="8" fill="none"/>
+          <circle cx="62" cy="62" r="40" stroke="var(--green)" stroke-width="8" fill="none"
+            stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${(C2*(1-t.rate/100)).toFixed(1)}" stroke-linecap="round"/>
+        </svg>
+        <div class="c"><b>${t.rate}%</b><span>正确率</span></div>
+      </div>
+      <div class="side">
+        <div><span>总进度</span><b>${t.q} / ${TOTAL}</b></div>
+        <div><span>完成度</span><b>${donePct}%</b></div>
+        <div><span>答对 / 答错</span><b>${t.c} / ${t.q-t.c}</b></div>
+        <div><span>剩余未答</span><b>${TOTAL-t.q}</b></div>
+        <div><span>连续打卡</span><b>${st} 天</b></div>
+      </div>
+    </div>
+    <div class="stat-row" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><b>${t.q}</b><span>累计答题</span></div>
+      <div class="stat"><b style="color:var(--primary)">${t.rate}%</b><span>总正确率</span></div>
+      <div class="stat"><b style="color:var(--amber)">${st}</b><span>连续打卡</span></div>
+    </div>
+    <div class="list chart">
+      <div class="list-h">近 7 天练习量</div>
+      <div class="bars">${days.map(x=>`<div class="col">
+        <div class="n">${x.v||''}</div>
+        <div class="bar2" style="height:${Math.max(4, x.v/max*100)}px"><i style="height:${Math.max(4,x.v/max*100)}px"></i></div>
+        <div class="d">${x.label}</div></div>`).join('')}</div>
+    </div>
+    <div class="list"><div class="list-h">今日</div>
+      <div class="row"><div class="l">已练 ${td.q} 题 · 正确 ${td.c} 题</div>
+      <div class="r">目标 ${store.settings.goal} 题</div></div></div>
+    <div class="list"><div class="list-h">各单元掌握度</div>
+      ${perSet.map(x=>`<div class="row"><div class="l">${esc(x.s.subject)}
+        <div class="unitbar"><i class="${barTone(x.rate)}" style="width:${x.rate}%"></i></div>
+        <div class="meta" style="font-size:12px;color:var(--sub)">已做 ${x.done} / ${x.s.questions.length} 题 · 正确 ${x.ok}</div></div>
+        <div class="r" style="font-weight:700;color:${tone(x.rate)}">${x.rate}%</div></div>`).join('')}
+      </div>
+    <div class="list"><div class="list-h">主观题掌握度</div>
+      ${SUBJ_TYPES.map(t=>{
+        const cnt=SUBJECTIVE.filter(x=>subjType(x.n).key===t.key).length;
+        const d=subjDoneCount(t.key);
+        const rate=cnt?Math.round(d/cnt*100):0;
+        return `<div class="row"><div class="l">${t.name}
+          <div class="unitbar"><i style="width:${rate}%"></i></div>
+          <div class="meta" style="font-size:12px;color:var(--sub)">已掌握 ${d} / ${cnt} 题</div></div>
+          <div class="r" style="font-weight:700">${rate}%</div></div>`;
+      }).join('')}
+      </div>
+    <div class="list"><div class="list-h">按题号分段（每 50 题）<span class="badge">正确率</span></div>
+      ${segs.map(s=>`<div class="row"><div class="l">题 ${s.lo}–${s.hi}
+        <div class="unitbar"><i class="${s.p===null?'':barTone(s.p)}" style="width:${s.p===null?0:s.p}%"></i></div>
+        <div class="meta" style="font-size:12px;color:var(--sub)">已做 ${s.a} 题${s.p===null?'':' · 正确 '+s.r+' 题'}</div></div>
+        <div class="r" style="font-weight:700">${s.p===null?'未做':s.p+'%'}</div></div>`).join('')}
+      </div>
+  </div>`;
+  $('#bottom').style.display='none';
+}
+
+/* ---------- 我的 ---------- */
+function renderMe(){
+  S.view='tab'; S.tab='me'; setTabbar('me');
+  topbar('设置');
+  const st=store.settings;
+  $('#main').innerHTML = `<div style="padding-top:12px">
+    <div class="list"><div class="list-h">显示</div>
+      <div class="row"><div class="l">主题</div>
+        <div class="r"><button class="chip ${st.theme==='auto'?'on':''}" data-theme="auto">跟随系统</button>
+        <button class="chip ${st.theme==='light'?'on':''}" data-theme="light">浅色</button>
+        <button class="chip ${st.theme==='dark'?'on':''}" data-theme="dark">深色</button></div></div>
+      <div class="row"><div class="l">题目字号</div>
+        <div class="r"><button class="chip ${st.font==15?'on':''}" data-font="15">小</button>
+        <button class="chip ${st.font==16?'on':''}" data-font="16">中</button>
+        <button class="chip ${st.font==18?'on':''}" data-font="18">大</button>
+        <button class="chip ${st.font==20?'on':''}" data-font="20">特大</button></div></div>
+    </div>
+    <div class="list"><div class="list-h">学习</div>
+      <div class="row"><div class="l">每日目标</div>
+        <div class="r"><button class="chip" data-goal="-10">−</button>
+        <b style="margin:0 10px">${st.goal} 题</b><button class="chip" data-goal="10">+</button></div></div>
+      <div class="row"><div class="l">待消除错题</div><div class="r">${Object.values(store.wrong).reduce((a,m)=>a+Object.keys(m).length,0)} 题</div></div>
+      <div class="row"><div class="l">累积错题</div><div class="r">${Object.values(store.errs||{}).reduce((a,m)=>a+Object.keys(m).length,0)} 题</div></div>
+      <div class="row"><div class="l">收藏数量</div><div class="r">${Object.values(store.marks).reduce((a,m)=>a+Object.keys(m).length,0)} 题</div></div>
+    </div>
+    <div class="list"><div class="list-h">练习记录（全部 ${(store.hist||[]).length} 次）</div>
+      ${(store.hist||[]).map(h=>`<div class="row">
+        <div class="l"><div style="font-size:14px">${esc(h.subject)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">${h.ts} · ${MODENAME[h.mode]||h.mode}${h.done===false?'（未交卷）':''} · 答对 ${h.correct}/${h.answered}${h.blank?' · 未答 '+h.blank:''}</div></div>
+        <div class="r" style="font-weight:700;color:${(h.rate||0)>=80?'var(--green)':(h.rate||0)>=60?'var(--amber)':'var(--red)'}">${h.mode==='exam'?h.score+' 分':(h.rate||0)+'%'}</div></div>`).join('')
+        || '<div class="empty" style="padding:16px">还没有记录，做题或交卷后会自动记在这里</div>'}
+    </div>
+    <div class="list"><div class="list-h">数据</div>
+      <div class="row" id="expErr"><div class="l">导出累积错题（Excel/CSV）</div><div class="r">${Object.values(store.errs||{}).reduce((a,m)=>a+Object.keys(m).length,0)} 题 ›</div></div>
+      <div class="row" id="clearHist"><div class="l" style="color:var(--red)">清空练习记录</div><div class="r">›</div></div>
+      <div class="row" id="clearWrong"><div class="l" style="color:var(--red)">清空待消除错题</div><div class="r">›</div></div>
+      <div class="row" id="clearErrs"><div class="l" style="color:var(--red)">清空累积错题记录</div><div class="r">›</div></div>
+      <div class="row" id="clearAll"><div class="l" style="color:var(--red)">清空全部作答记录</div><div class="r">›</div></div>
+    </div>
+    <div class="hint">数据保存在本机浏览器；换设备或清理浏览器数据会丢失。</div>
+    <div class="hint" style="text-align:center;padding-top:24px">口腔组织病理学刷题 v1.0 · 共 ${BANK.sets.reduce((a,s)=>a+s.questions.length,0)} 题</div>
+  </div>`;
+  $('#bottom').style.display='none';
+  document.querySelectorAll('#main [data-theme]').forEach(b=>b.onclick=()=>{ st.theme=b.dataset.theme; save(); applyTheme(); renderMe(); });
+  document.querySelectorAll('#main [data-font]').forEach(b=>b.onclick=()=>{ st.font=+b.dataset.font; save(); applyTheme(); renderMe(); });
+  document.querySelectorAll('#main [data-goal]').forEach(b=>b.onclick=()=>{
+    st.goal=Math.max(10, Math.min(200, st.goal + (+b.dataset.goal))); save(); renderMe(); });
+  $('#expErr').onclick=()=>{
+    const rows=[['单元','题型','题号','题干','选项','正确答案','做错次数']];
+    BANK.sets.forEach(s=>{
+      const m=(store.errs||{})[s.id]||{};
+      Object.keys(m).sort((a,b)=>a-b).forEach(n=>{
+        const q=s.questions.find(x=>String(x.n)===String(n)); if(!q) return;
+        const opts=Object.keys(q.options).map(k=>`${k}.${q.options[k]}`).join(' ');
+        rows.push([s.subject,TYPENAME[q.type],q.n,q.stem,opts,q.answer,m[n]||1]);
+      });
+    });
+    if(rows.length===1){ toast('还没有累积错题，先做几题吧'); return; }
+    const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const csv='\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n');
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    const name=`口腔组织病理学_累积错题_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.csv`;
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1000);
+    toast('已导出 '+(rows.length-1)+' 道错题');
+  };
+  $('#clearHist').onclick=()=>{
+    if(confirm('确定清空练习记录吗？（不影响错题和作答记录）')){ store.hist=[]; save(); toast('已清空练习记录'); renderMe(); }
+  };
+  $('#clearWrong').onclick=()=>{ store.wrong={}; save(); toast('已清空待消除错题'); renderMe(); };
+  $('#clearErrs').onclick=()=>{
+    if(confirm('确定清空累积错题记录（含做错次数）吗？')){ store.errs={}; save(); toast('已清空累积错题'); renderMe(); }
+  };
+  $('#clearAll').onclick=()=>{
+    if(confirm('确定清空全部作答记录、错题和收藏吗？此操作不可恢复。')){
+      store=defaults(); save(); applyTheme(); toast('已清空'); renderHome();
+    }
+  };
+}
+
+/* ---------- 搜索 ---------- */
+const SUBJ_TYPES = [
+  {key:'noun', name:'名词解释', from:1, to:40},
+  {key:'short', name:'简答', from:41, to:60},
+  {key:'essay', name:'论述', from:61, to:80},
+  {key:'case', name:'病例分析', from:81, to:90}
+];
+function subjStore(){ return store.subjective || (store.subjective={}); }
+function subjType(n){ return SUBJ_TYPES.find(t=>n>=t.from && n<=t.to) || SUBJ_TYPES[0]; }
+function subjDoneCount(typeKey){
+  const m=subjStore();
+  return SUBJECTIVE.filter(x=>(!typeKey || subjType(x.n).key===typeKey) && m[x.n] && m[x.n].done).length;
+}
+function renderSubjective(type){
+  S.view='subj';
+  const tk = type || S.subjType || 'all';
+  S.subjType = tk;
+  const mk = S.subjMastery || 'all';
+  topbar('主观题练习', {back: renderHome});
+  const m=subjStore();
+  const done=subjDoneCount();
+  const tabs=[{key:'all',name:'全部',count:SUBJECTIVE.length}].concat(SUBJ_TYPES.map(t=>({key:t.key,name:t.name,count:SUBJECTIVE.filter(x=>subjType(x.n).key===t.key).length})));
+  const groups=SUBJ_TYPES.map(t=>{
+    const list=SUBJECTIVE.filter(x=>{
+      if(subjType(x.n).key!==t.key) return false;
+      if(tk!=='all' && tk!==t.key) return false;
+      if(mk==='done') return !!(m[x.n] && m[x.n].done);
+      if(mk==='todo') return !(m[x.n] && m[x.n].done);
+      return true;
+    });
+    return {key:t.key, name:t.name, count:SUBJECTIVE.filter(x=>subjType(x.n).key===t.key).length, list};
+  }).filter(g=>g.list.length);
+  const totalShown=groups.reduce((a,g)=>a+g.list.length,0);
+  $('#main').innerHTML = `<div style="padding-top:10px">
+    <div class="card overall"><div class="oh"><span>主观题掌握度</span><b style="margin-left:auto">${done} / ${SUBJECTIVE.length}</b></div><div class="track"><i style="width:${Math.round(done/SUBJECTIVE.length*100)}%"></i></div></div>
+    <div class="chips">
+      ${tabs.map(t=>`<button class="chip ${tk===t.key?'on':''}" data-st="${t.key}">${t.name} ${t.count}</button>`).join('')}
+    </div>
+    <div style="padding:6px 16px 8px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)">
+      <span>共 ${totalShown} 题</span>
+      <select id="subjMastery" style="margin-left:auto;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 8px;font-size:12.5px">
+        <option value="all" ${mk==='all'?'selected':''}>全部掌握状态</option>
+        <option value="todo" ${mk==='todo'?'selected':''}>只看未掌握</option>
+        <option value="done" ${mk==='done'?'selected':''}>只看已掌握</option>
+      </select>
+    </div>
+    ${groups.map(g=>`<div class="subj-group">
+      <div class="subj-group-h"><h3>${g.name}</h3><span>${g.count} 题 · 已掌握 ${subjDoneCount(g.key)}</span></div>
+      ${g.list.map(x=>{const r=m[x.n]; const d=r&&r.done; return `<div class="subj-item ${d?'done':''}" data-subj="${x.n}">
+        <div class="sm"><b>第 ${x.n} 题</b><span>·</span><span>${x.p} 分</span>${d?'<span style="margin-left:auto;color:var(--green)">✓ 已掌握</span>':''}</div>
+        <div class="sq">${esc(x.s)}</div>
+        <div class="sb">参考答案待补充 · 点开可标记掌握</div>
+      </div>`;}).join('')}
+    </div>`).join('') || '<div class="empty">当前筛选下没有题目</div>'}
+    <div class="hint" style="padding-bottom:24px">来自雨课堂「口组病复习测试」客观题 300 题（AI 整理参考答案，供自查）。</div>
+  </div>`;
+  $('#bottom').style.display='none';
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>renderSubjective(b.dataset.st));
+  const sel=$('#subjMastery');
+  if(sel) sel.onchange=()=>{ S.subjMastery=sel.value; renderSubjective(tk); };
+  document.querySelectorAll('[data-subj]').forEach(el=>{
+    const n=Number(el.dataset.subj);
+    const g=groups.find(x=>x.list.some(y=>y.n===n));
+    el.onclick=()=>openSubjective(n, g?g.list.map(y=>y.n):[n]);
+  });
+}
+function openSubjective(n, ids){
+  S.view='subj';
+  const arr=(ids&&ids.length)?ids:SUBJECTIVE.map(x=>x.n);
+  const idx=Math.max(0,arr.indexOf(n));
+  const q=SUBJECTIVE.find(x=>x.n===n);
+  if(!q) return;
+  const m=subjStore();
+  const d=m[n]&&m[n].done;
+  topbar(subjType(n).name+' · 第 '+n+' 题', {back:()=>renderSubjective()});
+  $('#main').innerHTML = `<div style="padding:16px 16px 40px">
+    <div class="meta" style="font-size:12.5px;color:var(--sub)">${subjType(n).name} · 第 ${n} 题 · ${q.p} 分</div>
+    <div style="font-size:16.5px;line-height:1.7;margin-top:10px;white-space:pre-wrap">${esc(q.s)}</div>
+    <div class="subj-answer"><b style="color:var(--text)">参考答案</b><br>答案待补充。<br><span style="font-size:12.5px">先把题目录进来，后续可补标准答案与解析。</span></div>
+    <button class="btn" id="subjMark" style="margin-top:16px">${d?'✓ 已掌握 · 点击取消':'标记为已掌握'}</button>
+    <div class="subj-nav">
+      <button id="subjPrev" ${idx<=0?'disabled style="opacity:.4"':''}>上一题</button>
+      <button id="subjNext" class="main" ${idx>=arr.length-1?'disabled style="opacity:.4"':''}>下一题</button>
+    </div>
+    <div class="hint" style="text-align:center">${idx+1} / ${arr.length}</div>
+  </div>`;
+  $('#bottom').style.display='none';
+  $('#subjMark').onclick=()=>{
+    const mm=subjStore();
+    if(mm[n]&&mm[n].done) delete mm[n].done; else (mm[n]=mm[n]||{}).done=true;
+    save();
+    openSubjective(n, arr);
+  };
+  const p=$('#subjPrev'), nx=$('#subjNext');
+  if(p&&idx>0) p.onclick=()=>openSubjective(arr[idx-1], arr);
+  if(nx&&idx<arr.length-1) nx.onclick=()=>openSubjective(arr[idx+1], arr);
+}
+function renderSearch(){
+  S.view='search';
+  topbar('搜索题目', {back: renderHome});
+  const setFilter = S.searchSet || 'all';
+  const chips = [{id:'all', name:'全部'}, ...BANK.sets.map(s=>({id:s.id, name:s.subject.split(' · ')[0]}))];
+
+  $('#main').innerHTML = `<input class="sinput" id="kw" placeholder="输入题干或选项关键词，如“牙釉质”“关节盘”" value="${esc(S.search)}">
+    <div class="chips" id="chips">${chips.map(c=>`<button class="chip ${setFilter===c.id?'on':''}" data-set="${c.id}">${esc(c.name)}</button>`).join('')}</div>
+    <div id="results"></div>`;
+  $('#bottom').style.display='none';
+  const doSearch = ()=>{
+    const kw=S.search.trim();
+    let out=[];
+    if(!kw && setFilter==='all'){ $('#results').innerHTML = `<div class="empty">输入关键词，或点上面的单元筛选</div>`; return; }
+    BANK.sets.forEach(s=>{
+      if(setFilter!=='all' && s.id!==setFilter) return;
+      s.questions.forEach(q=>{
+        if(kw && !(q.stem.includes(kw) || Object.values(q.options).some(v=>String(v).includes(kw)))) return;
+        out.push({s,q});
+      });
+    });
+    if(!out.length){ $('#results').innerHTML = `<div class="empty">没有找到相关题目</div>`; return; }
+    let limit = 200;
+    const ids = out.map(x=>x.s.id+':'+x.q.n);
+    const paint = ()=>{
+      const shown = out.slice(0, limit);
+      const rest = out.length - shown.length;
+      $('#results').innerHTML = `<div class="hint">找到 ${out.length} 题 · 点开可左右切换</div>
+        <div class="list">${shown.map(({s,q})=>`<div class="res" data-detail="${s.id}:${q.n}">
+          <div class="meta">${esc(s.subject)} · ${TYPENAME[q.type]} · 第 ${q.n} 题</div>
+          <div>${esc(q.stem).slice(0,90)}${q.stem.length>90?'…':''}</div></div>`).join('')}</div>`
+        + (rest>0 ? `<button class="btn" id="moreRes" style="margin:14px 0 30px">加载更多（还有 ${rest} 题）</button>` : '');
+      document.querySelectorAll('[data-detail]').forEach(el=>el.onclick=()=>{
+        const [sid,n]=el.dataset.detail.split(':');
+        openQDetail(sid,n,ids,ids.indexOf(el.dataset.detail));
+      });
+      const mb=$('#moreRes'); if(mb) mb.onclick=()=>{ limit+=200; paint(); };
+    };
+    paint();
+  };
+  $('#kw').addEventListener('input', e=>{ S.search=e.target.value; doSearch(); });
+  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{
+    S.searchSet = b.dataset.set;
+    document.querySelectorAll('[data-set]').forEach(x=>x.classList.toggle('on', x.dataset.set===S.searchSet));
+    doSearch();
+  });
+  doSearch();
+}
+
+/* ---------- 导航 ---------- */
+function setTabbar(tab){
+  document.body.dataset.view='tab';
+  document.querySelector('.tabbar').style.display='block';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
+}
+$('#tabbar').onclick = e=>{
+  const b = e.target.closest('.tab');
+  if(!b) return;
+  clearInterval(S.timer);
+  const t = b.dataset.tab;
+  ({home:renderHome, wrong:renderWrong, stats:renderStats, me:renderMe})[t]();
+};
+$('#mask').onclick=closeSheet;
+
+/* 键盘 */
+document.addEventListener('keydown', e=>{
+  if(S.view!=='quiz') return;
+  const q=curQ();
+  if(e.key==='ArrowLeft') go(-1);
+  if(e.key==='ArrowRight') go(1);
+  if(e.key==='Enter'){ if(!S.submitted) go(1); return; }
+  if(q.type==='judge'){
+    if(e.key==='1') answer('对');
+    if(e.key==='2') answer('错');
+  } else {
+    const k=e.key.toUpperCase();
+    if('ABCDE'.includes(k) && q.options[k]) answer(k);
+  }
+});
+
+/* 启动 */
+applyTheme();
+$('#headSearch').onclick = renderSearch;
+renderHome();
+</script>
+</body>
+</html>
