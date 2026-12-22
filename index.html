@@ -203,6 +203,14 @@ html[data-theme="dark"] .stat-icon.p{background:rgba(167,139,250,.16)}
 .btn.primary{background:linear-gradient(135deg,#5b53ef,#7b5cf0);color:#fff;box-shadow:0 10px 22px rgba(91,83,239,.24)}
 .btn.small{flex:0 0 46px;font-size:18px}
 .btn:disabled{opacity:.45}
+#bExit{flex:0 0 auto;padding:0 11px;font-size:13px;font-weight:700;white-space:nowrap;background:var(--primary-soft);color:var(--primary)}
+#bFinish{flex:0 0 auto;padding:0 14px;font-size:13.5px;white-space:nowrap}
+.finish-card{margin-top:14px;padding:15px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.finish-card b{display:block;font-size:15.5px;margin-bottom:4px}
+.finish-card .fc-sub{font-size:12.5px;color:var(--sub);line-height:1.6;margin-bottom:10px}
+.finish-card .btn{width:100%}
+@media(max-width:420px){.bottom-in{gap:6px;padding:0 10px}#bExit{padding:0 8px;font-size:12.5px}.btn.small{flex-basis:42px}#bFinish{padding:0 10px;font-size:13px}}
+
 
 /* ===== 弹层 ===== */
 .mask{position:fixed;inset:0;background:rgba(14,16,30,.46);backdrop-filter:blur(2px);z-index:40;display:none}
@@ -374,6 +382,8 @@ mark{background:var(--amber-soft);color:inherit;border-radius:3px;padding:0 1px}
 .overall .btn:not(.primary){border:1px solid var(--line);background:var(--card)}
 @media(max-width:560px){.qgrid{grid-template-columns:repeat(2,1fr)}}
 
+
+.typer-hint{margin:8px 16px 0;font-size:12px;line-height:1.5;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -578,6 +588,7 @@ function renderHome(){
   </section>
 
   <section class="typerow">${typeTiles}</section>
+  <div class="typer-hint">点章节可按题型筛选；点上方题型可按单元筛选；主观题可按题型筛选。</div>
 
   <section class="stats-grid" id="homeKpis">
     <div class="stat-card"><span class="stat-icon">📘</span><div class="stat-num">${TOTAL}</div><div class="stat-label">客观题</div></div>
@@ -628,16 +639,27 @@ function renderHome(){
       const done = Object.values(r).filter(x=>x && x.ok!==null && x.ok!==undefined).length;
       const total = s.questions.length;
       const ok = Object.values(r).filter(x=>x && x.ok).length;
-      const pct2 = total? Math.round(done/total*100):0;
+      const subjCnt = total===0 ? SUBJECTIVE.filter(x=>Number(x.c)===chapterNoOf(s.id)).length : 0;
+      let pct2, metaHtml, goText='开始', titleText=s.subject;
+      if(total===0 && subjCnt){
+        const sm=subjStore();
+        const sdone=SUBJECTIVE.filter(x=>Number(x.c)===chapterNoOf(s.id)&&sm[x.n]&&sm[x.n].done).length;
+        pct2=subjCnt?Math.round(sdone/subjCnt*100):0;
+        metaHtml=`${subjCnt} 道主观题<span class="dot"></span>已掌握 ${sdone}`;
+        goText='查看'; titleText=titleText.replace(/ · 0 题$/,'');
+      } else {
+        pct2 = total? Math.round(done/total*100):0;
+        metaHtml=`${total} 题<span class="dot"></span>已做 ${done}<span class="dot"></span>正确 ${ok}`;
+      }
       const ic = icons[idx % icons.length]; idx++;
       html += `<button class="unit-row" data-open="${s.id}">
         <span class="unit-icon">${ic}</span>
         <span class="unit-main">
-          <span class="unit-title">${esc(s.subject)}</span>
-          <span class="unit-meta">${total} 题<span class="dot"></span>已做 ${done}<span class="dot"></span>正确 ${ok}</span>
+          <span class="unit-title">${esc(titleText)}</span>
+          <span class="unit-meta">${metaHtml}</span>
         </span>
         <span class="unit-bar"><i style="width:${pct2}%"></i></span>
-        <span class="unit-go">开始</span>
+        <span class="unit-go">${goText}</span>
       </button>`;
     });
     html += `</div></section>`;
@@ -677,13 +699,13 @@ function renderHome(){
     }
   };
   const hsub=$('#heroSubj');
-  if(hsub) hsub.onclick=()=>renderSubjective();
+  if(hsub) hsub.onclick=()=>renderSubjective('all','all');
   $('#searchEntry').onclick = renderSearch;
   const _qr=$('#qReview'); if(_qr) _qr.onclick=startReview;
   const _qf=$('#qFilter'); if(_qf) _qf.onclick=renderFilter;
   const _qw=$('#qWeak'); if(_qw) _qw.onclick=renderWeak;
   const _qn=$('#qNotes'); if(_qn) _qn.onclick=renderNotes;
-  document.querySelectorAll('[data-subjtype]').forEach(el=>el.onclick=()=>renderSubjective(el.dataset.subjtype));
+  document.querySelectorAll('[data-subjtype]').forEach(el=>el.onclick=()=>renderSubjective(el.dataset.subjtype,'all'));
   $('#homeKpis').onclick = renderStats;
   const cc=$('#contCard'); if(cc) cc.onclick=()=>{
     const s=getSet(lastId), i=Math.min(store.last[lastId]||0, s.questions.length-1);
@@ -692,33 +714,140 @@ function renderHome(){
 }
 
 /* ---------- 模式选择 ---------- */
-function modeDialog(id){
+/* ---------- 章节 × 题型交叉筛选 ---------- */
+function isVirtualSet(id){ return String(id).slice(0,2)==='__'; }
+function chapterNoOf(id){ const t=String(id); return /^c\d+$/.test(t) ? Number(t.slice(1)) : 0; }
+function chShortOfSet(cs){ return cs ? String(cs.subject).split(' · ')[0] : ''; }
+function chapterOptLabel(cs){
+  const parts=String(cs.subject).split(' · ');
+  if(parts.length>1 && !/^\d+\s*题$/.test(parts[1]) && !/^题\s/.test(parts[1])) return parts[0]+' · '+parts[1];
+  return parts[0];
+}
+function subjChapterShort(c){
+  const cs=getSet('c'+c);
+  return cs ? chShortOfSet(cs) : ('第 '+c+' 章');
+}
+function qRecordFor(setId,q){
+  if(isVirtualSet(setId)){
+    const own=QOWNER[q.n];
+    return own ? ((store.records[own]||{})[q.n]||null) : null;
+  }
+  return (store.records[setId]||{})[q.n]||null;
+}
+function gradedCount(setId, list){
+  return list.filter(q=>{ const r=qRecordFor(setId,q); return r && r.ok!==null && r.ok!==undefined; }).length;
+}
+function startFilteredQuiz(setId, mode, list, title){
+  if(!list.length){ toast('该筛选下暂无题目'); return; }
+  let qs=list.slice();
+  if(mode==='random'){
+    const pool=qs.filter(q=>{ const r=qRecordFor(setId,q); return !(r && r.ok!==null && r.ok!==undefined); });
+    qs=shuffle(pool.length ? pool : qs);
+  }
+  startSession(setId, mode, qs, 0, {keep:true, title:title||''});
+}
+function modeDialog(id, typeKey, chapterKey){
   const s=getSet(id);
-  const answered = Object.values(store.records[id]||{}).filter(x=>x&&x.ok!==null&&x.ok!==undefined).length;
+  if(isVirtualSet(id)){
+    const typeName=s.subject.split(' · ')[0];
+    const cKey = chapterKey || 'all';
+    const chapters = BANK.sets.filter(cs=>s.questions.some(q=>QOWNER[q.n]===cs.id));
+    const list = cKey==='all' ? s.questions.slice() : s.questions.filter(q=>QOWNER[q.n]===cKey);
+    const answered = gradedCount(id, list);
+    const cSet = cKey==='all' ? null : getSet(cKey);
+    const cLabel = cSet ? chapterOptLabel(cSet) : '全部章节';
+    const title = cKey==='all' ? '' : (typeName+'专项 · '+chShortOfSet(cSet));
+    const chapterOptions=[{id:'all', label:'全部章节', count:s.questions.length}].concat(chapters.map(cs=>({id:cs.id,label:chapterOptLabel(cs),count:s.questions.filter(q=>QOWNER[q.n]===cs.id).length})));
+    const chapterPick = chapters.length>12
+      ? `<div style="padding:0 16px 4px"><select id="dlgChSel" style="width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 10px;font-size:13px">${chapterOptions.map(c=>`<option value="${c.id}" ${cKey===c.id?'selected':''}>${esc(c.label)}（${c.count} 题）</option>`).join('')}</select></div>`
+      : `<div class="chips">${chapterOptions.map(c=>`<button class="chip ${cKey===c.id?'on':''}" data-dlg-ch="${c.id}">${esc(c.label)} ${c.count}</button>`).join('')}</div>`;
+    openSheet(`<div class="sheet-h"><h3>${esc(s.paper)} · ${esc(typeName)}专项</h3>
+        <button class="icon-btn" id="shClose">✕</button></div>
+      <div class="dlg-scope">
+        <div class="dlg-lbl" style="padding:0 16px">① 选择章节</div>
+        ${chapterPick}
+      </div>
+      <div style="padding:14px 16px 22px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2">
+        <div class="dlg-lbl">② 选择刷题方式</div>
+        <button class="btn primary" style="height:50px" data-mode="practice">练习模式 · 选完即判题</button>
+        <button class="btn" style="height:50px" data-mode="exam">模拟考试 · 90 分钟 / 计分</button>
+        <button class="btn" style="height:50px" data-mode="recite">背题模式 · 直接看答案</button>
+        <button class="btn" style="height:50px" data-mode="random">随机练习 · 乱序，只刷未做</button>
+        <div class="hint">当前：${esc(cLabel)} · 共 ${list.length} 题 · 已做 ${answered} 题</div>
+      </div>`, ()=>{
+        const sel=$('#dlgChSel');
+        if(sel) sel.onchange=()=>modeDialog(id, '', sel.value);
+        document.querySelectorAll('[data-dlg-ch]').forEach(b=>b.onclick=()=>modeDialog(id, '', b.dataset.dlgCh));
+        document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+          closeSheet();
+          if(cKey==='all') startSession(id, b.dataset.mode);
+          else startFilteredQuiz(id, b.dataset.mode, list, title);
+        });
+      });
+    return;
+  }
+  // 按章节 / 单元刷：先定章节，再选本章具体题型
+  const sNo=chapterNoOf(id);
+  const hasSubjMap = SUBJECTIVE.some(x=>x.c!==undefined && x.c!==null && x.c!=='');
+  const subs = hasSubjMap ? SUBJECTIVE.filter(x=>Number(x.c)===sNo) : [];
+  const objTypes = [];
+  ['single','multi','judge'].forEach(tp=>{ const cnt=s.questions.filter(q=>q.type===tp).length; if(cnt) objTypes.push({key:tp, name:TYPENAME[tp]||tp, count:cnt, subj:false}); });
+  const types=[];
+  if(objTypes.length>1) types.push({key:'all', name:'全部选择题', count:s.questions.length, subj:false});
+  types.push(...objTypes);
+  if(hasSubjMap){
+    SUBJ_TYPES.forEach(st=>{
+      const cnt=subs.filter(x=>subjType(x.n).key===st.key).length;
+      if(cnt) types.push({key:st.key, name:st.name, count:cnt, subj:true});
+    });
+  }
+  if(!types.length){ toast('该筛选下暂无题目'); return; }
+  const defKey=types[0].key;
+  const tKey = typeKey && types.some(t=>t.key===typeKey) ? typeKey : defKey;
+  const tMeta = types.find(t=>t.key===tKey);
+  const isSubj = !!tMeta.subj;
+  const objList = isSubj ? [] : (tKey==='all' ? s.questions.slice() : s.questions.filter(q=>q.type===tKey));
+  const answered = isSubj ? 0 : gradedCount(id, objList);
+  const chShort = chShortOfSet(s);
+  const showTypes = types.length>1;
   openSheet(`<div class="sheet-h"><h3>${esc(s.paper)} · ${esc(s.subject)}</h3>
       <button class="icon-btn" id="shClose">✕</button></div>
-    <div style="padding:14px 16px 22px;display:flex;flex-direction:column;gap:10px">
+    ${showTypes?`<div class="dlg-scope">
+      <div class="dlg-lbl" style="padding:0 16px">① 选择题型</div>
+      <div class="chips">${types.map(t=>`<button class="chip ${tKey===t.key?'on':''}" data-dlg-tp="${t.key}">${esc(t.name)} ${t.count}</button>`).join('')}</div>
+    </div>`:''}
+    ${isSubj ? `<div style="padding:14px 16px 22px;display:flex;flex-direction:column;gap:10px">
+      <div class="dlg-lbl">${showTypes?'② ':''}查看主观题</div>
+      <div class="dlg-msg">主观题不自动判分：进入后可对照参考答案，并逐题标记「已掌握」。</div>
+      <button class="btn primary" id="dlgOpenSubj" style="height:50px">查看 ${esc(chShort)} · ${esc(tMeta.name)}（${tMeta.count} 题）</button>
+      <div class="hint">按章节筛选主观题，逐题查看参考答案</div>
+    </div>` : `<div style="padding:14px 16px 22px;display:flex;flex-direction:column;gap:10px">
+      <div class="dlg-lbl">${showTypes?'② ':''}选择刷题方式</div>
       <button class="btn primary" style="height:50px" data-mode="practice">练习模式 · 选完即判题</button>
       <button class="btn" style="height:50px" data-mode="exam">模拟考试 · 90 分钟 / 计分</button>
       <button class="btn" style="height:50px" data-mode="recite">背题模式 · 直接看答案</button>
-      <button class="btn" style="height:50px" data-mode="random">随机练习 · 题型内乱序，只刷未做</button>
-      <div class="hint">共 ${s.questions.length} 题 · 已做 ${answered} 题</div>
-    </div>`, ()=>{
+      <button class="btn" style="height:50px" data-mode="random">随机练习 · 乱序，只刷未做</button>
+      <div class="hint">当前：${esc(tMeta.name)} · 共 ${objList.length} 题 · 已做 ${answered} 题</div>
+    </div>`}`, ()=>{
+      document.querySelectorAll('[data-dlg-tp]').forEach(b=>b.onclick=()=>modeDialog(id, b.dataset.dlgTp, ''));
+      const os=$('#dlgOpenSubj');
+      if(os) os.onclick=()=>{ closeSheet(); renderSubjective(tKey, 'c'+sNo); };
       document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
         closeSheet();
-        startSession(id, b.dataset.mode);
+        startFilteredQuiz(id, b.dataset.mode, objList, s.paper+' · '+chShort+' · '+tMeta.name);
       });
     });
 }
 
 /* ---------- 会话 ---------- */
-function startSession(setId, mode, listOverride, startPos){
+function startSession(setId, mode, listOverride, startPos, opts){
+  opts = opts || {};
   const set = getSet(setId);
   let qs, label;
   if(listOverride){
     qs = listOverride;
     // 重做时清空这些题的旧作答记录，确保能重新作答并重新累计错题次数
-    if(mode==='practice'||mode==='wrong'){
+    if(!opts.keep && (mode==='practice'||mode==='wrong')){
       const rc = recs(setId);
       qs.forEach(q=>{ delete rc[q.n]; });
       save();
@@ -736,7 +865,8 @@ function startSession(setId, mode, listOverride, startPos){
     qs = set.questions.slice();
   }
   S = {tab:'quiz', view:'quiz', set:setId, list:qs, pos:startPos||0,
-       mode: mode, fromWrong: mode==='wrong', submitted:false,
+       mode: mode, fromWrong: opts.fromWrong || mode==='wrong', submitted:false,
+       scopeTitle: opts.title||'', scopeList: qs.slice(),
        deadline:0, timer:null, search:'', kpFilter:'', wrongTab:'errs', errSort:'desc', errType:'all', errSet:'all', examAnswers:{}, review:null};
   if(mode==='exam'){
     S.deadline = Date.now() + 90*60*1000;
@@ -777,8 +907,8 @@ function renderQuiz(){
   const sel = r ? r.sel : null;
   const starred = !!qMarkMap(S.set,q)[q.n];
 
-  topbar(set.paper+' · '+set.subject, {
-    back: ()=>{ clearInterval(S.timer); pushHist(); renderHome(); },
+  topbar(S.scopeTitle || (set.paper+' · '+set.subject), {
+    back: exitQuiz,
     star: ()=>{ const m=qMarkMap(S.set,q); m[q.n]?delete m[q.n]:m[q.n]=1; save(); renderQuiz(); toast(m[q.n]?'已收藏':'已取消收藏'); },
     starOn: starred
   });
@@ -839,11 +969,48 @@ function renderQuiz(){
     html += `<div class="hint">错题重做：答对后自动从错题本移除</div>`;
   }
 
+  const atLast = S.pos === total - 1;
+  const allGraded = S.mode!=='exam' && S.mode!=='recite' && S.list.every(x=>{ const rr=curRec()[x.n]; return rr && rr.ok!==null && rr.ok!==undefined; });
+  if(atLast && allGraded){
+    const doneList = S.list.map(x=>curRec()[x.n]);
+    const doneRight = doneList.filter(x=>x && x.ok).length;
+    html += `<div class="finish-card" id="finishCard"><b>本组题目已全部完成 🎉</b>
+      <div class="fc-sub">共 ${total} 题，答对 ${doneRight} 题${doneRight<total?`，答错 ${total-doneRight} 题`:''}。</div>
+      <button class="btn primary" id="bFinishHome">返回题库 · 换下一章</button></div>`;
+  }
+
   $('#main').innerHTML = html;
   document.querySelectorAll('[data-opt]').forEach(el=>el.onclick=()=>answer(el.dataset.opt));
   const bm=$('#btnMulti'); if(bm) bm.onclick=confirmMulti;
+  const bfh=$('#bFinishHome'); if(bfh) bfh.onclick=finishQuiz;
   renderBottom();
   window.scrollTo({top:0});
+}
+
+function exitQuiz(){
+  if(S.mode==='exam' && !S.submitted){
+    openSheet(`<div class="sheet-h"><h3>退出模拟考试？</h3><button class="icon-btn" id="shClose">✕</button></div>
+      <div style="padding:18px 16px 24px">
+        <div style="font-size:14.5px;line-height:1.7">退出后本次未交卷的模拟考试不会生成成绩，已作答记录仍会保留。</div>
+        <div style="display:flex;gap:10px;margin-top:18px">
+          <button class="btn" id="cStay">继续考试</button>
+          <button class="btn primary" id="cExit">退出考试</button></div>
+      </div>`, ()=>{
+        $('#cStay').onclick=closeSheet;
+        $('#cExit').onclick=()=>{ closeSheet(); returnToChapters(); };
+      });
+    return;
+  }
+  returnToChapters();
+}
+function returnToChapters(){
+  clearInterval(S.timer); S.timer=null; pushHist(); renderHome();
+  window.scrollTo({top:0});
+}
+function finishQuiz(){
+  clearInterval(S.timer); S.timer=null; pushHist(); renderHome();
+  window.scrollTo({top:0});
+  toast(S.mode==='wrong' ? '错题重做已结束，已返回题库' : '练习已结束，已返回题库');
 }
 
 function renderBottom(){
@@ -852,20 +1019,27 @@ function renderBottom(){
   const bin=$('#bottomIn');
   if(S.mode==='exam' && !S.submitted){
     const answered = S.list.filter(q=>{const x=curRec()[q.n]; return x&&x.sel;}).length;
-    bin.innerHTML = `<button class="btn small" id="bPrev">‹</button>
+    bin.innerHTML = `<button class="btn small" id="bExit" title="返回章节列表" aria-label="返回章节列表">← 章节</button>
+      <button class="btn small" id="bPrev">‹</button>
       <button class="btn" id="bSheet">答题卡 ${answered}/${S.list.length}</button>
       <button class="btn small" id="bNext">›</button>
       <button class="btn primary" id="bSubmit" style="flex:0 0 88px">交卷</button>`;
+    $('#bExit').onclick=exitQuiz;
     $('#bPrev').onclick=()=>go(-1); $('#bNext').onclick=()=>go(1);
     $('#bSheet').onclick=openAnswerSheet; $('#bSubmit').onclick=()=>submitExam(false);
     return;
   }
-  bin.innerHTML = `<button class="btn small" id="bPrev">‹</button>
+  const atLast = S.pos >= S.list.length - 1;
+  bin.innerHTML = `<button class="btn small" id="bExit" title="返回章节列表" aria-label="返回章节列表">← 章节</button>
+    <button class="btn small" id="bPrev">‹</button>
     <button class="btn" id="bSheet">答题卡</button>
     <button class="btn small" id="bNote" title="写笔记">✎</button>
-    <button class="btn small" id="bNext">›</button>`;
-  $('#bPrev').onclick=()=>go(-1); $('#bNext').onclick=()=>go(1); $('#bSheet').onclick=openAnswerSheet;
+    ${atLast?'<button class="btn primary" id="bFinish">完成</button>':'<button class="btn small" id="bNext">›</button>'}`;
+  $('#bExit').onclick=exitQuiz;
+  $('#bPrev').onclick=()=>go(-1); $('#bSheet').onclick=openAnswerSheet;
   const _bn=$('#bNote'); if(_bn) _bn.onclick=()=>openNoteSheet(S.set,curQ().n);
+  const _bnx=$('#bNext'); if(_bnx) _bnx.onclick=()=>go(1);
+  const _bf=$('#bFinish'); if(_bf) _bf.onclick=finishQuiz;
 }
 
 function go(step){
@@ -950,7 +1124,7 @@ function pushHist(){
   const set=getSet(S.set);
   store.hist=store.hist||[];
   store.hist.unshift({t:d.getTime(), ts:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes()),
-    mode:S.mode, paper:set.paper, subject:set.subject,
+    mode:S.mode, paper:set.paper, subject:S.scopeTitle || set.subject,
     total:items.length, answered:answered.length, correct, wrong, blank:items.length-answered.length,
     score:Math.round(got*10)/10, full:Math.round(full*10)/10,
     done: S.mode!=='exam' || S.submitted,
@@ -1072,8 +1246,8 @@ function renderResult(){
 
   $('#main').innerHTML = `<div style="padding-top:10px">
     <div class="score-card"><div class="num">${score}</div>
-      <div class="sub">${esc(set.paper)} · ${esc(set.subject)} · 满分 100 分</div>
-      <div class="sub">单选 1 分 · 共 100 题 · 满分 100 分</div></div>
+      <div class="sub">${esc(S.scopeTitle || (set.paper+' · '+set.subject))} · 满分 ${totalWeight} 分</div>
+      <div class="sub">共 ${items.length} 题 · 满分 ${totalWeight} 分</div></div>
     <div class="stat-row">
       <div class="stat"><b style="color:var(--green)">${correct.length}</b><span>答对</span></div>
       <div class="stat"><b style="color:var(--red)">${wrong.length}</b><span>答错</span></div>
@@ -1088,7 +1262,17 @@ function renderResult(){
         <button class="btn" id="bRestart" style="flex:1 1 46%">重做整套</button>
         <button class="btn" id="bHome2" style="flex:1 1 100%">返回首页</button></div></div></div>`;
   $('#bHome2').onclick=renderHome;
-  $('#bRestart').onclick=()=>{ store.records[set.id]={}; save(); startSession(set.id, 'practice'); };
+  $('#bRestart').onclick=()=>{
+    const qs=(S.scopeList&&S.scopeList.length?S.scopeList:set.questions).slice();
+    if(isVirtualSet(S.set)){
+      qs.forEach(q=>{ const own=QOWNER[q.n]; if(own) delete recs(own)[q.n]; });
+    } else {
+      const rc=recs(S.set);
+      qs.forEach(q=>{ delete rc[q.n]; });
+    }
+    save();
+    startSession(S.set, 'practice', qs, 0, {keep:true, title:S.scopeTitle||''});
+  };
   $('#bRedoWrong').onclick=()=>{
     const w=wrong.map(q=>q);
     if(!w.length){ toast('没有错题'); return; }
@@ -1524,43 +1708,56 @@ function subjDoneCount(typeKey){
   const m=subjStore();
   return SUBJECTIVE.filter(x=>(!typeKey || subjType(x.n).key===typeKey) && m[x.n] && m[x.n].done).length;
 }
-function renderSubjective(type){
+function renderSubjective(type, chapter){
   S.view='subj';
   const tk = type || S.subjType || 'all';
   S.subjType = tk;
+  const hasChapMap = SUBJECTIVE.some(x=>x.c!==undefined && x.c!==null && x.c!=='');
+  const typePool = SUBJECTIVE.filter(x=>tk==='all' || subjType(x.n).key===tk);
+  let ck = (chapter !== undefined && chapter !== null) ? String(chapter) : (S.subjChapter || 'all');
+  if(!hasChapMap) ck='all';
+  else if(ck!=='all' && !typePool.some(x=>('c'+x.c)===ck)) ck='all';
+  S.subjChapter = ck;
   const mk = S.subjMastery || 'all';
   topbar('主观题练习', {back: renderHome});
   const m=subjStore();
   const done=subjDoneCount();
   const tabs=[{key:'all',name:'全部',count:SUBJECTIVE.length}].concat(SUBJ_TYPES.map(t=>({key:t.key,name:t.name,count:SUBJECTIVE.filter(x=>subjType(x.n).key===t.key).length})));
+  const chapNos=hasChapMap ? [...new Set(typePool.map(x=>Number(x.c)))].sort((a,b)=>a-b) : [];
+  const chapOpts=[{id:'all',label:'全部章节',count:typePool.length}].concat(chapNos.map(c=>{const cs=getSet('c'+c); return {id:'c'+c, label: cs?chapterOptLabel(cs):('第 '+c+' 章'), count:typePool.filter(x=>Number(x.c)===c).length};}));
   const groups=SUBJ_TYPES.map(t=>{
     const list=SUBJECTIVE.filter(x=>{
       if(subjType(x.n).key!==t.key) return false;
       if(tk!=='all' && tk!==t.key) return false;
+      if(ck!=='all' && ('c'+x.c)!==ck) return false;
       if(mk==='done') return !!(m[x.n] && m[x.n].done);
       if(mk==='todo') return !(m[x.n] && m[x.n].done);
       return true;
     });
-    return {key:t.key, name:t.name, count:SUBJECTIVE.filter(x=>subjType(x.n).key===t.key).length, list};
+    return {key:t.key, name:t.name, count:list.length, done:list.filter(x=>m[x.n]&&m[x.n].done).length, list};
   }).filter(g=>g.list.length);
   const totalShown=groups.reduce((a,g)=>a+g.list.length,0);
+  const curChap=chapOpts.find(c=>c.id===ck);
   $('#main').innerHTML = `<div style="padding-top:10px">
     <div class="card overall"><div class="oh"><span>主观题掌握度</span><b style="margin-left:auto">${done} / ${SUBJECTIVE.length}</b></div><div class="track"><i style="width:${Math.round(done/SUBJECTIVE.length*100)}%"></i></div></div>
     <div class="chips">
       ${tabs.map(t=>`<button class="chip ${tk===t.key?'on':''}" data-st="${t.key}">${t.name} ${t.count}</button>`).join('')}
     </div>
-    <div style="padding:6px 16px 8px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)">
-      <span>共 ${totalShown} 题</span>
-      <select id="subjMastery" style="margin-left:auto;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 8px;font-size:12.5px">
+    <div style="padding:8px 16px 2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      ${hasChapMap?`<select id="subjChapter" style="flex:1 1 190px;min-width:0;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 8px;font-size:12.5px">
+        ${chapOpts.map(c=>`<option value="${c.id}" ${ck===c.id?'selected':''}>${esc(c.label)}（${c.count}）</option>`).join('')}
+      </select>`:''}
+      <select id="subjMastery" style="${hasChapMap?'flex:0 0 auto;':'margin-left:auto;'}height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 8px;font-size:12.5px">
         <option value="all" ${mk==='all'?'selected':''}>全部掌握状态</option>
         <option value="todo" ${mk==='todo'?'selected':''}>只看未掌握</option>
         <option value="done" ${mk==='done'?'selected':''}>只看已掌握</option>
       </select>
     </div>
+    <div style="padding:6px 16px 8px;font-size:12.5px;color:var(--sub)">共 ${totalShown} 题${ck!=='all'&&curChap?` · ${esc(curChap.label)}`:''}</div>
     ${groups.map(g=>`<div class="subj-group">
-      <div class="subj-group-h"><h3>${g.name}</h3><span>${g.count} 题 · 已掌握 ${subjDoneCount(g.key)}</span></div>
+      <div class="subj-group-h"><h3>${g.name}</h3><span>${g.count} 题 · 已掌握 ${g.done}</span></div>
       ${g.list.map(x=>{const r=m[x.n]; const d=r&&r.done; return `<div class="subj-item ${d?'done':''}" data-subj="${x.n}">
-        <div class="sm"><b>第 ${x.n} 题</b><span>·</span><span>${x.p} 分</span>${d?'<span style="margin-left:auto;color:var(--green)">✓ 已掌握</span>':''}</div>
+        <div class="sm"><b>第 ${x.n} 题</b><span>·</span>${x.c?`<span>${esc(subjChapterShort(x.c))}</span><span>·</span>`:''}<span>${x.p} 分</span>${d?'<span style="margin-left:auto;color:var(--green)">✓ 已掌握</span>':''}</div>
         <div class="sq">${esc(x.s)}</div>
         <div class="sb">官方参考答案 · 点开可背记</div>
       </div>`;}).join('')}
@@ -1568,9 +1765,11 @@ function renderSubjective(type){
     <div class="hint" style="padding-bottom:24px">来自雨课堂「口组病复习测试」客观题 300 题。2026-12-14 已按王艳春老师更正：9 题改标答、70/80 改单选、285 题确认为题干选项错配（详见各题下方绿色标注）。</div>
   </div>`;
   $('#bottom').style.display='none';
-  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>renderSubjective(b.dataset.st));
+  document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>renderSubjective(b.dataset.st, ck));
+  const cs=$('#subjChapter');
+  if(cs) cs.onchange=()=>renderSubjective(tk, cs.value);
   const sel=$('#subjMastery');
-  if(sel) sel.onchange=()=>{ S.subjMastery=sel.value; renderSubjective(tk); };
+  if(sel) sel.onchange=()=>{ S.subjMastery=sel.value; renderSubjective(tk, ck); };
   document.querySelectorAll('[data-subj]').forEach(el=>{
     const n=Number(el.dataset.subj);
     const g=groups.find(x=>x.list.some(y=>y.n===n));
@@ -1587,7 +1786,7 @@ function openSubjective(n, ids){
   const d=m[n]&&m[n].done;
   topbar(subjType(n).name+' · 第 '+n+' 题', {back:()=>renderSubjective()});
   $('#main').innerHTML = `<div style="padding:16px 16px 40px">
-    <div class="meta" style="font-size:12.5px;color:var(--sub)">${subjType(n).name} · 第 ${n} 题 · ${q.p} 分</div>
+    <div class="meta" style="font-size:12.5px;color:var(--sub)">${subjType(n).name}${q.c ? ' · '+esc(subjChapterShort(q.c)) : ''} · 第 ${n} 题 · ${q.p} 分</div>
     <div style="font-size:16.5px;line-height:1.7;margin-top:10px;white-space:pre-wrap">${esc(q.s)}</div>
     <div class="subj-answer" style="white-space:pre-wrap;line-height:1.85"><b style="color:var(--text)">官方参考答案（按采分点给分）</b><br>${esc(q.a||'')}</div>
     <button class="btn" id="subjMark" style="margin-top:16px">${d?'✓ 已掌握 · 点击取消':'标记为已掌握'}</button>
@@ -2100,7 +2299,7 @@ $('#headSearch').onclick = renderSearch;
 document.addEventListener('click', e=>{
   const b = e.target.closest('[data-tp]');
   if(!b) return;
-  if(b.dataset.tp==='__subj'){ renderSubjective('all'); return; }
+  if(b.dataset.tp==='__subj'){ renderSubjective('all','all'); return; }
   modeDialog(b.dataset.tp);
 });
 renderHome();
