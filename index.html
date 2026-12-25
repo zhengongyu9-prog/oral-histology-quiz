@@ -462,6 +462,130 @@ mark{background:var(--amber-soft);color:inherit;border-radius:3px;padding:0 1px}
 
 
 .typer-hint{margin:8px 16px 0;font-size:12px;line-height:1.5;color:var(--sub)}
+
+.subj-detail{padding:16px 16px 40px}
+.subj-stem{font-size:16.5px;line-height:1.7;margin-top:10px;white-space:pre-wrap}
+
+.subj-detail>.btn{width:100%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+
+
+/* ===== 全屏自适应：平板/大屏铺满，切题按钮随屏放大 ===== */
+.wrap,.chrome,.tabbar-in,.top-in,.bottom-in{max-width:none}
+@media(min-width:768px){
+  .wrap,.chrome,.tabbar-in,.top-in{padding-left:clamp(20px,3.2vw,56px);padding-right:clamp(20px,3.2vw,56px)}
+  .chrome{padding-top:12px;padding-bottom:10px}
+  .brand-logo{width:clamp(44px,4.2vw,58px);height:clamp(44px,4.2vw,58px);flex-basis:clamp(44px,4.2vw,58px);border-radius:17px}
+  .brand-logo svg{width:clamp(25px,2.5vw,34px);height:clamp(25px,2.5vw,34px)}
+  .brand-txt b{font-size:clamp(16px,1.65vw,22px)}
+  .brand-txt span{font-size:clamp(11px,1.1vw,14px)}
+  .ghost-btn,.hub-btn{width:auto}
+  .ghost-btn{width:clamp(38px,3.6vw,50px);height:clamp(38px,3.6vw,50px);flex-basis:clamp(38px,3.6vw,50px);font-size:clamp(17px,1.7vw,23px);border-radius:14px}
+  .tabbar-in{gap:4px;padding-top:2px;padding-bottom:10px}
+  .tab{padding:clamp(7px,.8vw,10px) clamp(15px,1.6vw,22px);font-size:clamp(13.5px,1.3vw,17px)}
+  .top-in,body[data-view="quiz"] .top-in{height:auto;min-height:clamp(58px,6vh,72px)}
+  .top h1{font-size:clamp(16px,1.55vw,21px)}
+  .icon-btn{width:clamp(38px,3.6vw,50px);height:clamp(38px,3.6vw,50px);font-size:clamp(20px,2vw,26px);border-radius:14px}
+
+  /* 底部/详情切题栏：整屏铺开并随屏幕放大 */
+  .bottom{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .bottom-in{padding-left:clamp(20px,3.2vw,56px);padding-right:clamp(20px,3.2vw,56px);gap:clamp(10px,1.4vw,18px)}
+  .btn{height:clamp(54px,6.6vh,72px);font-size:clamp(16px,1.8vw,22px);border-radius:clamp(14px,1.5vw,20px);gap:10px}
+  .btn.small{flex-basis:clamp(54px,5vw,70px);font-size:clamp(20px,2.2vw,28px)}
+  #bExit{padding:0 clamp(14px,1.6vw,24px);font-size:clamp(14px,1.55vw,19px)}
+  #bFinish{padding:0 clamp(16px,2vw,28px);font-size:clamp(15px,1.65vw,20px)}
+  .bottom-in #bSubmit{flex-basis:clamp(88px,9vw,120px)!important;font-size:clamp(15px,1.65vw,20px)}
+  .subj-nav{gap:clamp(10px,1.5vw,18px);margin-top:clamp(16px,2vw,24px)}
+  .subj-nav button{height:clamp(54px,6.6vh,72px);font-size:clamp(16px,1.8vw,22px);border-radius:clamp(14px,1.5vw,20px)}
+
+  /* 客观题答题页 */
+  .qhead{padding-top:14px;gap:10px}
+  .qtype,.kp{padding:clamp(3px,.4vw,5px) clamp(10px,1.1vw,14px);font-size:clamp(12.5px,1.2vw,15px)}
+  .qno{font-size:clamp(12.5px,1.2vw,15px)}
+  .progress{height:clamp(4px,.5vw,7px)}
+  .qkpis{gap:clamp(6px,.8vw,12px);margin-top:10px}
+  .qkpis div{padding:clamp(8px,.9vw,12px) 2px;font-size:clamp(11.5px,1.15vw,14.5px);border-radius:13px}
+  .qkpis b{font-size:clamp(15px,1.55vw,21px)}
+  .stem{font-size:clamp(17px,1.65vw,21px);padding:clamp(18px,1.8vw,26px);border-radius:20px;line-height:1.8}
+  .opt{gap:clamp(10px,1.1vw,15px);padding:clamp(13px,1.25vw,18px) clamp(15px,1.45vw,21px);font-size:clamp(15.5px,1.55vw,19.5px);border-radius:16px;line-height:1.65}
+  .opt .k{flex-basis:clamp(24px,2.3vw,31px);width:clamp(24px,2.3vw,31px);height:clamp(24px,2.3vw,31px);font-size:clamp(13px,1.3vw,16.5px)}
+  .judge{padding:clamp(18px,2vw,26px);font-size:clamp(20px,2vw,26px);border-radius:16px}
+  .feedback{margin-top:16px;padding:clamp(14px,1.5vw,21px);font-size:clamp(14.5px,1.45vw,18px);border-radius:18px}
+  .exp{font-size:clamp(13.5px,1.3vw,16.5px);line-height:1.75}
+  .finish-card{padding:clamp(16px,1.7vw,24px);border-radius:18px}
+  .finish-card b{font-size:clamp(16px,1.6vw,20px)}
+  .finish-card .fc-sub{font-size:clamp(13px,1.3vw,16px)}
+
+  /* 主观题列表 / 病例卡片 / 详情 */
+  .chips{gap:10px}
+  .chip{font-size:clamp(13px,1.25vw,16px);padding:clamp(7px,.8vw,10px) clamp(13px,1.45vw,19px)}
+  #subjChapter,#subjMastery{min-height:42px;height:auto!important;font-size:clamp(13px,1.25vw,16px)!important;padding:0 10px!important;border-radius:11px!important}
+  .subj-group-h{padding:clamp(14px,1.5vw,20px) clamp(14px,1.6vw,22px) 8px}
+  .subj-group-h h3{font-size:clamp(15px,1.5vw,19px)}
+  .subj-group-h span{font-size:clamp(12px,1.2vw,15px)}
+  .subj-item{padding:clamp(15px,1.7vw,23px) clamp(16px,1.9vw,26px);border-radius:18px}
+  .subj-item .sm{font-size:clamp(12.5px,1.15vw,15px);margin-bottom:5px}
+  .subj-item .sq{font-size:clamp(15px,1.5vw,20px);line-height:1.65}
+  .subj-item .sb{font-size:clamp(12px,1.1vw,14.5px);margin-top:7px}
+  .subj-detail{padding:clamp(18px,2vw,28px) 0 clamp(40px,4vw,56px)}
+  .subj-stem{font-size:clamp(18px,1.75vw,23px);line-height:1.8;margin-top:12px}
+  .subj-detail .meta{font-size:clamp(13px,1.25vw,16px)!important}
+  .subj-answer{font-size:clamp(15px,1.45vw,19px);padding:clamp(15px,1.7vw,23px);border-radius:16px}
+  .subj-answer b{font-size:inherit}
+  .rich-answer .ans-sec{padding:clamp(14px,1.5vw,21px);margin-top:clamp(14px,1.5vw,20px);border-radius:16px}
+  .ans-sec-h{font-size:clamp(13px,1.25vw,16px);margin-bottom:10px}
+  .ans-p,.ans-h{font-size:clamp(15px,1.45vw,19px)}
+  .ans-key{font-size:clamp(14px,1.35vw,18px);padding:clamp(10px,1.1vw,15px) clamp(12px,1.3vw,18px)}
+  .qa-table{font-size:clamp(13.5px,1.3vw,17px);min-width:0}
+  .case-card{padding:clamp(15px,1.7vw,23px) clamp(16px,1.9vw,26px);border-radius:18px}
+  .case-head{margin-bottom:9px}
+  .case-tag{font-size:clamp(12px,1.15vw,15px);padding:3px 9px}
+  .case-title{font-size:clamp(15px,1.5vw,20px)}
+  .case-sub,.case-chap{font-size:clamp(12px,1.15vw,15px)}
+  .case-brief{font-size:clamp(14px,1.35vw,17.5px);line-height:1.8}
+  .case-q-item{font-size:clamp(14px,1.4vw,18.5px);padding:clamp(9px,.9vw,13px) clamp(11px,1.2vw,16px)}
+  .cq-no,.cq-score{font-size:clamp(12px,1.2vw,15.5px)}
+  .subj-detail .case-qbox{font-size:clamp(17px,1.65vw,22px)}
+  .hint{font-size:clamp(12.5px,1.2vw,15.5px);line-height:1.75}
+  .meta{font-size:clamp(12.5px,1.2vw,15.5px)}
+
+  /* 首页 */
+  .hero{padding:clamp(30px,3.2vw,48px) clamp(26px,3vw,44px)}
+  .hero-title{font-size:clamp(34px,3.8vw,52px)}
+  .hero-sub{font-size:clamp(14px,1.4vw,18px);max-width:1100px}
+  .btn-main,.btn-ghost{height:clamp(48px,5.4vh,60px);font-size:clamp(14px,1.4vw,18px)}
+  .typerow{gap:10px;margin:16px 0 2px}
+  .typetile{padding:clamp(12px,1.3vw,17px);border-radius:16px}
+  .typetile b{font-size:clamp(20px,2vw,26px)}
+  .typetile span{font-size:clamp(12px,1.2vw,15px)}
+  .stat-num{font-size:clamp(24px,2.4vw,32px)}
+  .stat-label{font-size:clamp(11.5px,1.15vw,14.5px)}
+  .today .t1{font-size:clamp(15px,1.45vw,19px)}
+  .today .t2{font-size:clamp(12.5px,1.2vw,15.5px)}
+  .qtile b{font-size:clamp(20px,2vw,26px)}
+  .qtile span{font-size:clamp(12px,1.15vw,15px)}
+  .searchbox{font-size:clamp(14px,1.35vw,17px)}
+}
+
+
+/* ===== 平板细节修正：标记按钮铺满、客观题上一题/下一题放大、竖屏字号补足 ===== */
+@media(min-width:768px){
+  .bottom-in #bPrev,.bottom-in #bNext{flex:0 0 auto;padding:0 clamp(16px,1.8vw,26px);font-size:0;gap:0}
+  .bottom-in #bPrev::before{content:"‹ 上一题";font-size:clamp(15px,1.6vw,20px);font-weight:700;line-height:1}
+  .bottom-in #bNext::after{content:"下一题 ›";font-size:clamp(15px,1.6vw,20px);font-weight:700;line-height:1}
+  .ans-src{font-size:clamp(12px,1.2vw,15px)}
+}
+@media(min-width:768px) and (orientation:portrait){
+  .btn,.subj-nav button{font-size:clamp(17px,2.2vw,21px)}
+  .btn.small{font-size:clamp(22px,2.8vw,28px)}
+  .stem{font-size:clamp(18px,2.2vw,21px)}
+  .subj-stem{font-size:clamp(18.5px,2.2vw,22px)}
+  .opt{font-size:clamp(16px,1.95vw,19px)}
+  .subj-item .sq{font-size:clamp(16px,1.95vw,19.5px)}
+  .subj-item .sm,.subj-item .sb{font-size:clamp(13px,1.55vw,15px)}
+  .ans-p,.ans-h,.subj-answer{font-size:clamp(15.5px,1.85vw,18.5px)}
+  .case-brief,.case-q-item{font-size:clamp(14.5px,1.75vw,17.5px)}
+}
+
 </style>
 </head>
 <body>
@@ -1952,10 +2076,10 @@ function renderSubjective(type, chapter){
         : g.list.map(x=>{const r=m[x.n]; const d=r&&r.done; return `<div class="subj-item ${d?'done':''}" data-subj="${x.n}">
         <div class="sm"><b>第 ${subjNo(x)} 题</b><span>·</span>${x.c?`<span>${esc(subjChapterShort(x.c))}</span><span>·</span>`:''}<span>${x.p ? x.p+' 分' : '不计分'}</span>${d?'<span style="margin-left:auto;color:var(--green)">✓ 已掌握</span>':''}</div>
         <div class="sq">${esc(x.s)}</div>
-        <div class="sb">官方参考答案 · 点开可背记</div>
+        <div class="sb">${x.of===0?'按教材整理（非官方）· 点开可背记':(x.of===2?'雨课堂原卷参考答案 · 点开可背记':'官方参考答案 · 点开可背记')}</div>
       </div>`;}).join('')}
     </div>`).join('') || '<div class="empty">当前筛选下没有题目</div>'}
-    <div class="hint" style="padding-bottom:24px">来自雨课堂「口组病复习测试」客观题 300 题。2026-12-14 已按王艳春老师更正：9 题改标答、70/80 改单选、285 题确认为题干选项错配（详见各题下方绿色标注）。</div>
+    <div class="hint" style="padding-bottom:24px">共 ${SUBJECTIVE.length} 道主观题：名词解释 24 题（第 22 题有原卷参考答案，其余按教材整理并标注非官方）＋ 主观题 75 题（第 1–71 题为课堂官方参考答案，第 72–75 项为原卷附页）。答案与 Word、PDF 逐题一致。</div>
   </div>`;
   $('#bottom').style.display='none';
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>renderSubjective(b.dataset.st, ck));
@@ -1997,10 +2121,10 @@ function openSubjective(n, ids){
       stemHTML+=`<div class="case-qbox"><span class="case-qtag">第 ${subjNo(q)} 题</span>${esc(qt)}</div>`;
     }
   } else {
-    stemHTML=`<div style="font-size:16.5px;line-height:1.7;margin-top:10px;white-space:pre-wrap">${esc(q.s)}</div>`;
+    stemHTML=`<div class="subj-stem">${esc(q.s)}</div>`;
     ansHTML=histAnswerHTML(q);
   }
-  $('#main').innerHTML = `<div style="padding:16px 16px 40px">
+  $('#main').innerHTML = `<div class="subj-detail">
     <div class="meta" style="font-size:12.5px;color:var(--sub)">${subjType(n).name}${q.c ? ' · '+esc(subjChapterShort(q.c)) : ''} · 第 ${subjNo(q)} 题 · ${q.p ? q.p+' 分' : '不计分'}</div>
     ${stemHTML}
     ${ansHTML}
